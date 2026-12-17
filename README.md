@@ -3,7 +3,7 @@
 Site institucional do Instituto Ortega (capacitação de servidores municipais).
 
 - `public/` é o site publicado: `index.html`, `logo.svg`, `no.svg` (o nó), `favicon.png` e `apple-touch-icon.png`.
-- A publicação é automática: o Cloudflare Pages publica o conteúdo de `public/` a cada alteração no ramo `main`. Não há etapa de build.
+- A publicação é automática: o Worker `instituto-ortega` do Cloudflare (Workers Builds, configurado em `wrangler.jsonc`) publica o conteúdo de `public/` a cada alteração no ramo `main`. Não há etapa de build de site; o Cloudflare só roda `npx wrangler deploy`.
 - Para alterar um texto, edite `public/index.html`. As seções (Início, Missão, Valores, Curso, Contratação, Contato) estão todas nesse arquivo.
 
 ## Identidade visual
@@ -12,7 +12,7 @@ Site institucional do Instituto Ortega (capacitação de servidores municipais).
 - Marca só "Instituto Ortega"; a homenagem a Ortega y Gasset fica no texto institucional.
 
 ## Prévia antes de publicar
-Alterações enviadas ao ramo `previa` ficam visíveis em um endereço de prévia do Cloudflare Pages, sem mudar o site principal. Depois de aprovadas, vão para o `main`.
+Alterações enviadas ao ramo `previa` geram uma versão de prévia no Cloudflare (se as prévias de ramos estiverem ativas no Worker), sem mudar o site principal. Depois de aprovadas, vão para o `main`.
 
 ## Provisórios
 - E-mail `contato@institutoortega.com.br`: o domínio .com.br ainda está em liberação.
