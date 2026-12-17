@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Instituto Ortega</title>
+<meta name="claude:search" content="Site institucional minimalista de um instituto de capacitação de servidores municipais, sobre fundo branco. Um grande nó carmim de quatro laços, em traço de pincel, ocupa a tela inicial e recua para o canto nas páginas Missão, Valores, Curso, Contratação e Contato. Cartão de visitas digital, sem chamadas de venda.">
+<meta name="description" content="Instituto Ortega. Capacitação de servidores municipais em contratações públicas, controle interno e indicadores de gestão.">
+<meta name="theme-color" content="#B5122B">
+<link rel="icon" href="favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..700&display=swap">
+<style>
+:root{color-scheme:light;--bg:#FFFFFF;--ink:#231F1C;--car:#B5122B;--sand:#F6F1EE;--stone:#6E6862;--line:#E7E1DC}
+*{box-sizing:border-box;min-width:0}
+html,body{min-height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.65 'Archivo',system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+p,h1,h2,h3{margin:0}
+a:focus-visible{outline:2px solid var(--car);outline-offset:4px}
+
+/* o nó */
+.knot{position:fixed;z-index:0;pointer-events:none;width:min(58vw,78vh);aspect-ratio:1;right:max(-6vw,-60px);bottom:-14vh;
+  transition:transform 1s cubic-bezier(.7,0,.2,1),opacity 1s;transform-origin:100% 100%}
+.knot img{width:100%;height:100%;display:block}
+body.inner .knot{transform:scale(.62) translate(18%,-22%);opacity:.09}
+
+header{position:relative;z-index:2;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 40px;padding:clamp(20px,3.4vw,44px) clamp(20px,5vw,72px)}
+.logo{height:clamp(40px,4vw,54px);width:auto;display:block}
+nav ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:0 clamp(16px,2.4vw,34px)}
+nav a{display:flex;align-items:center;min-height:44px;text-decoration:none;font-weight:500;font-size:15px;color:var(--stone);letter-spacing:.01em}
+nav a:hover{color:var(--ink)}
+nav a[aria-current]{color:var(--car);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:9px}
+
+main{position:relative;z-index:1;padding:0 clamp(20px,5vw,72px)}
+article{display:none}
+article.on{display:block;animation:in .7s .15s both}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+
+/* início */
+#inicio.on{display:flex;flex-direction:column;justify-content:space-between;gap:48px;min-height:calc(100svh - 140px);padding-bottom:clamp(32px,6vh,64px)}
+.kicker{font-weight:600;font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--car)}
+.lead{max-width:14em;margin-top:18px;font-weight:700;font-stretch:112%;font-size:clamp(32px,3.9vw,58px);line-height:1.06;letter-spacing:-.015em}
+.card{display:grid;gap:14px;font-size:15px;max-width:340px}
+.card dt,.contact dt{font-weight:600;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--stone)}
+.card dd,.contact dd{margin:0}
+dd a{text-decoration:none;border-bottom:1px solid #CFC7C0;overflow-wrap:anywhere}
+dd a:hover{border-color:var(--car);color:var(--car)}
+
+/* páginas internas */
+.inner main{padding-bottom:96px}
+.page{max-width:680px;display:flex;flex-direction:column;gap:34px;margin-top:clamp(24px,7vh,80px)}
+h2{font-weight:700;font-stretch:112%;font-size:clamp(38px,4.6vw,56px);line-height:1.02;letter-spacing:-.015em}
+h2::after{content:"";display:block;width:56px;height:4px;background:var(--car);margin-top:22px}
+.big{font-weight:500;font-size:clamp(21px,2vw,25px);line-height:1.45}
+.txt{color:#4A4541;display:flex;flex-direction:column;gap:16px}
+blockquote{margin:0;padding:22px 26px;background:var(--sand);border-left:4px solid var(--car)}
+blockquote p{font-weight:600;font-stretch:108%;font-size:clamp(20px,1.9vw,24px);line-height:1.35}
+blockquote footer{margin-top:10px;font-size:14px;color:var(--stone)}
+.list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.list li{padding:22px 0;border-bottom:1px solid var(--line);display:grid;gap:4px}
+.list h3{font-weight:700;font-size:19px}
+.list p{color:#4A4541;font-size:16px}
+.n{font-weight:600;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--car)}
+.small{font-size:14px;color:var(--stone)}
+.contact{margin:0;display:grid;gap:24px}
+body>footer{position:relative;z-index:1;padding:0 clamp(20px,5vw,72px) 32px;font-size:13px;color:var(--stone);display:none}
+.inner>footer{display:block}
+
+@media(max-width:720px){
+ .knot{width:64vw;right:-18vw;bottom:auto;top:max(330px,40svh)}
+ body.inner .knot{transform:scale(1.3);opacity:.07}
+}
+@media(prefers-reduced-motion:reduce){.knot{transition:none}article.on{animation:none}}
+</style>
+</head>
+<body>
+<div class="knot" aria-hidden="true"><img src="no.svg" alt=""></div>
+
+<header>
+  <a href="#inicio" aria-label="Instituto Ortega, início"><img class="logo" src="logo.svg" alt="Instituto Ortega"></a>
+  <nav aria-label="Páginas">
+    <ul>
+      <li><a href="#missao">Missão</a></li>
+      <li><a href="#valores">Valores</a></li>
+      <li><a href="#curso">Curso</a></li>
+      <li><a href="#contratacao">Contratação</a></li>
+      <li><a href="#contato">Contato</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+  <article id="inicio" class="on">
+    <div>
+      <p class="kicker">Formação de servidores municipais</p>
+      <p class="lead">Contratações públicas, controle interno e indicadores de gestão.</p>
+    </div>
+    <dl class="card">
+      <div><dt>Contato</dt><dd><a href="mailto:contato@institutoortega.com.br">contato@institutoortega.com.br</a></dd></div>
+      <div><dt>Turmas</dt><dd>Rio de Janeiro, RJ<br>Abertas a municípios de todo o Brasil</dd></div>
+      <div><dt>CNPJ</dt><dd>Em registro</dd></div>
+    </dl>
+  </article>
+
+  <article id="missao"><div class="page">
+    <h2>Missão</h2>
+    <p class="big">Qualificar servidores municipais para planejar, contratar e controlar com segurança jurídica, de modo que a gestão entregue resultados que possam ser medidos e prestados em contas.</p>
+    <blockquote><p>“Eu sou eu e a minha circunstância.”</p><footer>José Ortega y Gasset, Meditações do Quixote, 1914</footer></blockquote>
+    <div class="txt">
+      <p>O nome é uma homenagem ao filósofo espanhol José Ortega y Gasset. Para ele, ninguém age no vazio: cada pessoa decide dentro de uma circunstância que precisa compreender para poder transformá-la.</p>
+      <p>O servidor municipal vive isso todos os dias. A lei, o orçamento, o Tribunal de Contas e a realidade do município formam a sua circunstância. O nosso trabalho é ajudá-lo a dominá-la. O nó da marca, uma única linha que se entrelaça sem se romper, representa essa relação.</p>
+    </div>
+  </div></article>
+
+  <article id="valores"><div class="page">
+    <h2>Valores</h2>
+    <ul class="list">
+      <li><h3>Rigor técnico</h3><p>Conteúdo fundado na lei, na jurisprudência dos Tribunais de Contas e na prática da administração.</p></li>
+      <li><h3>Transparência</h3><p>Programação, instrutores e preço divulgados de forma pública e igual para todos.</p></li>
+      <li><h3>Independência</h3><p>Cursos abertos, sem vínculo com gestões, partidos ou fornecedores.</p></li>
+      <li><h3>Aplicação</h3><p>Cada curso termina em um produto que o servidor leva de volta à sua rotina.</p></li>
+      <li><h3>Sobriedade</h3><p>Respeito ao recurso público em cada escolha, do formato ao local.</p></li>
+    </ul>
+  </div></article>
+
+  <article id="curso"><div class="page">
+    <h2>Curso</h2>
+    <p class="big">Gestão municipal: contratações, controle e indicadores. Três dias presenciais, 24 horas, em turma aberta no Rio de Janeiro, para servidores de municípios de todo o Brasil.</p>
+    <ul class="list">
+      <li><span class="n">Dia 1</span><h3>Lei 14.133</h3><p>Planejamento, contratação e gestão de contratos.</p></li>
+      <li><span class="n">Dia 2</span><h3>Controle interno e integridade</h3><p>Riscos, controles e responsabilização.</p></li>
+      <li><span class="n">Dia 3</span><h3>Indicadores de gestão</h3><p>IEG-M e IRALC, com elaboração de um plano de ação de 90 dias para o município.</p></li>
+    </ul>
+    <p class="small">Datas, local e valor de cada turma são divulgados na abertura das inscrições. Os instrutores são nomeados por turma.</p>
+  </div></article>
+
+  <article id="contratacao"><div class="page">
+    <h2>Contratação</h2>
+    <p class="big">A inscrição de servidores em curso aberto pode ser contratada por inexigibilidade de licitação, nos termos do art. 74, III, “f”, da Lei 14.133/2021.</p>
+    <p class="txt">Por solicitação da administração, o instituto encaminha:</p>
+    <ul class="list">
+      <li><h3>Proposta</h3><p>Com o preço público único por inscrição.</p></li>
+      <li><h3>Programação</h3><p>Conteúdo, carga horária, datas e local da turma.</p></li>
+      <li><h3>Currículo dos instrutores</h3><p>Nomeados para cada dia do curso.</p></li>
+      <li><h3>Documentos de habilitação</h3><p>Contrato social, cartão CNPJ e certidões de regularidade fiscal e trabalhista.</p></li>
+    </ul>
+    <p class="small">Quando o valor permitir, a contratação também pode ser feita por dispensa. A escolha do enquadramento cabe à administração contratante.</p>
+  </div></article>
+
+  <article id="contato"><div class="page">
+    <h2>Contato</h2>
+    <dl class="contact">
+      <div><dt>E-mail</dt><dd class="big"><a href="mailto:contato@institutoortega.com.br">contato@institutoortega.com.br</a></dd></div>
+      <div><dt>Turmas</dt><dd>Rio de Janeiro, RJ</dd></div>
+      <div><dt>Sede</dt><dd>São Paulo, SP</dd></div>
+      <div><dt>Razão social</dt><dd>Instituto Ortega, CNPJ em registro</dd></div>
+    </dl>
+  </div></article>
+</main>
+<footer>Instituto Ortega · Formação de servidores municipais</footer>
+
+<script>
+{
+const pages=[...document.querySelectorAll('article')],links=[...document.querySelectorAll('nav a')];
+const show=()=>{
+  const id=location.hash.slice(1);
+  const p=pages.find(a=>a.id===id)||pages[0];
+  pages.forEach(a=>a.classList.toggle('on',a===p));
+  document.body.classList.toggle('inner',p.id!=='inicio');
+  links.forEach(l=>l.getAttribute('href')==='#'+p.id?l.setAttribute('aria-current','page'):l.removeAttribute('aria-current'));
+  document.title=p.id==='inicio'?'Instituto Ortega':p.querySelector('h2').textContent+' · Instituto Ortega';
+  if(id)window.scrollTo(0,0);
+};
+addEventListener('hashchange',show);
+history.scrollRestoration='manual';
+show();
+addEventListener('load',()=>setTimeout(()=>scrollTo(0,0)));
+}
+</script>
+</body>
+</html>
