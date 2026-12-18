@@ -14,8 +14,11 @@ Site institucional do Instituto Ortega (capacitação de servidores municipais).
 ## Prévia antes de publicar
 Alterações enviadas ao ramo `previa` geram uma versão de prévia no Cloudflare (se as prévias de ramos estiverem ativas no Worker), sem mudar o site principal. Depois de aprovadas, vão para o `main`.
 
+## Domínio e e-mail
+- Domínio `institutoortega.com` (e `www`), registrado no Cloudflare Registrar e ligado ao Worker como domínio personalizado.
+- `contato@institutoortega.com` é repassado pelo Email Routing do Cloudflare para o Gmail do Kaleo.
+
 ## Provisórios
-- E-mail `contato@institutoortega.com.br`: o domínio .com.br ainda está em liberação.
 - CNPJ "em registro" e sede: atualizar quando a empresa for registrada.
 
 Este repositório é separado do site do escritório de advocacia e não deve compartilhar arquivos, conta ou projeto do Cloudflare com ele.
