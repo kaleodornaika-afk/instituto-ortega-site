@@ -27,3 +27,11 @@ Alterações enviadas ao ramo `previa` geram uma versão de prévia no Cloudflar
 - Sede e telefone (celular do Kaleo, provisório): atualizar quando a empresa for registrada. Local do evento "a definir" e preço não publicado (aguardam confirmação).
 
 Este repositório é separado do site do escritório de advocacia e não deve compartilhar arquivos, conta ou projeto do Cloudflare com ele.
+
+## Instagram (publicação automática)
+- Cada post fica em `public/ig/AAAA-MM-DD/`: `01.jpg`, `02.jpg`... (só JPEG, até 10; 1080×1350) e `legenda.txt`. Uma imagem vira post simples; duas ou mais, carrossel.
+- As imagens vão ao ar com o site, em `https://institutoortega.com/ig/AAAA-MM-DD/`, e a API da Meta as busca por essa URL. Por isso o post precisa estar no `main` antes do dia.
+- `.github/workflows/instagram.yml` roda de segunda a sexta às 8h (Brasília) e chama `scripts/publicar_ig.py`. Sem pasta para o dia, não faz nada. Se já houver publicação no dia, não publica de novo.
+- Configuração no GitHub (Settings → Secrets and variables → Actions): segredo `IG_TOKEN` (token do usuário do sistema da Meta, com `instagram_basic` e `instagram_content_publish`). O id da conta (@ortegainstituto) e a chave que liga a publicação agendada (`"ativo": true`) ficam em `scripts/ig/config.json`.
+- Teste manual: Actions → Instagram → Run workflow, com "Só conferir" marcado (confere arquivos e URLs sem publicar).
+- Produção: a pauta da semana fica em `scripts/ig/pautas/AAAA-MM-DD.json` (data da segunda-feira) e `node scripts/ig/gerar.js scripts/ig/pautas/AAAA-MM-DD.json` gera as imagens e legendas em `public/ig/`. A marca (Archivo, símbolo e logos) está em `scripts/ig/assets/`.

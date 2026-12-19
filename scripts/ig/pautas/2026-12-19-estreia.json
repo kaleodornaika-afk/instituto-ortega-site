@@ -1,0 +1,67 @@
+{
+  "semana": "2026-12-19 (estreia, publicada de uma vez)",
+  "posts": [
+    {
+      "data": "2026-12-19-1",
+      "tema": "Lei 14.133: as três linhas de defesa",
+      "laminas": [
+        { "tipo": "capa", "lab": "Lei 14.133", "titulo": "As três linhas de defesa das contratações.", "sub": "Quem faz, quem confere e quem fiscaliza." },
+        { "tipo": "lista", "lab": "Art. 169", "titulo": "Cada um no seu papel.", "itens": [
+          "**Quem faz:** servidores, agentes de contratação e autoridades.",
+          "**Quem confere:** jurídico e controle interno do órgão.",
+          "**Quem fiscaliza:** controle interno central e tribunal de contas."
+        ], "fonte": "Lei 14.133/2021, art. 169, I a III." }
+      ],
+      "legenda": "As três linhas de defesa das contratações (Lei 14.133, art. 169).\n\n1ª: quem faz. 2ª: quem confere dentro do órgão. 3ª: quem fiscaliza de fora.\n\nO desenho só funciona se cada linha fica no seu papel.\n\n#lei14133 #controleinterno #gestaopublica"
+    },
+    {
+      "data": "2026-12-19-2",
+      "tema": "Reforma tributária: o calendário do ISS",
+      "laminas": [
+        { "tipo": "capa", "lab": "Reforma tributária", "titulo": "O ISS muda em 2027?", "sub": "Ainda não. A redução começa em 2029." },
+        { "tipo": "linha", "lab": "Calendário do ISS", "titulo": "Um décimo a menos por ano.", "linhas": [
+          ["Até 2028", "ISS integral"],
+          ["2029", "90%"],
+          ["2030", "80%"],
+          ["2031", "70%"],
+          ["2032", "60%"],
+          ["2033", "Extinto; IBS integral"]
+        ], "fonte": "EC 132/2023, ADCT, arts. 127 a 129." }
+      ],
+      "legenda": "O ISS muda em 2027? Ainda não.\n\nO ISS segue integral em 2027 e 2028. A partir de 2029, as alíquotas caem um décimo por ano, até a extinção em 2033, quando o IBS assume.\n\nFonte: EC 132/2023 (ADCT, arts. 127 a 129).\n\n#reformatributaria #ISS #IBS #gestaofiscal"
+    },
+    {
+      "data": "2026-12-19-3",
+      "tema": "Prazo de 30 de janeiro: RREO e RGF",
+      "laminas": [
+        { "tipo": "capa", "lab": "Calendário fiscal", "titulo": "30 de janeiro: RREO e RGF.", "sub": "O primeiro prazo fiscal de 2027." },
+        { "tipo": "texto", "lab": "Se atrasar", "titulo": "Atrasou, travou.", "corpo": [
+          "Sem a publicação, o município fica impedido de receber transferências voluntárias e de contratar operações de crédito."
+        ], "fonte": "LRF, art. 51, § 2º; art. 52, § 2º; art. 55, § 3º." }
+      ],
+      "legenda": "30 de janeiro: prazo para publicar o RREO do 6º bimestre e o RGF do 3º quadrimestre de 2026.\n\nO atraso impede transferências voluntárias e operações de crédito enquanto durar (LRF, arts. 51, 52 e 55).\n\n#LRF #RGF #RREO #controleinterno"
+    },
+    {
+      "data": "2026-12-19-4",
+      "tema": "Divulgação: turma 1",
+      "laminas": [
+        { "tipo": "capa", "lab": "Turma 1 · 16 a 18 de março de 2027", "titulo": "Controle interno e gestão fiscal municipal.", "sub": "Três dias no Rio de Janeiro. Aberto a municípios de todo o Brasil." },
+        { "tipo": "texto", "lab": "Para quem", "titulo": "Para a dupla controle e fazenda.", "itens": [
+          "Controladores internos.",
+          "Secretários de fazenda e planejamento.",
+          "Equipes técnicas dessas áreas."
+        ], "fonte": "Turma 2: 27 a 29 de abril · Pré-inscrição em institutoortega.com" }
+      ],
+      "legenda": "Turma 1: Controle interno e gestão fiscal municipal.\n\n16 a 18 de março de 2027, no Rio de Janeiro. Turma 2: 27 a 29 de abril.\n\nPré-inscrição sem compromisso: institutoortega.com\n\n#controleinterno #gestaofiscal #capacitacao"
+    },
+    {
+      "data": "2026-12-19-5",
+      "tema": "Apresentação do Instituto Ortega",
+      "laminas": [
+        { "tipo": "capa", "lab": "Instituto Ortega", "titulo": "Capacitação para quem faz a gestão municipal funcionar.", "sub": "Controle interno, fazenda e planejamento." },
+        { "tipo": "citacao", "lab": "O nome", "texto": "Eu sou eu e a minha circunstância.", "autor": "José Ortega y Gasset, 1914", "apoio": "O servidor decide dentro da lei, do orçamento e da cidade que tem. Nossos cursos partem daí." }
+      ],
+      "legenda": "Começamos.\n\nO Instituto Ortega capacita quem faz a gestão municipal funcionar: controladores internos, secretários de fazenda e planejamento e suas equipes.\n\nDe segunda a sexta, às 8h, um ponto prático por aqui.\n\ninstitutoortega.com\n\n#gestaopublica #gestaomunicipal #controleinterno"
+    }
+  ]
+}

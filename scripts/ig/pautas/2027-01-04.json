@@ -1,0 +1,114 @@
+{
+  "semana": "2027-01-04",
+  "posts": [
+    {
+      "data": "2027-01-04",
+      "tema": "Apresentação do Instituto Ortega",
+      "laminas": [
+        { "tipo": "capa", "lab": "Instituto Ortega", "titulo": "Capacitação para quem faz a gestão municipal funcionar.", "sub": "Controle interno, fazenda, planejamento e contratações. Com a norma na mão e o município real na cabeça." },
+        { "tipo": "citacao", "lab": "O nome", "texto": "Eu sou eu e a minha circunstância.", "autor": "José Ortega y Gasset, Meditações do Quixote (1914)", "apoio": "O servidor não decide no vazio. Decide dentro da lei, do orçamento, do tribunal de contas e da cidade que tem. Nossos cursos partem daí." },
+        { "tipo": "texto", "lab": "O que você vai encontrar aqui", "titulo": "Um ponto prático por dia útil.", "itens": [
+          "De segunda a sexta, às 8h, um tema de gestão pública municipal.",
+          "Sempre com a norma citada: Lei 14.133, LRF, reforma tributária e orientações dos tribunais de contas.",
+          "Os prazos do calendário fiscal antes que vençam.",
+          "Cursos abertos e presenciais, com preço público único e corpo docente de mestres e doutores."
+        ] },
+        { "tipo": "fim" }
+      ],
+      "legenda": "Começamos.\n\nO Instituto Ortega capacita quem faz a gestão municipal funcionar: controladores internos, secretários de fazenda e planejamento, assessores e equipes técnicas.\n\nO nome é uma homenagem a José Ortega y Gasset: \"eu sou eu e a minha circunstância\". O servidor decide dentro da lei, do orçamento, do tribunal de contas e da cidade que tem. É desse lugar que partimos.\n\nDe segunda a sexta, às 8h, um ponto prático por aqui, sempre com a norma citada.\n\ninstitutoortega.com\n\n#gestaopublica #gestaomunicipal #controleinterno #servidorpublico #capacitacao"
+    },
+    {
+      "data": "2027-01-05",
+      "tema": "Reforma tributária em 2027: o que muda e o que não muda para o ISS",
+      "laminas": [
+        { "tipo": "capa", "lab": "Reforma tributária", "titulo": "2027 começou. O que muda para o ISS do seu município?", "sub": "Resposta curta: ainda quase nada. Mas o relógio da transição já corre." },
+        { "tipo": "texto", "lab": "O que já vale em 2027", "titulo": "A mudança começa pelos tributos federais.", "itens": [
+          "PIS e Cofins dão lugar à **CBS**, a contribuição federal sobre bens e serviços.",
+          "O **IBS** segue em fase inicial, com alíquota simbólica de 0,1%: 0,05% estadual e 0,05% municipal.",
+          "O **Imposto Seletivo** começa a ser cobrado."
+        ], "fonte": "EC 132/2023; LC 214/2025; LC 227/2026 (Comitê Gestor do IBS)." },
+        { "tipo": "texto", "lab": "O que não muda ainda", "titulo": "O ISS segue integral em 2027 e 2028.", "itens": [
+          "A lei municipal do ISS continua valendo, com as mesmas alíquotas.",
+          "Lançamento, fiscalização e cobrança continuam com o município.",
+          "A redução do ISS só começa em 2029."
+        ], "fonte": "EC 132/2023, ADCT, arts. 127 a 129." },
+        { "tipo": "linha", "lab": "O calendário da transição", "titulo": "O ISS cai um décimo por ano.", "linhas": [
+          ["2029", "ISS a 90% das alíquotas"],
+          ["2030", "ISS a 80%"],
+          ["2031", "ISS a 70%"],
+          ["2032", "ISS a 60%"],
+          ["2033", "ISS extinto; IBS integral"]
+        ], "fonte": "EC 132/2023, ADCT, art. 128." },
+        { "tipo": "lista", "lab": "O que fazer agora", "titulo": "Três tarefas para a fazenda em 2027.", "itens": [
+          "Fechar com cuidado a arrecadação de ISS de 2026: a receita média de 2019 a 2026 é a base da repartição do IBS na transição.",
+          "Acompanhar as resoluções do Comitê Gestor do IBS, do qual o município participa.",
+          "Pôr fazenda, contabilidade e controle interno na mesma conversa desde já."
+        ], "fonte": "EC 132/2023, ADCT, art. 131; LC 227/2026." },
+        { "tipo": "fim" }
+      ],
+      "legenda": "Reforma tributária: o que muda em 2027 para o município?\n\nEm 2027, a mudança grande é federal: PIS e Cofins dão lugar à CBS, e o Imposto Seletivo começa a ser cobrado. O IBS, que vai substituir ICMS e ISS, segue com alíquota simbólica de 0,1% (metade estadual, metade municipal).\n\nO ISS continua integral em 2027 e 2028. A redução começa em 2029, um décimo por ano, até a extinção em 2033.\n\nUm ponto de atenção para a fazenda: na transição, parte do IBS é repartida conforme a receita média de cada município entre 2019 e 2026. A arrecadação de ISS de 2026 entra nessa conta.\n\nFontes: EC 132/2023 (ADCT, arts. 127 a 131), LC 214/2025 e LC 227/2026.\n\n#reformatributaria #ISS #IBS #gestaofiscal #gestaomunicipal"
+    },
+    {
+      "data": "2027-01-06",
+      "tema": "Prazo de 30 de janeiro: RREO do 6º bimestre e RGF do 3º quadrimestre",
+      "laminas": [
+        { "tipo": "capa", "lab": "Calendário fiscal", "titulo": "30 de janeiro: o primeiro prazo do ano.", "sub": "RREO do 6º bimestre e RGF do 3º quadrimestre de 2026." },
+        { "tipo": "texto", "lab": "O que vence", "titulo": "Dois relatórios, 30 dias depois do fim do período.", "itens": [
+          "**RREO do 6º bimestre:** publicação até 30 dias após o encerramento do bimestre (LRF, art. 52).",
+          "**RGF do 3º quadrimestre**, ou do 2º semestre para os municípios que optaram pela publicação semestral: mesmo prazo (LRF, arts. 55, § 2º, e 63).",
+          "Os dois também seguem para o Siconfi, a plataforma do Tesouro Nacional."
+        ], "fonte": "LC 101/2000 (LRF), arts. 52, 55 e 63; Portaria STN 642/2019." },
+        { "tipo": "texto", "lab": "Se atrasar", "titulo": "O município fica sem transferências voluntárias.", "corpo": [
+          "Enquanto a falta durar, o município não recebe transferências voluntárias nem contrata operações de crédito, salvo as destinadas a refinanciar o principal da dívida mobiliária.",
+          "Na prática: convênios travados no começo do ano."
+        ], "fonte": "LRF, art. 51, § 2º; art. 52, § 2º; art. 55, § 3º." },
+        { "tipo": "texto", "lab": "Quem precisa estar junto", "titulo": "O RGF não é só da contabilidade.", "itens": [
+          "A contabilidade fecha os números.",
+          "Fazenda e planejamento conferem receita, despesa com pessoal e dívida.",
+          "O RGF é assinado pelo prefeito e também pelos responsáveis pela administração financeira e pelo **controle interno**."
+        ], "fonte": "LRF, art. 54, parágrafo único." },
+        { "tipo": "fim" }
+      ],
+      "legenda": "Primeiro prazo fiscal de 2027: 30 de janeiro.\n\nAté lá, o município publica o RREO do 6º bimestre e o RGF do 3º quadrimestre de 2026 (ou do 2º semestre, se optou pela publicação semestral), e envia os dados ao Siconfi.\n\nO atraso impede transferências voluntárias e operações de crédito enquanto durar (LRF, arts. 51, § 2º, 52, § 2º, e 55, § 3º).\n\nE lembre: o RGF é assinado também pelo responsável pelo controle interno (LRF, art. 54, parágrafo único). Controle e fazenda precisam fechar esse relatório juntos.\n\n#LRF #RGF #RREO #controleinterno #gestaofiscal"
+    },
+    {
+      "data": "2027-01-07",
+      "tema": "Lei 14.133: as três linhas de defesa (art. 169)",
+      "laminas": [
+        { "tipo": "capa", "lab": "Lei 14.133", "titulo": "As três linhas de defesa das contratações.", "sub": "Art. 169: quem faz, quem confere e quem fiscaliza." },
+        { "tipo": "lista", "lab": "Art. 169, I a III", "titulo": "Quem está em cada linha.", "itens": [
+          "**Primeira linha:** servidores, agentes de contratação e autoridades que atuam na governança do órgão.",
+          "**Segunda linha:** assessoramento jurídico e controle interno do próprio órgão.",
+          "**Terceira linha:** órgão central de controle interno da Administração e tribunal de contas."
+        ], "fonte": "Lei 14.133/2021, art. 169, I a III." },
+        { "tipo": "texto", "lab": "Na prática", "titulo": "Três erros comuns.", "itens": [
+          "**Controle interno fazendo o trabalho da primeira linha**, como escrever o termo de referência. Quem faz não pode conferir.",
+          "**Tratar o controle como etapa final.** A lei pede gestão de riscos e controle preventivo contínuos.",
+          "**Achar que tudo vira apuração.** Simples impropriedade formal pede saneamento e prevenção; só o dano leva à apuração e à remessa ao Ministério Público."
+        ], "fonte": "Lei 14.133/2021, art. 169, caput e § 3º." },
+        { "tipo": "fim" }
+      ],
+      "legenda": "Lei 14.133, art. 169: as três linhas de defesa das contratações.\n\n1ª linha: quem faz (servidores, agentes de contratação, autoridades).\n2ª linha: quem confere dentro do órgão (jurídico e controle interno).\n3ª linha: quem fiscaliza de fora (órgão central de controle interno e tribunal de contas).\n\nO desenho só funciona se cada linha fica no seu papel. Controle interno que escreve termo de referência deixa de conferir. E impropriedade formal pede saneamento, não processo: a apuração e a remessa ao Ministério Público ficam para o dano (art. 169, § 3º).\n\n#lei14133 #licitacoes #controleinterno #gestaopublica #compliance"
+    },
+    {
+      "data": "2027-01-08",
+      "tema": "Divulgação: turma 1 de Controle interno e gestão fiscal municipal",
+      "laminas": [
+        { "tipo": "capa", "lab": "Turma 1 · 16 a 18 de março de 2027", "titulo": "Controle interno e gestão fiscal municipal.", "sub": "Três dias, 24 horas, no Rio de Janeiro. Aberto a prefeituras, câmaras e consórcios de todo o Brasil." },
+        { "tipo": "lista", "lab": "Programa", "titulo": "Do orçamento de 2027 ao último ano de mandato.", "itens": [
+          "**Planejamento, orçamento e LRF:** PPA, LDO e LOA, RREO e RGF, fim de mandato em 2028 e a passagem do ISS ao IBS.",
+          "**Contratações e controle interno:** Lei 14.133 para quem paga e controla, linhas de defesa, integridade e riscos.",
+          "**Indicadores, contas e plano de 90 dias:** IEGM, Siconfi e MSC, e oficina com os dados do próprio município."
+        ] },
+        { "tipo": "texto", "lab": "Para quem", "titulo": "Recomendado para a dupla controle e fazenda.", "itens": [
+          "Controladores internos.",
+          "Secretários de fazenda, finanças e planejamento.",
+          "Assessores e equipes técnicas, inclusive contadores que atendem a prefeitura.",
+          "Preço único por inscrição, igual para todos os órgãos. Turma 2: 27 a 29 de abril."
+        ], "fonte": "Pré-inscrição sem compromisso em institutoortega.com" },
+        { "tipo": "fim", "texto": "Pré-inscrição sem cobrança nem compromisso. Enviamos proposta e documentos para a contratação.", "url": "institutoortega.com" }
+      ],
+      "legenda": "Turma 1 aberta: Controle interno e gestão fiscal municipal.\n\n16 a 18 de março de 2027, no Rio de Janeiro. 24 horas, com certificado. Turma 2: 27 a 29 de abril.\n\nTrês dias sobre planejamento, orçamento e LRF, contratações pela Lei 14.133 vistas por quem paga e controla, e os indicadores que os tribunais de contas avaliam, com oficina e plano de 90 dias feito com os dados do próprio município.\n\nRecomendado para controladores internos, secretários de fazenda e planejamento e suas equipes. Sugerimos inscrever a dupla controle e fazenda do mesmo município.\n\nPré-inscrição sem compromisso: institutoortega.com\n\n#controleinterno #gestaofiscal #capacitacao #gestaomunicipal #lei14133"
+    }
+  ]
+}

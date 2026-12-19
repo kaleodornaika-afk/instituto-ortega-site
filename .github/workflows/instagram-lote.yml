@@ -1,0 +1,34 @@
+# Publica de uma vez, em ordem, as pastas listadas em scripts/ig/lote.json
+# (ex.: {"pastas": ["2026-12-19-1", "2026-12-19-2"]}).
+# Roda quando lote.json muda no main. Posts já publicados (mesma primeira linha da legenda) são pulados.
+name: Instagram (lote)
+
+on:
+  push:
+    branches: [main]
+    paths: [scripts/ig/lote.json]
+
+concurrency:
+  group: instagram
+  cancel-in-progress: false
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Esperar o site publicar as imagens
+        run: sleep 90
+      - name: Publicar lote
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+        run: |
+          set -e
+          for p in $(python -c "import json;print(' '.join(json.load(open('scripts/ig/lote.json'))['pastas']))"); do
+            echo "== $p"
+            PASTA="$p" python scripts/publicar_ig.py
+            sleep 30
+          done
