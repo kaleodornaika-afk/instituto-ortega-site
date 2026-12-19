@@ -12,6 +12,12 @@ agenda.jpg  https://images.unsplash.com/photo-1435527173128-983b87201f4d
 notebook-planilha.jpg  https://images.unsplash.com/photo-1783115259399-3a5a3e0e4592
 chip-ia.jpg  https://images.unsplash.com/photo-1697577418970-95d99b5a55cf
 assinatura.jpg  https://images.unsplash.com/photo-1564846824194-346b7871b855
+graficos-tablet.jpg  https://images.unsplash.com/photo-1628348068343-c6a848d2b6dd
+documentos.jpg  https://images.unsplash.com/photo-1544377193-33dcf4d68fb5
+livros-direito.jpg  https://images.unsplash.com/photo-1765969934461-2f945e5aacb8
+cidade-noite.jpg  https://images.unsplash.com/photo-1606152536277-5aa1fd33e150
+reuniao-equipe.jpg  https://images.unsplash.com/photo-1573164574572-cb89e39749b4
+lupa.jpg  https://images.unsplash.com/photo-1609877991470-875e44c7d71d
 
 Wikimedia Commons (domínio público):
 ortega-y-gasset.jpg  José Ortega y Gasset, anos 1950, foto de SAS Scandinavian Airlines
