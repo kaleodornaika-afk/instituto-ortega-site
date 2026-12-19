@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Instituto Ortega</title>
-<meta name="claude:search" content="Site institucional minimalista de um instituto de capacitação de servidores municipais, sobre fundo branco. Um grande nó carmim de quatro laços, em traço de pincel, ocupa a tela inicial e recua para o canto nas páginas Missão, Valores, Curso, Pré-inscrição, Contratação e Contato. Cartão de visitas digital; a página do curso traz datas, programa e formulário de pré-inscrição.">
+<meta name="claude:search" content="Site institucional minimalista de um instituto de capacitação de servidores municipais, sobre fundo branco. Um grande nó carmim de quatro laços, em traço de pincel, ocupa a tela inicial e recua para o canto nas páginas Missão, Valores, Cursos, Pré-inscrição, Contratação e Contato. Cartão de visitas digital; a página do curso traz datas, programa e formulário de pré-inscrição.">
 <meta name="description" content="Instituto Ortega. Capacitação de servidores municipais em contratações públicas, controle interno e indicadores de gestão.">
 <meta name="theme-color" content="#B5122B">
 <link rel="icon" href="favicon.png" type="image/png">
@@ -90,6 +90,16 @@ body>footer a{color:inherit;text-decoration:underline;text-underline-offset:3px}
 .form .hp{position:absolute;left:-9999px}
 .status{font-weight:500;min-height:1.6em}
 .status.ok{color:#1F6B3A}.status.erro{color:var(--car)}
+.courses{list-style:none;margin:0;padding:0;display:grid;gap:18px}
+.courses li{border:1px solid var(--line);border-left:4px solid var(--car);padding:24px 26px;display:grid;gap:8px}
+.courses h3{font-weight:700;font-stretch:106%;font-size:22px;line-height:1.25}
+.courses h3 a{text-decoration:none}.courses h3 a:hover{color:var(--car)}
+.courses p{color:#4A4541;font-size:16px}
+.courses .meta{font-size:14px;color:var(--stone)}
+.tag{justify-self:start;font-weight:600;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--stone);background:var(--sand);padding:4px 10px}
+.tag.on{color:#fff;background:var(--car)}
+.go{display:flex;gap:22px;margin-top:4px}
+.go a{font-weight:600;font-size:15px;color:var(--car);text-underline-offset:4px}
 
 @media(max-width:720px){
  .knot{width:64vw;right:-18vw;bottom:auto;top:max(330px,40svh)}
@@ -107,7 +117,7 @@ body>footer a{color:inherit;text-decoration:underline;text-underline-offset:3px}
     <ul>
       <li><a href="#missao">Missão</a></li>
       <li><a href="#valores">Valores</a></li>
-      <li><a href="#curso">Curso</a></li>
+      <li><a href="#cursos">Cursos</a></li>
       <li><a href="#contratacao">Contratação</a></li>
       <li><a href="#inscricao">Pré-inscrição</a></li>
       <li><a href="#contato">Contato</a></li>
@@ -149,8 +159,41 @@ body>footer a{color:inherit;text-decoration:underline;text-underline-offset:3px}
     </ul>
   </div></article>
 
-  <article id="curso"><div class="page">
-    <h2>Curso</h2>
+  <article id="cursos"><div class="page">
+    <h2>Cursos</h2>
+    <p class="big">Cursos presenciais de três dias, em turmas abertas no Rio de Janeiro, para servidores de municípios de todo o Brasil. Cada curso é recomendado para os cargos que decidem sobre o tema, sem exclusividade.</p>
+    <ul class="courses">
+      <li>
+        <span class="tag on">Inscrições abertas</span>
+        <h3><a href="#curso">Controle interno e gestão fiscal municipal</a></h3>
+        <p>Planejamento, LRF, contratações e o que os tribunais de contas avaliam, do orçamento de 2027 ao último ano de mandato.</p>
+        <p class="meta">16 a 18 de março e 27 a 29 de abril de 2027 · Recomendado para controladores internos e secretários de fazenda, finanças e planejamento</p>
+        <p class="go"><a href="#curso">Programa</a> <a href="#inscricao" data-turma="Turma 1, 16 a 18/03/2027">Pré-inscrição</a></p>
+      </li>
+      <li>
+        <span class="tag">Previsto · setembro de 2027</span>
+        <h3><a href="#curso-ia">IA no município: usar, contratar e controlar</a></h3>
+        <p>Governança, contratação e controle de inteligência artificial na prefeitura: LGPD, Lei 14.133, decreto municipal de IA e o olhar do controle. Não é um curso de ferramentas.</p>
+        <p class="meta">21 a 23 de setembro de 2027 (previsto) · Recomendado para TI, controle interno, procuradoria, encarregado de dados e contratações</p>
+        <p class="go"><a href="#curso-ia">Programa</a> <a href="#inscricao" data-turma="IA no município, 21 a 23/09/2027 (previsto)">Manifestar interesse</a></p>
+      </li>
+    </ul>
+    <div>
+      <h3 class="title">Previstos para 2027</h3>
+      <p class="small">Datas e programas em definição. A pré-inscrição registra o interesse e avisamos quando a turma abrir.</p>
+    </div>
+    <ul class="list">
+      <li><span class="n">Maio</span><h3>Saúde e Fundo Municipal de Saúde</h3><p>Gestão do fundo, aplicação mínima em saúde, contratações e prestação de contas. Recomendado para secretários de saúde, gestores do fundo e controle interno.</p></li>
+      <li><span class="n">Junho</span><h3>Educação: Fundeb, VAAR e o novo PNE</h3><p>Financiamento, condicionalidades do VAAR, novo Plano Nacional de Educação e Sistema Nacional de Educação. Recomendado para secretários de educação, contadores e conselheiros.</p></li>
+      <li><span class="n">Agosto</span><h3>Obras públicas: do projeto à entrega</h3><p>Planejamento, projeto, licitação, fiscalização e recebimento de obras pela Lei 14.133. Recomendado para engenheiros, fiscais de contrato e secretários de obras.</p></li>
+      <li><span class="n">Outubro</span><h3>Prefeitos: a segunda metade do mandato</h3><p>Prioridades, riscos e regras de fim de mandato antes do ano eleitoral. Recomendado para prefeitos, vice-prefeitos, chefes de gabinete e secretários.</p></li>
+      <li><span class="n">Novembro</span><h3>Tributação municipal e reforma tributária</h3><p>Do ISS ao IBS, cadastro, fiscalização e receita própria na transição. Recomendado para secretários de fazenda, auditores fiscais e procuradores.</p></li>
+    </ul>
+    <p class="small">Em preparação: agentes de contratação e fiscais de contrato, emendas parlamentares e transferências, concessões e PPPs, câmaras municipais e condutas vedadas em ano eleitoral (2028).</p>
+  </div></article>
+
+  <article id="curso" data-nav="cursos"><div class="page">
+    <h2>Controle e fazenda</h2>
     <div>
       <p class="n">Curso aberto · 3 dias · 24 horas</p>
       <h3 class="title">Controle interno e gestão fiscal municipal</h3>
@@ -174,7 +217,32 @@ body>footer a{color:inherit;text-decoration:underline;text-underline-offset:3px}
     </ul>
     <p class="txt">Os participantes levam o calendário de obrigações fiscais 2027–2028, um checklist de fim de mandato e modelos de matriz de riscos e de plano de 90 dias. O corpo docente é formado por mestres e doutores com prática nos temas, com nomes fixos divulgados na abertura das inscrições.</p>
     <p class="small">Preço único por inscrição, igual para todos os órgãos. Enviamos proposta, programa, minicurrículos e certidões. Deslocamento e hospedagem ficam a cargo de cada órgão.</p>
-    <p><a class="btn" href="#inscricao">Fazer pré-inscrição</a></p>
+    <p><a class="btn" href="#inscricao" data-turma="Turma 1, 16 a 18/03/2027">Fazer pré-inscrição</a></p>
+  </div></article>
+
+  <article id="curso-ia" data-nav="cursos"><div class="page">
+    <h2>IA no município</h2>
+    <div>
+      <p class="n">Curso aberto · 3 dias · 24 horas · previsto</p>
+      <h3 class="title">IA no município: usar, contratar e controlar</h3>
+      <p class="big">Cada dia responde a uma pergunta do gestor: posso usar, como compro, como governo e controlo. O foco é governança, contratação e controle, não ferramentas.</p>
+    </div>
+    <dl class="facts">
+      <div><dt>Turma</dt><dd>21 a 23 de setembro de 2027<br><span class="small">Data prevista</span></dd></div>
+      <div><dt>Horário</dt><dd>Terça a quinta, 8h30 às 18h</dd></div>
+      <div><dt>Local</dt><dd>Rio de Janeiro, RJ</dd></div>
+      <div><dt>Certificado</dt><dd>24 horas, com lista de presença</dd></div>
+    </dl>
+    <div class="txt">
+      <p><strong>Recomendado para</strong> o núcleo que decide sobre IA no município: secretários de administração, governo ou inovação, TI, controle interno, procuradoria, encarregado de dados (LGPD) e agentes de contratação. Câmaras municipais também podem inscrever. A oficina final é feita por município, por isso sugerimos inscrever a equipe.</p>
+    </div>
+    <ul class="list">
+      <li><span class="n">Dia 1</span><h3>Usar IA com segurança</h3><p>O que a IA faz e não faz; casos municipais (atendimento, protocolo, minutas, dados fiscais); LGPD, LAI e alertas dos tribunais de contas; oficina de documento oficial revisado, com declaração de uso.</p></li>
+      <li><span class="n">Dia 2</span><h3>Contratar IA pela Lei 14.133</h3><p>Comprar, desenvolver ou receber solução cedida; ETP, matriz de riscos, prova de conceito e pesquisa de preços; cláusulas de dados, treinamento do modelo e saída do fornecedor; contrato de solução inovadora (LC 182/2021).</p></li>
+      <li><span class="n">Dia 3</span><h3>Governar e controlar</h3><p>Comitê, inventário de usos, classificação de risco e relatório de impacto; como o controle interno e os tribunais de contas auditam IA. Oficina por município: minuta de decreto de uso de IA e plano de 90 dias.</p></li>
+    </ul>
+    <p class="txt">Os participantes levam modelo de decreto, modelo de ETP para solução de IA, checklist LGPD e roteiro de auditoria. Toda prática usa dados fictícios. O programa é revisto antes da turma para refletir o marco legal da IA em tramitação no Congresso. O curso não tem patrocínio de fornecedores de tecnologia.</p>
+    <p><a class="btn" href="#inscricao" data-turma="IA no município, 21 a 23/09/2027 (previsto)">Manifestar interesse</a></p>
   </div></article>
 
   <article id="inscricao"><div class="page">
@@ -191,10 +259,12 @@ body>footer a{color:inherit;text-decoration:underline;text-underline-offset:3px}
       <label>E-mail<input name="email" type="email" autocomplete="email" required></label>
       <label>Telefone ou WhatsApp<input name="telefone" type="tel" autocomplete="tel" required></label>
       <fieldset>
-        <legend>Turma</legend>
-        <label class="opt"><input type="radio" name="turma" value="Turma 1, 16 a 18/03/2027" required> 16 a 18 de março de 2027</label>
-        <label class="opt"><input type="radio" name="turma" value="Turma 2, 27 a 29/04/2027"> 27 a 29 de abril de 2027</label>
-        <label class="opt"><input type="radio" name="turma" value="Qualquer uma"> Qualquer uma</label>
+        <legend>Curso e turma</legend>
+        <label class="opt"><input type="radio" name="turma" value="Turma 1, 16 a 18/03/2027" required> Controle interno e gestão fiscal · 16 a 18 de março de 2027</label>
+        <label class="opt"><input type="radio" name="turma" value="Turma 2, 27 a 29/04/2027"> Controle interno e gestão fiscal · 27 a 29 de abril de 2027</label>
+        <label class="opt"><input type="radio" name="turma" value="Controle e fazenda, qualquer turma"> Controle interno e gestão fiscal · qualquer das duas</label>
+        <label class="opt"><input type="radio" name="turma" value="IA no município, 21 a 23/09/2027 (previsto)"> IA no município · 21 a 23 de setembro de 2027 (previsto)</label>
+        <label class="opt"><input type="radio" name="turma" value="Outro curso previsto (ver mensagem)"> Outro curso previsto (indique na mensagem)</label>
       </fieldset>
       <label>Quantas pessoas do órgão pretendem participar?<input name="participantes" type="number" min="1" max="50" inputmode="numeric"></label>
       <label>Mensagem (opcional)<textarea name="mensagem" rows="3"></textarea></label>
@@ -244,7 +314,8 @@ const show=()=>{
   const p=pages.find(a=>a.id===id)||pages[0];
   pages.forEach(a=>a.classList.toggle('on',a===p));
   document.body.classList.toggle('inner',p.id!=='inicio');
-  links.forEach(l=>l.getAttribute('href')==='#'+p.id?l.setAttribute('aria-current','page'):l.removeAttribute('aria-current'));
+  const nav=p.dataset.nav||p.id;
+  links.forEach(l=>l.getAttribute('href')==='#'+nav?l.setAttribute('aria-current','page'):l.removeAttribute('aria-current'));
   document.title=p.id==='inicio'?'Instituto Ortega':p.querySelector('h2').textContent+' · Instituto Ortega';
   if(id)window.scrollTo(0,0);
 };
@@ -253,6 +324,7 @@ history.scrollRestoration='manual';
 show();
 addEventListener('load',()=>setTimeout(()=>scrollTo(0,0)));
 const f=document.querySelector('.form'),st=f.querySelector('.status');
+document.querySelectorAll('a[data-turma]').forEach(a=>a.addEventListener('click',()=>{const r=f.querySelector('input[name=turma][value="'+a.dataset.turma+'"]');if(r)r.checked=true;}));
 const q=new URLSearchParams(location.search).get('r');
 if(q){st.textContent=q==='ok'?'Pré-inscrição recebida. Entraremos em contato em breve.':'Não foi possível enviar. Escreva para contato@institutoortega.com.';st.className='status '+(q==='ok'?'ok':'erro');}
 f.addEventListener('submit',async e=>{

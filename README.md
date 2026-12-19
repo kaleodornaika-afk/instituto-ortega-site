@@ -4,7 +4,7 @@ Site institucional do Instituto Ortega (capacitação de servidores municipais).
 
 - `public/` é o site publicado: `index.html`, `logo.svg`, `no.svg` (o nó), `favicon.png` e `apple-touch-icon.png`.
 - A publicação é automática: o Worker `instituto-ortega` do Cloudflare (Workers Builds, configurado em `wrangler.jsonc`) publica o conteúdo de `public/` a cada alteração no ramo `main`. Não há etapa de build de site; o Cloudflare só roda `npx wrangler deploy`.
-- Para alterar um texto, edite `public/index.html`. As seções (Início, Missão, Valores, Curso, Pré-inscrição, Contratação, Contato) estão todas nesse arquivo.
+- Para alterar um texto, edite `public/index.html`. As seções (Início, Missão, Valores, Cursos [visão geral, Controle e fazenda, IA no município], Pré-inscrição, Contratação, Contato) estão todas nesse arquivo.
 
 ## Pré-inscrição
 - O formulário da página Pré-inscrição envia para `/api/pre-inscricao`, tratado por `src/index.js`.

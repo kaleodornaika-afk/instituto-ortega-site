@@ -14,7 +14,7 @@ const CAMPOS = [
   ["uf", "UF", true],
   ["email", "E-mail", true],
   ["telefone", "Telefone/WhatsApp", true],
-  ["turma", "Turma", true],
+  ["turma", "Curso/turma", true],
   ["participantes", "Nº de participantes", false],
   ["mensagem", "Mensagem", false],
 ];
