@@ -7,6 +7,7 @@ on:
   push:
     branches: [main]
     paths: [scripts/ig/lote.json]
+  workflow_dispatch:
 
 concurrency:
   group: instagram

@@ -29,6 +29,8 @@ from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
 BRASILIA = dt.timezone(dt.timedelta(hours=-3))
+# O Cloudflare recusa (403) o agente padrão do Python; usamos um nome próprio.
+AGENTE = "Mozilla/5.0 (compatible; InstitutoOrtegaPublicador/1.0; +https://institutoortega.com)"
 
 
 def falha(msg):
@@ -55,14 +57,24 @@ def graph(metodo, caminho, params=None):
 
 
 def conferir_url(url):
+    bloqueios = 0
     for tentativa in range(10):
         try:
-            req = urllib.request.Request(url, method="HEAD")
+            req = urllib.request.Request(url, method="HEAD", headers={"User-Agent": AGENTE})
             with urllib.request.urlopen(req, timeout=30) as r:
                 tipo = r.headers.get("Content-Type", "")
                 if r.status == 200 and "jpeg" in tipo:
-                    return
+                    return True
                 print(f"  {url}: status {r.status}, tipo {tipo!r}")
+        except urllib.error.HTTPError as e:
+            print(f"  {url}: {e}")
+            if e.code in (403, 429, 503):
+                bloqueios += 1
+                if bloqueios >= 3:
+                    # Proteção anti-robô do Cloudflare barrando o GitHub, não a Meta.
+                    # Seguimos: se a Meta não conseguir baixar, o container dá erro.
+                    print("  aviso: conferência barrada pelo site; a Meta tentará baixar mesmo assim")
+                    return False
         except urllib.error.URLError as e:
             print(f"  {url}: {e}")
         time.sleep(30)
@@ -131,8 +143,8 @@ def main():
     urls = [f"{site}/ig/{nome}/{img.name}" for img in imagens]
     print(f"Post {nome}: {len(urls)} imagem(ns), legenda com {len(legenda)} caracteres.")
     for u in urls:
-        conferir_url(u)
-        print(f"  ok {u}")
+        if conferir_url(u):
+            print(f"  ok {u}")
     if simular:
         print("Simulação: arquivos e URLs conferidos, nada publicado.")
         return
