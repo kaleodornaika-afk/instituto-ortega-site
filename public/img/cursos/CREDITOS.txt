@@ -1,0 +1,8 @@
+Fotos do Unsplash (licença Unsplash: uso comercial gratuito, sem atribuição obrigatória). Originais em scripts/ig/fotos.
+controle-fazenda.jpg  https://images.unsplash.com/photo-1642043175009-5997b3a078d8
+transferencias.jpg    https://images.unsplash.com/photo-1544377193-33dcf4d68fb5
+juridico.jpg          https://images.unsplash.com/photo-1765969934461-2f945e5aacb8
+ppps.jpg              https://images.unsplash.com/photo-1541888946425-d81bb19240f5
+ia.jpg                https://images.unsplash.com/photo-1697577418970-95d99b5a55cf
+lideranca.jpg         https://images.unsplash.com/photo-1573164574572-cb89e39749b4
+integridade.jpg       https://images.unsplash.com/photo-1609877991470-875e44c7d71d

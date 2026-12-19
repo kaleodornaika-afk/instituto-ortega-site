@@ -91,7 +91,9 @@ body>footer a{color:inherit;text-decoration:underline;text-underline-offset:3px}
 .status{font-weight:500;min-height:1.6em}
 .status.ok{color:#1F6B3A}.status.erro{color:var(--car)}
 .courses{list-style:none;margin:0;padding:0;display:grid;gap:18px}
-.courses li{border:1px solid var(--line);border-left:4px solid var(--car);padding:24px 26px;display:grid;gap:8px}
+.courses>li{border:1px solid var(--line);border-top:4px solid var(--car);display:flex;flex-direction:column;background:#fff}
+.cimg{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.cbody{padding:22px 24px 24px;display:grid;gap:10px;align-content:start}
 .courses h3{font-weight:700;font-stretch:106%;font-size:22px;line-height:1.25}
 .courses h3 a{text-decoration:none}.courses h3 a:hover{color:var(--car)}
 .courses p{color:#4A4541;font-size:16px}
@@ -113,6 +115,9 @@ body>footer a{color:inherit;text-decoration:underline;text-underline-offset:3px}
 .rec{background:var(--sand);border-left:3px solid var(--car);padding:12px 16px;display:grid;gap:4px}
 .rec-l{font-weight:700;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--car)}
 .courses .rec p{color:var(--ink);font-size:16px;font-weight:500}
+#cursos .page{max-width:1160px}
+#cursos .page>.big,#cursos .page>.txt{max-width:720px}
+@media(min-width:900px){.courses{grid-template-columns:1fr 1fr;align-items:start;gap:28px}}
 
 @media(max-width:720px){
  .knot{width:64vw;right:-18vw;bottom:auto;top:max(330px,40svh)}
@@ -215,6 +220,8 @@ body>footer a{color:inherit;text-decoration:underline;text-underline-offset:3px}
     <p class="txt">Cada curso termina com uma oficina da qual o participante sai com um produto aplicável ao seu órgão. O “recomendado para” indica o público principal, sem exclusividade. Corpo docente com mestrado ou doutorado e experiência prática na administração pública, com nomes divulgados por turma. Preço único por inscrição, igual para todos os órgãos.</p>
     <ul class="courses">
       <li>
+        <img class="cimg" src="img/cursos/controle-fazenda.jpg" alt="Calculadora e planilhas" width="960" height="540" loading="lazy">
+        <div class="cbody">
         <span class="tag on">Inscrições abertas</span>
         <h3>Controle e fazenda: fechar o mandato com as contas em ordem</h3>
         <p class="meta"><strong>16 a 18 de março de 2027 e 27 a 29 de abril de 2027</strong> · Rio de Janeiro · 24 horas</p>
@@ -228,8 +235,11 @@ body>footer a{color:inherit;text-decoration:underline;text-underline-offset:3px}
           </div>
         </details>
         <p class="go"><a href="#inscricao" data-turma="Controle e fazenda · 16 a 18/03/2027">Fazer pré-inscrição</a></p>
+        </div>
       </li>
       <li>
+        <img class="cimg" src="img/cursos/transferencias.jpg" alt="Documentos sobre a mesa" width="960" height="540" loading="lazy">
+        <div class="cbody">
         <span class="tag">Pré-inscrição aberta</span>
         <h3>Transferências e emendas: captar, executar e prestar contas</h3>
         <p class="meta"><strong>11 a 13 de maio de 2027</strong> · Rio de Janeiro · 24 horas</p>
@@ -243,8 +253,11 @@ body>footer a{color:inherit;text-decoration:underline;text-underline-offset:3px}
           </div>
         </details>
         <p class="go"><a href="#inscricao" data-turma="Transferências e emendas · 11 a 13/05/2027">Fazer pré-inscrição</a></p>
+        </div>
       </li>
       <li>
+        <img class="cimg" src="img/cursos/juridico.jpg" alt="Livros jurídicos na estante" width="960" height="540" loading="lazy">
+        <div class="cbody">
         <span class="tag">Pré-inscrição aberta</span>
         <h3>Assessoria jurídica e procuradoria: pareceres que resistem ao controle</h3>
         <p class="meta"><strong>15 a 17 de junho de 2027</strong> · Rio de Janeiro · 24 horas</p>
@@ -258,8 +271,11 @@ body>footer a{color:inherit;text-decoration:underline;text-underline-offset:3px}
           </div>
         </details>
         <p class="go"><a href="#inscricao" data-turma="Assessoria jurídica e procuradoria · 15 a 17/06/2027">Fazer pré-inscrição</a></p>
+        </div>
       </li>
       <li>
+        <img class="cimg" src="img/cursos/ppps.jpg" alt="Equipe em canteiro de obras" width="960" height="540" loading="lazy">
+        <div class="cbody">
         <span class="tag">Pré-inscrição aberta</span>
         <h3>PPPs e concessões municipais</h3>
         <p class="meta"><strong>24 a 26 de agosto de 2027</strong> · Rio de Janeiro · 24 horas</p>
@@ -273,8 +289,11 @@ body>footer a{color:inherit;text-decoration:underline;text-underline-offset:3px}
           </div>
         </details>
         <p class="go"><a href="#inscricao" data-turma="PPPs e concessões municipais · 24 a 26/08/2027">Fazer pré-inscrição</a></p>
+        </div>
       </li>
       <li>
+        <img class="cimg" src="img/cursos/ia.jpg" alt="Chip de inteligência artificial" width="960" height="540" loading="lazy">
+        <div class="cbody">
         <span class="tag">Pré-inscrição aberta</span>
         <h3>IA no município: usar, contratar e controlar</h3>
         <p class="meta"><strong>21 a 23 de setembro de 2027</strong> · Rio de Janeiro · 24 horas</p>
@@ -288,8 +307,11 @@ body>footer a{color:inherit;text-decoration:underline;text-underline-offset:3px}
           </div>
         </details>
         <p class="go"><a href="#inscricao" data-turma="IA no município · 21 a 23/09/2027">Fazer pré-inscrição</a></p>
+        </div>
       </li>
       <li>
+        <img class="cimg" src="img/cursos/lideranca.jpg" alt="Reunião de equipe" width="960" height="540" loading="lazy">
+        <div class="cbody">
         <span class="tag">Pré-inscrição aberta</span>
         <h3>Liderar a secretaria: equipe, crise, negociação e comunicação</h3>
         <p class="meta"><strong>19 a 21 de outubro de 2027</strong> · Rio de Janeiro · 24 horas</p>
@@ -303,8 +325,11 @@ body>footer a{color:inherit;text-decoration:underline;text-underline-offset:3px}
           </div>
         </details>
         <p class="go"><a href="#inscricao" data-turma="Liderar a secretaria · 19 a 21/10/2027">Fazer pré-inscrição</a></p>
+        </div>
       </li>
       <li>
+        <img class="cimg" src="img/cursos/integridade.jpg" alt="Lupa sobre documento" width="960" height="540" loading="lazy">
+        <div class="cbody">
         <span class="tag">Pré-inscrição aberta</span>
         <h3>Integridade e combate à corrupção no município</h3>
         <p class="meta"><strong>9 a 11 de novembro de 2027</strong> · Rio de Janeiro · 24 horas</p>
@@ -318,6 +343,7 @@ body>footer a{color:inherit;text-decoration:underline;text-underline-offset:3px}
           </div>
         </details>
         <p class="go"><a href="#inscricao" data-turma="Integridade e combate à corrupção no município · 09 a 11/11/2027">Fazer pré-inscrição</a></p>
+        </div>
       </li>
     </ul>
   </div></article>
