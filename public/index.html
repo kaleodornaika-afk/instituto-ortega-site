@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Instituto Ortega</title>
-<meta name="claude:search" content="Site institucional minimalista de um instituto de capacitação de servidores municipais, sobre fundo branco. Um grande nó carmim de quatro laços, em traço de pincel, ocupa a tela inicial e recua para o canto nas páginas Missão, Valores, Curso, Contratação e Contato. Cartão de visitas digital, sem chamadas de venda.">
+<meta name="claude:search" content="Site institucional minimalista de um instituto de capacitação de servidores municipais, sobre fundo branco. Um grande nó carmim de quatro laços, em traço de pincel, ocupa a tela inicial e recua para o canto nas páginas Missão, Valores, Curso, Pré-inscrição, Contratação e Contato. Cartão de visitas digital; a página do curso traz datas, programa e formulário de pré-inscrição.">
 <meta name="description" content="Instituto Ortega. Capacitação de servidores municipais em contratações públicas, controle interno e indicadores de gestão.">
 <meta name="theme-color" content="#B5122B">
 <link rel="icon" href="favicon.png" type="image/png">
@@ -70,6 +70,27 @@ body>footer{position:relative;z-index:1;padding:0 clamp(20px,5vw,72px) 32px;font
 .inner>footer{display:block}
 body>footer a{color:inherit;text-decoration:underline;text-underline-offset:3px}
 
+/* curso e pré-inscrição */
+.title{font-weight:700;font-stretch:108%;font-size:clamp(26px,2.6vw,32px);line-height:1.15;margin:8px 0 14px}
+.facts{margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px 28px;padding:24px;background:var(--sand)}
+.facts dt{font-weight:600;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--stone)}
+.facts dd{margin:0;font-weight:500}
+.btn,.form button{display:inline-flex;align-items:center;min-height:48px;padding:0 26px;background:var(--car);color:#fff;border:0;font:600 16px 'Archivo',system-ui,sans-serif;text-decoration:none;cursor:pointer}
+.btn:hover,.form button:hover{background:#951024}
+.form button:disabled{opacity:.6;cursor:wait}
+.form{display:grid;gap:18px}
+.form label{display:grid;gap:6px;font-weight:500;font-size:15px}
+.form input:not([type=radio]):not([type=checkbox]),.form textarea{width:100%;font:400 17px 'Archivo',system-ui,sans-serif;color:var(--ink);padding:11px 12px;border:1px solid #CFC7C0;border-radius:0;background:#fff}
+.form input:focus,.form textarea:focus{outline:2px solid var(--car);outline-offset:0;border-color:var(--car)}
+.form .row{display:grid;grid-template-columns:1fr 90px;gap:14px}
+.form fieldset{border:0;margin:0;padding:0;display:grid;gap:8px}
+.form legend{font-weight:500;font-size:15px;margin-bottom:6px}
+.form .opt{display:flex;gap:10px;align-items:flex-start;font-weight:400}
+.form .opt input{margin-top:6px;accent-color:var(--car)}
+.form .hp{position:absolute;left:-9999px}
+.status{font-weight:500;min-height:1.6em}
+.status.ok{color:#1F6B3A}.status.erro{color:var(--car)}
+
 @media(max-width:720px){
  .knot{width:64vw;right:-18vw;bottom:auto;top:max(330px,40svh)}
  body.inner .knot{transform:scale(1.3);opacity:.07}
@@ -88,6 +109,7 @@ body>footer a{color:inherit;text-decoration:underline;text-underline-offset:3px}
       <li><a href="#valores">Valores</a></li>
       <li><a href="#curso">Curso</a></li>
       <li><a href="#contratacao">Contratação</a></li>
+      <li><a href="#inscricao">Pré-inscrição</a></li>
       <li><a href="#contato">Contato</a></li>
     </ul>
   </nav>
@@ -101,7 +123,8 @@ body>footer a{color:inherit;text-decoration:underline;text-underline-offset:3px}
     </div>
     <dl class="card">
       <div><dt>Contato</dt><dd><a href="mailto:contato@institutoortega.com">contato@institutoortega.com</a></dd></div>
-      <div><dt>Turmas</dt><dd>Rio de Janeiro, RJ<br>Abertas a municípios de todo o Brasil</dd></div>
+      <div><dt>Telefone</dt><dd><a href="https://wa.me/5516997814110">(16) 99781-4110</a></dd></div>
+      <div><dt>Próxima turma</dt><dd><a href="#curso">16 a 18 de março de 2027</a><br>Rio de Janeiro, RJ · aberta a municípios de todo o Brasil</dd></div>
     </dl>
   </article>
 
@@ -128,13 +151,59 @@ body>footer a{color:inherit;text-decoration:underline;text-underline-offset:3px}
 
   <article id="curso"><div class="page">
     <h2>Curso</h2>
-    <p class="big">Gestão municipal: contratações, controle e indicadores. Três dias presenciais, 24 horas, em turma aberta no Rio de Janeiro, para servidores de municípios de todo o Brasil.</p>
+    <div>
+      <p class="n">Curso aberto · 3 dias · 24 horas</p>
+      <h3 class="title">Controle interno e gestão fiscal municipal</h3>
+      <p class="big">Do orçamento de 2027 ao último ano de mandato: planejamento, LRF, contratações e o que os tribunais de contas avaliam.</p>
+    </div>
+    <dl class="facts">
+      <div><dt>Turma 1</dt><dd>16 a 18 de março de 2027</dd></div>
+      <div><dt>Turma 2</dt><dd>27 a 29 de abril de 2027</dd></div>
+      <div><dt>Horário</dt><dd>Terça a quinta, 8h30 às 18h</dd></div>
+      <div><dt>Local</dt><dd>Rio de Janeiro, RJ<br><span class="small">Local do evento a definir</span></dd></div>
+      <div><dt>Público</dt><dd>Prefeituras, câmaras e consórcios de todo o Brasil</dd></div>
+      <div><dt>Certificado</dt><dd>24 horas, com lista de presença</dd></div>
+    </dl>
+    <div class="txt">
+      <p><strong>Recomendado para</strong> controladores internos, secretários de fazenda, finanças e planejamento, e assessores e equipes técnicas dessas áreas, inclusive contadores que atendem a prefeitura. As falhas que mais pesam nas contas dependem do controle e da fazenda, por isso sugerimos inscrever a dupla do mesmo município.</p>
+    </div>
     <ul class="list">
-      <li><span class="n">Dia 1</span><h3>Lei 14.133</h3><p>Planejamento, contratação e gestão de contratos.</p></li>
-      <li><span class="n">Dia 2</span><h3>Controle interno e integridade</h3><p>Riscos, controles e responsabilização.</p></li>
-      <li><span class="n">Dia 3</span><h3>Indicadores de gestão</h3><p>IEG-M e IRALC, com elaboração de um plano de ação de 90 dias para o município.</p></li>
+      <li><span class="n">Dia 1</span><h3>Planejamento, orçamento e LRF</h3><p>Ciclo PPA, LDO e LOA; LRF na prática (receita corrente líquida, pessoal, dívida, RREO e RGF); fim de mandato em 2028 (arts. 21 e 42); do ISS ao IBS na reforma tributária.</p></li>
+      <li><span class="n">Dia 2</span><h3>Contratações e controle interno</h3><p>Lei 14.133 para quem paga e controla; execução com impacto fiscal (reajuste, aditivos, restos a pagar); linhas de defesa (art. 169) e relatório anual do controle interno; integridade e gestão de riscos.</p></li>
+      <li><span class="n">Dia 3</span><h3>Indicadores, contas e plano de 90 dias</h3><p>IEGM; Siconfi e MSC; falhas recorrentes nos pareceres prévios. Oficina com os dados do próprio município e plano de 90 dias assinado pela dupla controle e fazenda.</p></li>
     </ul>
-    <p class="small">Datas, local e valor de cada turma são divulgados na abertura das inscrições. Os instrutores são nomeados por turma.</p>
+    <p class="txt">Os participantes levam o calendário de obrigações fiscais 2027–2028, um checklist de fim de mandato e modelos de matriz de riscos e de plano de 90 dias. O corpo docente é formado por mestres e doutores com prática nos temas, com nomes fixos divulgados na abertura das inscrições.</p>
+    <p class="small">Preço único por inscrição, igual para todos os órgãos. Enviamos proposta, programa, minicurrículos e certidões. Deslocamento e hospedagem ficam a cargo de cada órgão.</p>
+    <p><a class="btn" href="#inscricao">Fazer pré-inscrição</a></p>
+  </div></article>
+
+  <article id="inscricao"><div class="page">
+    <h2>Pré-inscrição</h2>
+    <p class="txt">A pré-inscrição não gera cobrança nem compromisso. Com ela, enviamos ao órgão a proposta e os documentos para a contratação.</p>
+    <form class="form" method="post" action="/api/pre-inscricao" novalidate>
+      <label>Nome completo<input name="nome" autocomplete="name" required></label>
+      <label>Cargo<input name="cargo" autocomplete="organization-title" required></label>
+      <label>Órgão<input name="orgao" placeholder="Prefeitura, câmara ou consórcio" required></label>
+      <div class="row">
+        <label>Município<input name="municipio" required></label>
+        <label class="uf">UF<input name="uf" maxlength="2" autocapitalize="characters" required></label>
+      </div>
+      <label>E-mail<input name="email" type="email" autocomplete="email" required></label>
+      <label>Telefone ou WhatsApp<input name="telefone" type="tel" autocomplete="tel" required></label>
+      <fieldset>
+        <legend>Turma</legend>
+        <label class="opt"><input type="radio" name="turma" value="Turma 1, 16 a 18/03/2027" required> 16 a 18 de março de 2027</label>
+        <label class="opt"><input type="radio" name="turma" value="Turma 2, 27 a 29/04/2027"> 27 a 29 de abril de 2027</label>
+        <label class="opt"><input type="radio" name="turma" value="Qualquer uma"> Qualquer uma</label>
+      </fieldset>
+      <label>Quantas pessoas do órgão pretendem participar?<input name="participantes" type="number" min="1" max="50" inputmode="numeric"></label>
+      <label>Mensagem (opcional)<textarea name="mensagem" rows="3"></textarea></label>
+      <label class="hp" aria-hidden="true">Site<input name="site" tabindex="-1" autocomplete="off"></label>
+      <label class="opt"><input type="checkbox" name="lgpd" required> Concordo que o Instituto Ortega use estes dados apenas para tratar desta inscrição.</label>
+      <button type="submit">Enviar pré-inscrição</button>
+      <p class="status" role="status" aria-live="polite"></p>
+    </form>
+    <p class="small">Dúvidas: <a href="mailto:contato@institutoortega.com">contato@institutoortega.com</a> · <a href="https://wa.me/5516997814110">(16) 99781-4110</a></p>
   </div></article>
 
   <article id="contratacao"><div class="page">
@@ -154,13 +223,14 @@ body>footer a{color:inherit;text-decoration:underline;text-underline-offset:3px}
     <h2>Contato</h2>
     <dl class="contact">
       <div><dt>E-mail</dt><dd class="big"><a href="mailto:contato@institutoortega.com">contato@institutoortega.com</a></dd></div>
+      <div><dt>Telefone e WhatsApp</dt><dd class="big"><a href="tel:+5516997814110">(16) 99781-4110</a></dd></div>
       <div><dt>Turmas</dt><dd>Rio de Janeiro, RJ</dd></div>
       <div><dt>Sede</dt><dd>São Paulo, SP</dd></div>
       <div><dt>Razão social</dt><dd>Instituto Ortega de Gestão Pública Ltda.</dd></div>
     </dl>
   </div></article>
 </main>
-<footer>Instituto Ortega · Formação de servidores municipais · <a href="mailto:contato@institutoortega.com">contato@institutoortega.com</a></footer>
+<footer>Instituto Ortega · Formação de servidores municipais · <a href="mailto:contato@institutoortega.com">contato@institutoortega.com</a> · (16) 99781-4110</footer>
 
 <script>
 {
@@ -178,6 +248,22 @@ addEventListener('hashchange',show);
 history.scrollRestoration='manual';
 show();
 addEventListener('load',()=>setTimeout(()=>scrollTo(0,0)));
+const f=document.querySelector('.form'),st=f.querySelector('.status');
+const q=new URLSearchParams(location.search).get('r');
+if(q){st.textContent=q==='ok'?'Pré-inscrição recebida. Entraremos em contato em breve.':'Não foi possível enviar. Escreva para contato@institutoortega.com.';st.className='status '+(q==='ok'?'ok':'erro');}
+f.addEventListener('submit',async e=>{
+  e.preventDefault();
+  if(!f.checkValidity()){st.textContent='Preencha os campos obrigatórios e marque a concordância.';st.className='status erro';f.reportValidity();return;}
+  const d=Object.fromEntries(new FormData(f));
+  const b=f.querySelector('button');b.disabled=true;st.textContent='Enviando…';st.className='status';
+  try{
+    const r=await fetch(f.action,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(d)});
+    const j=await r.json();
+    if(j.ok){f.reset();st.textContent='Pré-inscrição recebida. Entraremos em contato em breve.';st.className='status ok';}
+    else{st.textContent=j.erro||'Não foi possível enviar.';st.className='status erro';}
+  }catch{st.textContent='Não foi possível enviar agora. Escreva para contato@institutoortega.com.';st.className='status erro';}
+  b.disabled=false;
+});
 }
 </script>
 </body>

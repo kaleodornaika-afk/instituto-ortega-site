@@ -1,9 +1,20 @@
 {
-  // Site estático publicado pelo Cloudflare Workers (static assets).
-  // Não há código de servidor: o conteúdo de public/ é servido como está.
+  // Site do Instituto Ortega publicado pelo Cloudflare Workers.
+  // public/ é servido como arquivos estáticos; src/index.js recebe a pré-inscrição
+  // (POST /api/pre-inscricao) e a envia por e-mail via Email Routing.
   "name": "instituto-ortega",
+  "main": "src/index.js",
   "compatibility_date": "2026-12-01",
   "assets": {
-    "directory": "./public"
-  }
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"]
+  },
+  "send_email": [
+    {
+      "name": "PREINSCRICAO",
+      "destination_address": "kaleodornaika@gmail.com"
+    }
+  ],
+  "observability": { "enabled": true }
 }
