@@ -1,0 +1,273 @@
+{
+  "semana": "2026-12-19 (lote 2: 10 posts com fotos, publicados de uma vez)",
+  "posts": [
+    {
+      "data": "2026-12-19-6",
+      "tema": "PPA, LDO e LOA",
+      "laminas": [
+        {
+          "tipo": "capa",
+          "foto": "calculadora.jpg",
+          "lab": "Orçamento público",
+          "titulo": "PPA, LDO e LOA.",
+          "sub": "Três leis, uma só lógica."
+        },
+        {
+          "tipo": "lista",
+          "lab": "CF, art. 165",
+          "titulo": "Quem faz o quê.",
+          "itens": [
+            "**PPA:** o plano de quatro anos. Diretrizes, objetivos e metas.",
+            "**LDO:** as metas e prioridades do ano seguinte. Orienta a LOA.",
+            "**LOA:** o orçamento do ano. Receita estimada, despesa fixada."
+          ],
+          "fonte": "Constituição Federal, art. 165, I a III."
+        }
+      ],
+      "legenda": "PPA, LDO e LOA: três leis, uma só lógica.\n\nO PPA planeja quatro anos. A LDO escolhe as prioridades do ano seguinte. A LOA põe os números.\n\nFonte: Constituição Federal, art. 165.\n\n#orcamentopublico #PPA #LDO #LOA #gestaopublica"
+    },
+    {
+      "data": "2026-12-19-7",
+      "tema": "Limite de despesa com pessoal",
+      "laminas": [
+        {
+          "tipo": "capa",
+          "foto": "predio.jpg",
+          "pos": "50% 40%",
+          "lab": "LRF",
+          "titulo": "54% da receita.",
+          "sub": "O teto de pessoal do Executivo municipal."
+        },
+        {
+          "tipo": "linha",
+          "lab": "Os sinais de alerta",
+          "titulo": "Antes do teto, dois avisos.",
+          "linhas": [
+            [
+              "90%",
+              "Tribunal de contas emite alerta"
+            ],
+            [
+              "95%",
+              "Limite prudencial: vedações"
+            ],
+            [
+              "100%",
+              "Limite máximo: 54%"
+            ]
+          ],
+          "fonte": "LRF, art. 20, III, b; art. 22, par. único; art. 59, § 1º, II. Câmara: 6%."
+        }
+      ],
+      "legenda": "Despesa com pessoal: o Executivo municipal pode gastar até 54% da receita corrente líquida.\n\nAos 90% do limite, o tribunal de contas alerta. Aos 95%, valem as vedações do limite prudencial.\n\nFonte: LRF, arts. 20, 22 e 59.\n\n#LRF #despesacompessoal #gestaofiscal #controleinterno"
+    },
+    {
+      "data": "2026-12-19-8",
+      "tema": "Mínimos constitucionais em educação e saúde",
+      "laminas": [
+        {
+          "tipo": "capa",
+          "foto": "sala-aula.jpg",
+          "lab": "Mínimos constitucionais",
+          "titulo": "25% e 15%.",
+          "sub": "Os dois pisos que o município não pode furar."
+        },
+        {
+          "tipo": "texto",
+          "lab": "Educação e saúde",
+          "titulo": "Sobre a receita de impostos.",
+          "itens": [
+            "**Educação:** ao menos 25% em manutenção e desenvolvimento do ensino.",
+            "**Saúde:** ao menos 15% em ações e serviços públicos de saúde."
+          ],
+          "fonte": "CF, art. 212; LC 141/2012, art. 7º."
+        }
+      ],
+      "legenda": "25% em educação e 15% em saúde: os dois pisos do município.\n\nAs duas contas têm a mesma base: impostos e transferências constitucionais. Descumprir pesa no parecer prévio das contas.\n\nFonte: CF, art. 212; LC 141/2012, art. 7º.\n\n#educacao #saude #gestaofiscal #gestaopublica"
+    },
+    {
+      "data": "2026-12-19-9",
+      "tema": "Lei 14.133: estudo técnico preliminar",
+      "laminas": [
+        {
+          "tipo": "capa",
+          "foto": "agenda.jpg",
+          "lab": "Lei 14.133",
+          "titulo": "Antes de contratar, o ETP.",
+          "sub": "O estudo técnico preliminar e seus cinco itens obrigatórios."
+        },
+        {
+          "tipo": "lista",
+          "lab": "Art. 18, § 2º",
+          "titulo": "O mínimo do ETP.",
+          "itens": [
+            "A necessidade a ser atendida.",
+            "As quantidades estimadas.",
+            "O valor estimado.",
+            "Por que parcelar ou não.",
+            "A conclusão sobre a viabilidade."
+          ],
+          "fonte": "Lei 14.133/2021, art. 18, § 1º, I, IV, VI, VIII e XIII, e § 2º."
+        }
+      ],
+      "legenda": "Antes de contratar, o ETP (estudo técnico preliminar).\n\nA lei lista treze elementos. Cinco são obrigatórios em qualquer caso; a ausência dos demais precisa ser justificada.\n\nFonte: Lei 14.133/2021, art. 18, §§ 1º e 2º.\n\n#lei14133 #licitacoes #ETP #contratacoespublicas"
+    },
+    {
+      "data": "2026-12-19-10",
+      "tema": "PNCP e eficácia do contrato",
+      "laminas": [
+        {
+          "tipo": "capa",
+          "foto": "notebook-planilha.jpg",
+          "lab": "Lei 14.133",
+          "titulo": "Sem PNCP, sem eficácia.",
+          "sub": "O contrato assinado só produz efeitos depois de divulgado."
+        },
+        {
+          "tipo": "linha",
+          "lab": "Art. 94",
+          "titulo": "Prazo para divulgar.",
+          "linhas": [
+            [
+              "20 dias",
+              "úteis, se houve licitação"
+            ],
+            [
+              "10 dias",
+              "úteis, na contratação direta"
+            ]
+          ],
+          "corpo": [
+            "Contados da assinatura. Vale também para os aditamentos."
+          ],
+          "fonte": "Lei 14.133/2021, art. 94, I e II."
+        }
+      ],
+      "legenda": "Sem PNCP, sem eficácia.\n\nA divulgação no Portal Nacional de Contratações Públicas é condição para o contrato e seus aditivos produzirem efeitos: 20 dias úteis após a assinatura, se houve licitação; 10, na contratação direta.\n\nFonte: Lei 14.133/2021, art. 94.\n\n#lei14133 #PNCP #contratacoespublicas #transparencia"
+    },
+    {
+      "data": "2026-12-19-11",
+      "tema": "Controle interno na Constituição",
+      "laminas": [
+        {
+          "tipo": "capa",
+          "foto": "sala-reuniao.jpg",
+          "lab": "Controle interno",
+          "titulo": "Quatro missões na Constituição.",
+          "sub": "E uma responsabilidade pessoal."
+        },
+        {
+          "tipo": "lista",
+          "lab": "CF, art. 74",
+          "titulo": "O que o controle interno faz.",
+          "itens": [
+            "Avalia metas do PPA e a execução do orçamento.",
+            "Confere a legalidade e os resultados da gestão.",
+            "Controla crédito, avais, garantias, direitos e haveres.",
+            "Apoia o controle externo."
+          ],
+          "fonte": "CF, arts. 31 e 74. Viu irregularidade e não comunicou ao tribunal de contas? Responde junto (§ 1º)."
+        }
+      ],
+      "legenda": "Controle interno: quatro missões na Constituição.\n\nE um alerta: quem souber de irregularidade e não der ciência ao tribunal de contas responde solidariamente (CF, art. 74, § 1º).\n\n#controleinterno #gestaopublica #tribunaldecontas"
+    },
+    {
+      "data": "2026-12-19-12",
+      "tema": "Ortega y Gasset",
+      "laminas": [
+        {
+          "tipo": "retrato",
+          "foto": "ortega-y-gasset.jpg",
+          "pos": "30% 40%",
+          "credito": "Foto: SAS, anos 1950. Domínio público.",
+          "lab": "Por que Ortega",
+          "titulo": "José Ortega y Gasset (1883–1955).",
+          "corpo": [
+            "Filósofo espanhol. Para ele, ninguém age fora da sua circunstância."
+          ],
+          "zoom": 1.7
+        },
+        {
+          "tipo": "citacao",
+          "lab": "Meditações do Quixote, 1914",
+          "texto": "Eu sou eu e a minha circunstância.",
+          "autor": "José Ortega y Gasset",
+          "apoio": "O gestor municipal também: a lei, o orçamento, o tribunal de contas e a cidade. É dessa circunstância que tratamos."
+        }
+      ],
+      "legenda": "Por que Ortega?\n\nO nome homenageia José Ortega y Gasset (1883–1955), filósofo espanhol. \"Eu sou eu e a minha circunstância\" (Meditações do Quixote, 1914).\n\nO servidor público decide dentro de uma circunstância: lei, orçamento, controle e cidade. É dela que tratamos aqui.\n\nFoto: SAS Scandinavian Airlines, anos 1950, domínio público (Wikimedia Commons).\n\n#ortegaygasset #gestaopublica #institutoortega"
+    },
+    {
+      "data": "2026-12-19-13",
+      "tema": "Transparência em tempo real",
+      "laminas": [
+        {
+          "tipo": "capa",
+          "foto": "painel-dados.jpg",
+          "lab": "Transparência",
+          "titulo": "Em tempo real.",
+          "sub": "Receita e despesa no portal, sem esperar o fim do mês."
+        },
+        {
+          "tipo": "texto",
+          "lab": "LRF, art. 48-A",
+          "titulo": "O que precisa aparecer.",
+          "itens": [
+            "**Despesa:** cada ato, com valor, favorecido e procedimento de contratação.",
+            "**Receita:** todo lançamento e recebimento, inclusive extraordinário."
+          ],
+          "fonte": "LRF, art. 48, § 1º, II, e art. 48-A, I e II."
+        }
+      ],
+      "legenda": "Transparência em tempo real: não é opcional.\n\nA LRF exige que a execução orçamentária e financeira esteja disponível na internet em tempo real, com o detalhe de cada despesa e de cada receita.\n\nFonte: LRF, art. 48, § 1º, II, e art. 48-A.\n\n#transparencia #LRF #portaldatransparencia #gestaopublica"
+    },
+    {
+      "data": "2026-12-19-14",
+      "tema": "Recebimento de obras",
+      "laminas": [
+        {
+          "tipo": "capa",
+          "foto": "obra.jpg",
+          "pos": "50% 60%",
+          "lab": "Lei 14.133 · Obras",
+          "titulo": "Receber a obra em duas etapas.",
+          "sub": "Provisório e definitivo, cada um por quem a lei indica."
+        },
+        {
+          "tipo": "texto",
+          "lab": "Art. 140, I",
+          "titulo": "Quem recebe.",
+          "itens": [
+            "**Provisório:** o fiscal do contrato, por termo detalhado, conferidas as exigências técnicas.",
+            "**Definitivo:** servidor ou comissão designada pela autoridade, por termo detalhado, conferido o contrato."
+          ],
+          "fonte": "Lei 14.133/2021, art. 140, I, a e b."
+        }
+      ],
+      "legenda": "Receber a obra em duas etapas.\n\nPrimeiro, o fiscal recebe provisoriamente. Depois, servidor ou comissão designada recebe em definitivo. Os dois por termo detalhado.\n\nFonte: Lei 14.133/2021, art. 140, I.\n\n#obraspublicas #lei14133 #fiscalizacao #contratos"
+    },
+    {
+      "data": "2026-12-19-15",
+      "tema": "Fim de mandato: art. 42 da LRF",
+      "laminas": [
+        {
+          "tipo": "capa",
+          "foto": "calendario.jpg",
+          "lab": "Fim de mandato",
+          "titulo": "1º de maio de 2028.",
+          "sub": "Começam os dois últimos quadrimestres do mandato."
+        },
+        {
+          "tipo": "texto",
+          "lab": "LRF, art. 42",
+          "titulo": "Sem caixa, sem obrigação nova.",
+          "corpo": [
+            "Nesse período, o titular não pode contrair despesa que não possa ser paga até 31 de dezembro, ou que deixe parcelas para o próximo mandato sem dinheiro em caixa para elas."
+          ],
+          "fonte": "LRF, art. 42. O planejamento começa em 2027."
+        }
+      ],
+      "legenda": "1º de maio de 2028: começa a regra do art. 42 da LRF.\n\nNos dois últimos quadrimestres do mandato, nenhuma obrigação nova sem caixa para pagá-la. Quem planeja em 2027 chega lá sem susto.\n\nFonte: LRF, art. 42.\n\n#LRF #fimdemandato #gestaofiscal #prefeituras"
+    }
+  ]
+}
