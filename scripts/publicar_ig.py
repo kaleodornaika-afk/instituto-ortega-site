@@ -13,6 +13,8 @@ Variáveis de ambiente:
   SITE_URL      padrão https://institutoortega.com
   GRAPH_VERSION padrão v24.0
   DATA          AAAA-MM-DD (padrão: hoje em Brasília)
+  PASTA         nome de outra pasta em public/ig/ (publicação avulsa ou em lote);
+                dispensa a regra de um post por dia
   SIMULAR       "sim" para só conferir arquivos e URLs, sem publicar
 """
 import datetime as dt
@@ -79,11 +81,18 @@ def aguardar_container(cid):
     falha(f"container {cid} não ficou pronto a tempo")
 
 
-def ja_publicado_hoje(ig_user, data):
-    r = graph("GET", f"{ig_user}/media", {"fields": "id,timestamp", "limit": "5"})
-    for m in r.get("data", []):
+def recentes(ig_user):
+    r = graph("GET", f"{ig_user}/media", {"fields": "id,timestamp,caption", "limit": "25"})
+    return r.get("data", [])
+
+
+def ja_publicado(ig_user, data, legenda, checar_dia):
+    primeira = legenda.splitlines()[0].strip()
+    for m in recentes(ig_user):
+        if (m.get("caption") or "").splitlines()[:1] == [primeira]:
+            return m["id"]
         ts = dt.datetime.strptime(m["timestamp"], "%Y-%m-%dT%H:%M:%S%z")
-        if ts.astimezone(BRASILIA).date().isoformat() == data:
+        if checar_dia and ts.astimezone(BRASILIA).date().isoformat() == data:
             return m["id"]
     return None
 
@@ -96,7 +105,8 @@ def main():
     data = os.environ.get("DATA") or dt.datetime.now(BRASILIA).date().isoformat()
     simular = os.environ.get("SIMULAR", "").lower() == "sim"
     site = os.environ.get("SITE_URL", "https://institutoortega.com").rstrip("/")
-    pasta = RAIZ / "public" / "ig" / data
+    nome = os.environ.get("PASTA") or data
+    pasta = RAIZ / "public" / "ig" / nome
     if not pasta.is_dir():
         print(f"Sem post para {data} ({pasta}). Nada a publicar.")
         return
@@ -118,8 +128,8 @@ def main():
     if legenda.count("#") > 30:
         falha("legenda com mais de 30 hashtags")
 
-    urls = [f"{site}/ig/{data}/{img.name}" for img in imagens]
-    print(f"Post de {data}: {len(urls)} imagem(ns), legenda com {len(legenda)} caracteres.")
+    urls = [f"{site}/ig/{nome}/{img.name}" for img in imagens]
+    print(f"Post {nome}: {len(urls)} imagem(ns), legenda com {len(legenda)} caracteres.")
     for u in urls:
         conferir_url(u)
         print(f"  ok {u}")
@@ -128,9 +138,9 @@ def main():
         return
 
     ig_user = os.environ.get("IG_USER_ID") or config["ig_user_id"]
-    anterior = ja_publicado_hoje(ig_user, data)
+    anterior = ja_publicado(ig_user, data, legenda, checar_dia=not os.environ.get("PASTA"))
     if anterior:
-        print(f"Já há publicação em {data} (mídia {anterior}). Não publico de novo.")
+        print(f"Post {nome} já publicado ou já há post hoje (mídia {anterior}). Não publico de novo.")
         return
 
     if len(urls) == 1:

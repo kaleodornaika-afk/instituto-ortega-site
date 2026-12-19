@@ -53,7 +53,7 @@ ul.it li::before{content:"";position:absolute;left:0;top:.48em;width:18px;height
 ol.nu{list-style:none;counter-reset:n}
 ol.nu li{counter-increment:n;display:grid;grid-template-columns:84px 1fr;font-size:38px;line-height:1.34;margin-bottom:34px}
 ol.nu li::before{content:counter(n);font-size:60px;font-weight:700;font-stretch:112%;color:#B5122B;line-height:1}
-.tl{display:grid;grid-template-columns:190px 1fr;border-top:2px solid #E6DED8}
+.tl{display:grid;grid-template-columns:230px 1fr;border-top:2px solid #E6DED8}
 .tl div{padding:30px 0;border-bottom:2px solid #E6DED8;font-size:38px;line-height:1.3}
 .tl .a{font-weight:700;font-stretch:112%;color:#B5122B;font-size:46px}
 /* citação */
