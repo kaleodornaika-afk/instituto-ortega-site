@@ -5,7 +5,9 @@
 // Uso: node scripts/ig/gerar.js scripts/ig/pautas/2027-01-04.json [pasta-de-saida]
 //
 // Tipos de lâmina: "capa", "texto" (corpo e/ou itens), "lista" (itens numerados),
-// "linha" (linha do tempo: [rótulo, texto]), "citacao" e "fim".
+// "linha" (linha do tempo: [rótulo, texto]), "citacao", "retrato" e "fim".
+// "capa" e "retrato" aceitam "foto": arquivo em scripts/ig/fotos/ (créditos em fotos/CREDITOS.txt);
+// "pos" ajusta o enquadramento (object-position, ex.: "50% 30%"); no "retrato", "zoom" aproxima (ex.: 1.6).
 const fs = require("fs");
 const path = require("path");
 const { chromium } = require("playwright");
@@ -17,6 +19,8 @@ const W = 1080, H = 1350;
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 // **negrito** dentro dos textos
 const rich = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>");
+const FOTOS = path.join(__dirname, "fotos");
+const foto = (nome) => "data:image/jpeg;base64," + fs.readFileSync(path.join(FOTOS, nome)).toString("base64");
 const svg = (nome) => "data:image/svg+xml;base64," + fs.readFileSync(path.join(ASSETS, nome)).toString("base64");
 
 const CSS = `
@@ -43,6 +47,21 @@ b{font-weight:700}
 .capa p{font-size:37px;margin-top:34px;max-width:860px;opacity:.95}
 .capa .seta{position:absolute;right:88px;top:108px;font-size:26px;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
 .capa.unica .seta{display:none}
+/* capa com foto: imagem cheia, degradê em tinta embaixo */
+.capa.foto{background:#231F1C}
+.capa.foto .ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.75) contrast(1.02)}
+.capa.foto .veu{position:absolute;inset:0;background:linear-gradient(180deg,rgba(35,31,28,.55) 0%,rgba(35,31,28,0) 22%,rgba(35,31,28,0) 38%,rgba(35,31,28,.88) 66%,rgba(35,31,28,.96) 100%)}
+.capa.foto .logo,.capa.foto .base,.capa.foto .seta{position:relative;z-index:1}
+.capa.foto .seta{position:absolute}
+.capa.foto .lab{display:inline-block;background:#B5122B;padding:10px 16px 9px;margin-bottom:30px}
+.capa.foto .knot{display:none}
+/* retrato: foto em cima, texto embaixo */
+.retrato{padding:0}
+.retrato .ph{width:100%;height:760px;object-fit:cover;display:block;filter:grayscale(1) contrast(1.05)}
+.retrato .tx{padding:56px 88px 0;display:flex;flex-direction:column;flex:1}
+.retrato h2{margin:22px 0 26px;font-size:62px}
+.retrato p{font-size:36px}
+.retrato .cred{position:absolute;top:716px;right:24px;font-size:18px;color:#fff;opacity:.85;text-shadow:0 1px 3px rgba(0,0,0,.6)}
 /* texto */
 .texto .knot{width:620px;right:-210px;bottom:-200px;opacity:.07}
 .texto h2{margin:28px 0 48px;max-width:900px}
@@ -77,6 +96,12 @@ function lamina(l, i, n) {
   const corpo = [].concat(l.corpo || []).map((x) => `<p>${rich(x)}</p>`).join("");
   switch (l.tipo) {
     case "capa":
+      if (l.foto) {
+        return `<div class="s capa foto${n === 1 ? " unica" : ""}"><img class="ph" src="${foto(l.foto)}" style="object-position:${esc(l.pos || "50% 50%")}"><div class="veu"></div>
+        <img class="logo" src="${svg("horizontal-branco.svg")}">
+        <div class="base"><div class="lab">${rich(l.lab)}</div><h1>${rich(l.titulo)}</h1>${l.sub ? `<p>${rich(l.sub)}</p>` : ""}</div>
+        <div class="seta">Arraste →</div></div>`;
+      }
       return `<div class="s capa${n === 1 ? " unica" : ""}"><img class="knot" src="${svg("simbolo-branco.svg")}">
         <img class="logo" src="${svg("horizontal-branco.svg")}">
         <div class="base"><div class="lab">${rich(l.lab)}</div><h1>${rich(l.titulo)}</h1>${l.sub ? `<p>${rich(l.sub)}</p>` : ""}</div>
@@ -85,6 +110,10 @@ function lamina(l, i, n) {
       return `<div class="s citacao"><img class="knot" src="${svg("simbolo-carmim.svg")}">${pg}
         <div class="lab">${rich(l.lab)}</div><q>${rich(l.texto)}</q><div class="aut">${rich(l.autor)}</div>
         ${l.apoio ? `<p class="ap" style="margin-top:56px">${rich(l.apoio)}</p>` : ""}</div>`;
+    case "retrato":
+      return `<div class="s retrato"><div style="height:760px;overflow:hidden"><img class="ph" src="${foto(l.foto)}" style="object-position:${esc(l.pos || "50% 30%")}${l.zoom ? `;transform:scale(${Number(l.zoom)});transform-origin:${esc(l.pos || "50% 30%")}` : ""}"></div>
+        ${l.credito ? `<div class="cred">${rich(l.credito)}</div>` : ""}${pg ? pg.replace('class="pg"', 'class="pg" style="color:#fff;top:40px"') : ""}
+        <div class="tx"><div class="lab">${rich(l.lab)}</div><h2>${rich(l.titulo)}</h2>${corpo}${fonte}</div></div>`;
     case "fim":
       return `<div class="s fim"><img src="${svg("vertical-positivo.svg")}">
         <p>${rich(l.texto || "Gestão pública municipal, de segunda a sexta, às 8h.")}</p>
