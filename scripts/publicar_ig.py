@@ -3,6 +3,8 @@
 
 A pasta do dia tem 01.jpg, 02.jpg... (JPEG, até 10) e legenda.txt.
 Uma imagem vira post simples; duas ou mais viram carrossel.
+Se houver stories/01.jpg, 02.jpg... (1080x1920), cada imagem vira um story,
+publicado depois do post. O dia pode ter só stories.
 As imagens precisam estar no ar em SITE_URL/ig/AAAA-MM-DD/ (o Cloudflare
 publica public/ a cada alteração no main).
 
@@ -124,8 +126,20 @@ def main():
         return
 
     imagens = sorted(pasta.glob("[0-9][0-9].jpg"))
-    if not imagens:
-        falha(f"{pasta} não tem 01.jpg")
+    stories = sorted((pasta / "stories").glob("[0-9][0-9].jpg"))
+    if not imagens and not stories:
+        falha(f"{pasta} não tem 01.jpg nem stories/01.jpg")
+    for img in stories:
+        if img.read_bytes()[:3] != b"\xff\xd8\xff":
+            falha(f"stories/{img.name} não é JPEG")
+    ig_user = os.environ.get("IG_USER_ID") or config["ig_user_id"]
+    if imagens:
+        publicar_post(pasta, nome, data, site, simular, ig_user, imagens)
+    if stories:
+        publicar_stories(nome, data, site, simular, ig_user, stories)
+
+
+def publicar_post(pasta, nome, data, site, simular, ig_user, imagens):
     if len(imagens) > 10:
         falha("carrossel aceita no máximo 10 imagens")
     for img in imagens:
@@ -149,7 +163,6 @@ def main():
         print("Simulação: arquivos e URLs conferidos, nada publicado.")
         return
 
-    ig_user = os.environ.get("IG_USER_ID") or config["ig_user_id"]
     anterior = ja_publicado(ig_user, data, legenda, checar_dia=not os.environ.get("PASTA"))
     if anterior:
         print(f"Post {nome} já publicado ou já há post hoje (mídia {anterior}). Não publico de novo.")
@@ -170,6 +183,30 @@ def main():
     pub = graph("POST", f"{ig_user}/media_publish", {"creation_id": cid})
     info = graph("GET", pub["id"], {"fields": "permalink"})
     print(f"Publicado: {info.get('permalink', pub['id'])}")
+
+
+def publicar_stories(nome, data, site, simular, ig_user, stories):
+    urls = [f"{site}/ig/{nome}/stories/{img.name}" for img in stories]
+    print(f"Stories {nome}: {len(urls)} imagem(ns).")
+    for u in urls:
+        if conferir_url(u):
+            print(f"  ok {u}")
+    if simular:
+        print("Simulação: stories conferidos, nada publicado.")
+        return
+    if not os.environ.get("PASTA"):
+        ativos = graph("GET", f"{ig_user}/stories", {"fields": "id,timestamp"}).get("data", [])
+        for m in ativos:
+            ts = dt.datetime.strptime(m["timestamp"], "%Y-%m-%dT%H:%M:%S%z")
+            if ts.astimezone(BRASILIA).date().isoformat() == data:
+                print(f"Já há story de hoje (mídia {m['id']}). Não publico os stories de novo.")
+                return
+    for u in urls:
+        cid = graph("POST", f"{ig_user}/media", {"image_url": u, "media_type": "STORIES"})["id"]
+        aguardar_container(cid)
+        pub = graph("POST", f"{ig_user}/media_publish", {"creation_id": cid})
+        print(f"Story publicado: {pub['id']}")
+        time.sleep(20)
 
 
 if __name__ == "__main__":

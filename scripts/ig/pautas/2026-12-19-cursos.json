@@ -5,12 +5,23 @@
       "data": "2026-12-19-16",
       "tema": "IA nas prefeituras: dado da TIC Governo",
       "laminas": [
-        { "tipo": "capa", "lab": "Inteligência artificial", "titulo": "27% das prefeituras já usaram IA.", "sub": "E 40% dizem que falta capacitação." },
-        { "tipo": "texto", "lab": "TIC Governo 2025", "titulo": "O gargalo é gente, não ferramenta.", "itens": [
-          "**27%** das prefeituras usaram IA nos últimos 12 meses.",
-          "**40%** apontam a falta de capacitação como a principal barreira.",
-          "Nos órgãos federais, essa barreira aparece para **19%**."
-        ], "fonte": "Cetic.br, TIC Governo 2025 (divulgada em julho de 2026)." }
+        {
+          "tipo": "capa",
+          "lab": "Inteligência artificial",
+          "titulo": "27% das prefeituras já usaram IA.",
+          "sub": "E 40% dizem que falta capacitação."
+        },
+        {
+          "tipo": "texto",
+          "lab": "TIC Governo 2025",
+          "titulo": "O gargalo é gente, não ferramenta.",
+          "itens": [
+            "**27%** das prefeituras usaram IA nos últimos 12 meses.",
+            "**40%** apontam a falta de capacitação como a principal barreira.",
+            "Nos órgãos federais, essa barreira aparece para **19%**."
+          ],
+          "fonte": "Cetic.br, TIC Governo 2025 (divulgada em julho de 2026)."
+        }
       ],
       "legenda": "27% das prefeituras já usaram inteligência artificial. E 40% dizem que o que falta é capacitação.\n\nNos órgãos federais, essa barreira aparece para 19%. Nos municípios, é a principal.\n\nFonte: Cetic.br, TIC Governo 2025.\n\n#inteligenciaartificial #IA #gestaopublica #prefeituras"
     },
@@ -18,43 +29,87 @@
       "data": "2026-12-21",
       "tema": "Contratar IA pela Lei 14.133",
       "laminas": [
-        { "tipo": "capa", "foto": "assinatura.jpg", "lab": "IA e Lei 14.133", "titulo": "Vai contratar IA? Comece pelo ETP.", "sub": "Quatro pontos que não podem faltar." },
-        { "tipo": "lista", "lab": "Antes de assinar", "titulo": "O que pôr no papel.", "itens": [
-          "**Riscos:** matriz de riscos desde o planejamento.",
-          "**Teste:** prova de conceito antes da compra em escala.",
-          "**Dados:** de quem são, onde ficam e se treinam o modelo.",
-          "**Saída:** como o município sai do fornecedor sem perder nada."
-        ], "fonte": "Lei 14.133/2021, arts. 18 e 22; LGPD (Lei 13.709/2018)." }
+        {
+          "tipo": "capa",
+          "foto": "assinatura.jpg",
+          "lab": "IA e Lei 14.133",
+          "titulo": "Vai contratar IA? Comece pelo ETP.",
+          "sub": "Quatro pontos que não podem faltar."
+        },
+        {
+          "tipo": "lista",
+          "lab": "Antes de assinar",
+          "titulo": "O que pôr no papel.",
+          "itens": [
+            "**Riscos:** matriz de riscos desde o planejamento.",
+            "**Teste:** prova de conceito antes da compra em escala.",
+            "**Dados:** de quem são, onde ficam e se treinam o modelo.",
+            "**Saída:** como o município sai do fornecedor sem perder nada."
+          ],
+          "fonte": "Lei 14.133/2021, arts. 18 e 22; LGPD (Lei 13.709/2018)."
+        }
       ],
       "legenda": "Vai contratar inteligência artificial? Comece pelo ETP.\n\nMatriz de riscos, prova de conceito, regras claras sobre os dados e um plano de saída do fornecedor. Sem isso, o município compra dependência.\n\nFonte: Lei 14.133/2021, arts. 18 e 22; LGPD.\n\n#inteligenciaartificial #lei14133 #contratacoespublicas #LGPD"
     },
     {
       "data": "2026-12-22",
-      "tema": "Os cursos de 2027",
+      "tema": "Os 7 cursos de 2027",
       "laminas": [
-        { "tipo": "capa", "lab": "Cursos 2027", "titulo": "Um curso para cada equipe da prefeitura.", "sub": "Três dias, presenciais, no Rio de Janeiro." },
-        { "tipo": "texto", "lab": "Em 2027", "titulo": "Os temas do ano.", "itens": [
-          "Controle interno e gestão fiscal",
-          "Inteligência artificial no município",
-          "Saúde e Fundo Municipal",
-          "Educação",
-          "Obras públicas",
-          "Prefeitos e gestão de governo",
-          "Reforma tributária"
-        ], "fonte": "Turmas 1 e 2 de controle interno: 16 a 18/03 e 27 a 29/04. Demais datas em breve em institutoortega.com" }
+        {
+          "tipo": "capa",
+          "lab": "Cursos 2027",
+          "titulo": "Sete cursos para quem decide no município.",
+          "sub": "Três dias, presenciais, no Rio de Janeiro."
+        },
+        {
+          "tipo": "texto",
+          "lab": "Em 2027",
+          "titulo": "Os cursos do ano.",
+          "itens": [
+            "Controle interno e gestão fiscal",
+            "Transferências e emendas parlamentares",
+            "Pareceres que resistem ao controle",
+            "PPPs e concessões municipais",
+            "Inteligência artificial no município",
+            "Liderar a secretaria",
+            "Integridade e combate à corrupção"
+          ],
+          "fonte": "Primeiras turmas: controle interno e gestão fiscal, 16 a 18/03 e 27 a 29/04. Pré-inscrição em institutoortega.com"
+        }
       ],
-      "legenda": "Os cursos do Instituto Ortega em 2027: um para cada equipe da prefeitura.\n\nControle interno e gestão fiscal, inteligência artificial, saúde, educação, obras, prefeitos e reforma tributária. Três dias, presenciais, no Rio de Janeiro, abertos a municípios de todo o Brasil.\n\nAs duas primeiras turmas (controle interno e gestão fiscal) são em março e abril. Pré-inscrição em institutoortega.com\n\n#capacitacao #gestaopublica #servidorpublico #prefeituras"
+      "legenda": "Os 7 cursos do Instituto Ortega em 2027.\n\nControle interno e gestão fiscal, transferências e emendas, pareceres jurídicos, PPPs e concessões, inteligência artificial, liderança de secretaria e integridade. Três dias, presenciais, no Rio de Janeiro, abertos a municípios de todo o Brasil.\n\nAs primeiras turmas (controle interno e gestão fiscal) são em março e abril. Pré-inscrição em institutoortega.com\n\n#capacitacao #gestaopublica #servidorpublico #prefeituras"
     },
     {
       "data": "2026-12-23",
       "tema": "Novo curso: IA no município",
       "laminas": [
-        { "tipo": "capa", "foto": "chip-ia.jpg", "lab": "Novo curso", "titulo": "IA no município.", "sub": "Usar, contratar e controlar com segurança." },
-        { "tipo": "linha", "lab": "Três dias, três perguntas", "titulo": "Não é curso de prompt.", "linhas": [
-          ["Dia 1", "Posso usar? LGPD, riscos e alertas dos tribunais de contas."],
-          ["Dia 2", "Como compro? ETP, cláusulas e testes pela Lei 14.133."],
-          ["Dia 3", "Como controlo? Governança, auditoria e minuta de decreto."]
-        ], "fonte": "Para TI, controle interno, jurídico, encarregado de dados e contratações. Pré-inscrição em institutoortega.com" }
+        {
+          "tipo": "capa",
+          "foto": "chip-ia.jpg",
+          "lab": "Novo curso",
+          "titulo": "IA no município.",
+          "sub": "Usar, contratar e controlar com segurança."
+        },
+        {
+          "tipo": "linha",
+          "lab": "Três dias, três perguntas",
+          "titulo": "Não é curso de prompt.",
+          "linhas": [
+            [
+              "Dia 1",
+              "Posso usar? LGPD, riscos e alertas dos tribunais de contas."
+            ],
+            [
+              "Dia 2",
+              "Como compro? ETP, cláusulas e testes pela Lei 14.133."
+            ],
+            [
+              "Dia 3",
+              "Como controlo? Governança, auditoria e minuta de decreto."
+            ]
+          ],
+          "fonte": "Para TI, controle interno, jurídico, encarregado de dados e contratações. Pré-inscrição em institutoortega.com"
+        }
       ],
       "legenda": "Novo curso: IA no município. Usar, contratar e controlar com segurança.\n\nTrês dias para a equipe que decide sobre inteligência artificial na prefeitura: TI, controle interno, jurídico, encarregado de dados e contratações. Cada município sai com uma minuta de decreto de uso de IA e um plano de 90 dias.\n\nPré-inscrição em institutoortega.com\n\n#inteligenciaartificial #IA #gestaopublica #capacitacao"
     }

@@ -1,6 +1,8 @@
 #!/usr/bin/env node
 // Gera os posts do Instagram a partir de uma pauta semanal (scripts/ig/pautas/AAAA-MM-DD.json).
 // Para cada post, grava public/ig/<data>/01.jpg, 02.jpg... (1080x1350, JPEG) e legenda.txt.
+// "stories": [lâminas] gera public/ig/<data>/stories/01.jpg... (1080x1920); "cta" põe uma linha final.
+// Um dia pode ter só stories (sem "laminas") ou só post.
 //
 // Uso: node scripts/ig/gerar.js scripts/ig/pautas/2027-01-04.json [pasta-de-saida]
 //
@@ -27,6 +29,7 @@ const CSS = `
 @font-face{font-family:Archivo;src:url(data:font/ttf;base64,${fs.readFileSync(path.join(ASSETS, "Archivo.ttf")).toString("base64")}) format("truetype");font-weight:100 900;font-stretch:62% 125%}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{width:${W}px;height:${H}px;overflow:hidden}
+html:has(body.st){height:1920px}
 body{font-family:Archivo,sans-serif;color:#231F1C;background:#fff;position:relative}
 .s{position:absolute;inset:0;overflow:hidden;padding:92px 88px 80px;display:flex;flex-direction:column}
 .lab{font-size:25px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#B5122B}
@@ -87,6 +90,21 @@ ol.nu li::before{content:counter(n);font-size:60px;font-weight:700;font-stretch:
 .fim p{font-size:38px;max-width:800px}
 .fim .url{margin-top:44px;font-size:36px;font-weight:700;color:#B5122B;letter-spacing:.02em}
 .fim .knot{display:none}
+/* stories (1080x1920): margens maiores por causa da interface do Instagram */
+body.st{height:1920px}
+body.st .s{padding:270px 88px 330px}
+body.st h1{font-size:96px}
+body.st h2{font-size:74px}
+body.st .capa .seta{display:none}
+body.st .capa .logo{width:380px}
+body.st .capa .knot{width:1200px;right:-420px;top:-160px}
+body.st .capa.foto .veu{background:linear-gradient(180deg,rgba(35,31,28,.6) 0%,rgba(35,31,28,0) 25%,rgba(35,31,28,0) 42%,rgba(35,31,28,.9) 68%,rgba(35,31,28,.97) 100%)}
+body.st .pg{display:none}
+body.st .texto p,body.st ul.it li{font-size:44px}
+body.st .texto h2{margin-bottom:56px}
+body.st ul.it{margin-top:44px}
+body.st .cta{position:relative;z-index:1;margin-top:40px;font-size:40px;font-weight:700;color:#B5122B}
+body.st .capa .cta{color:#fff}
 `;
 
 function lamina(l, i, n) {
@@ -142,10 +160,11 @@ async function main() {
   for (const post of pauta.posts) {
     const dir = path.join(saida, post.data);
     fs.mkdirSync(dir, { recursive: true });
-    for (const f of fs.readdirSync(dir)) if (/^\d\d\.jpg$/.test(f)) fs.unlinkSync(path.join(dir, f));
-    const n = post.laminas.length;
+    const laminas = post.laminas || [];
+    if (laminas.length) for (const f of fs.readdirSync(dir)) if (/^\d\d\.jpg$/.test(f)) fs.unlinkSync(path.join(dir, f));
+    const n = laminas.length;
     for (let i = 0; i < n; i++) {
-      await page.setContent(`<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><style>${CSS}</style></head><body>${lamina(post.laminas[i], i, n)}</body></html>`);
+      await page.setContent(`<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><style>${CSS}</style></head><body>${lamina(laminas[i], i, n)}</body></html>`);
       await page.evaluate(() => document.fonts.ready);
       const estouro = await page.evaluate(() => {
         const s = document.querySelector(".s");
@@ -156,8 +175,23 @@ async function main() {
       if (estouro) console.warn(`AVISO ${post.data} lâmina ${i + 1}: texto passa da altura`);
       await page.screenshot({ path: path.join(dir, `${String(i + 1).padStart(2, "0")}.jpg`), type: "jpeg", quality: 90 });
     }
-    fs.writeFileSync(path.join(dir, "legenda.txt"), post.legenda.trim() + "\n");
-    console.log(`${post.data}: ${n} lâmina(s)`);
+    if (n) fs.writeFileSync(path.join(dir, "legenda.txt"), post.legenda.trim() + "\n");
+    const stories = post.stories || [];
+    if (stories.length) {
+      const sdir = path.join(dir, "stories");
+      fs.mkdirSync(sdir, { recursive: true });
+      for (const f of fs.readdirSync(sdir)) if (/^\d\d\.jpg$/.test(f)) fs.unlinkSync(path.join(sdir, f));
+      await page.setViewportSize({ width: W, height: 1920 });
+      for (let i = 0; i < stories.length; i++) {
+        const l = stories[i];
+        const html = lamina(l, i, 1).replace(/<\/div>\s*$/, l.cta ? `<div class="cta">${rich(l.cta)}</div></div>` : "</div>");
+        await page.setContent(`<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><style>${CSS}</style></head><body class="st">${html}</body></html>`);
+        await page.evaluate(() => document.fonts.ready);
+        await page.screenshot({ path: path.join(sdir, `${String(i + 1).padStart(2, "0")}.jpg`), type: "jpeg", quality: 90 });
+      }
+      await page.setViewportSize({ width: W, height: H });
+    }
+    console.log(`${post.data}: ${n} lâmina(s), ${stories.length} story(s)`);
   }
   await browser.close();
 }
