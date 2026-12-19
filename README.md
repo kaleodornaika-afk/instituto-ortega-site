@@ -34,3 +34,4 @@ Este repositório é separado do site do escritório de advocacia e não deve co
 - `.github/workflows/instagram.yml` roda de segunda a sexta às 8h (Brasília) e chama `scripts/publicar_ig.py`. Sem pasta para o dia, não faz nada. Se já houver publicação no dia, não publica de novo.
 - Configuração no GitHub (Settings → Secrets and variables → Actions): segredo `IG_TOKEN` (token do usuário do sistema da Meta, com `instagram_basic` e `instagram_content_publish`); variáveis `IG_USER_ID` (id da conta do Instagram) e `IG_ATIVO` (`sim` liga a publicação agendada; qualquer outro valor desliga).
 - Teste manual: Actions → Instagram → Run workflow, com "Só conferir" marcado (confere arquivos e URLs sem publicar).
+- Produção: a pauta da semana fica em `scripts/ig/pautas/AAAA-MM-DD.json` (data da segunda-feira) e `node scripts/ig/gerar.js scripts/ig/pautas/AAAA-MM-DD.json` gera as imagens e legendas em `public/ig/`. A marca (Archivo, símbolo e logos) está em `scripts/ig/assets/`.
