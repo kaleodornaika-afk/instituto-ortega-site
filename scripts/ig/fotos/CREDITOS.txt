@@ -10,6 +10,8 @@ calculadora.jpg  https://images.unsplash.com/photo-1642043175009-5997b3a078d8
 sala-reuniao.jpg  https://images.unsplash.com/photo-1779700210487-a01758a3c55a
 agenda.jpg  https://images.unsplash.com/photo-1435527173128-983b87201f4d
 notebook-planilha.jpg  https://images.unsplash.com/photo-1783115259399-3a5a3e0e4592
+chip-ia.jpg  https://images.unsplash.com/photo-1697577418970-95d99b5a55cf
+assinatura.jpg  https://images.unsplash.com/photo-1564846824194-346b7871b855
 
 Wikimedia Commons (domínio público):
 ortega-y-gasset.jpg  José Ortega y Gasset, anos 1950, foto de SAS Scandinavian Airlines
