@@ -8,7 +8,8 @@ publica public/ a cada alteração no main).
 
 Variáveis de ambiente:
   IG_TOKEN      token do usuário do sistema (segredo do repositório)
-  IG_USER_ID    id da conta profissional do Instagram
+  IG_USER_ID    id da conta do Instagram (padrão: scripts/ig/config.json)
+  AGENDADO      "sim" na execução agendada: só publica se config.json tiver "ativo": true
   SITE_URL      padrão https://institutoortega.com
   GRAPH_VERSION padrão v24.0
   DATA          AAAA-MM-DD (padrão: hoje em Brasília)
@@ -88,6 +89,10 @@ def ja_publicado_hoje(ig_user, data):
 
 
 def main():
+    config = json.loads((RAIZ / "scripts" / "ig" / "config.json").read_text(encoding="utf-8"))
+    if os.environ.get("AGENDADO") == "sim" and not config.get("ativo"):
+        print("Publicação automática desligada (scripts/ig/config.json: ativo = false).")
+        return
     data = os.environ.get("DATA") or dt.datetime.now(BRASILIA).date().isoformat()
     simular = os.environ.get("SIMULAR", "").lower() == "sim"
     site = os.environ.get("SITE_URL", "https://institutoortega.com").rstrip("/")
@@ -122,7 +127,7 @@ def main():
         print("Simulação: arquivos e URLs conferidos, nada publicado.")
         return
 
-    ig_user = os.environ["IG_USER_ID"]
+    ig_user = os.environ.get("IG_USER_ID") or config["ig_user_id"]
     anterior = ja_publicado_hoje(ig_user, data)
     if anterior:
         print(f"Já há publicação em {data} (mídia {anterior}). Não publico de novo.")

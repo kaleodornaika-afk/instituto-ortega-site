@@ -1,5 +1,5 @@
 # Publica no Instagram o post do dia (public/ig/AAAA-MM-DD/).
-# A publicação agendada só roda quando a variável do repositório IG_ATIVO = "sim".
+# A publicação agendada só publica quando scripts/ig/config.json tem "ativo": true.
 name: Instagram
 
 on:
@@ -21,7 +21,6 @@ concurrency:
 
 jobs:
   publicar:
-    if: github.event_name == 'workflow_dispatch' || vars.IG_ATIVO == 'sim'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -33,7 +32,7 @@ jobs:
       - name: Publicar
         env:
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
-          IG_USER_ID: ${{ vars.IG_USER_ID }}
+          AGENDADO: ${{ github.event_name == 'schedule' && 'sim' || '' }}
           DATA: ${{ inputs.data }}
           SIMULAR: ${{ github.event_name == 'workflow_dispatch' && inputs.simular && 'sim' || '' }}
         run: python scripts/publicar_ig.py
