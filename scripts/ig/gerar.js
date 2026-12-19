@@ -128,6 +128,16 @@ function lamina(l, i, n) {
       return `<div class="s citacao"><img class="knot" src="${svg("simbolo-carmim.svg")}">${pg}
         <div class="lab">${rich(l.lab)}</div><q>${rich(l.texto)}</q><div class="aut">${rich(l.autor)}</div>
         ${l.apoio ? `<p class="ap" style="margin-top:56px">${rich(l.apoio)}</p>` : ""}</div>`;
+    case "icone": {
+      // capa de destaque: carmim com ícone branco no centro (o Instagram recorta um círculo central)
+      const I = {
+        no: `<img src="${svg("simbolo-branco.svg")}" style="width:100%">`,
+        calendario: `<svg viewBox="0 0 100 100" fill="none" stroke="#fff" stroke-width="6" stroke-linejoin="round"><rect x="14" y="20" width="72" height="66" rx="6"/><path d="M14 40h72M32 10v18M68 10v18"/><path d="M30 56h10M45 56h10M60 56h10M30 70h10M45 70h10" stroke-linecap="round"/></svg>`,
+        documento: `<svg viewBox="0 0 100 100" fill="none" stroke="#fff" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"><path d="M24 8h36l18 18v66H24z"/><path d="M60 8v18h18"/><path d="M36 58l10 10 20-22"/></svg>`,
+        inscricao: `<svg viewBox="0 0 100 100" fill="none" stroke="#fff" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"><path d="M18 82l6-22 46-46 16 16-46 46z"/><path d="M60 24l16 16"/><path d="M18 82l22-6"/></svg>`,
+      };
+      return `<div class="s" style="background:#B5122B;align-items:center;justify-content:center"><div style="width:${l.tamanho || 380}px">${I[l.icone] || I.no}</div></div>`;
+    }
     case "retrato":
       return `<div class="s retrato"><div style="height:760px;overflow:hidden"><img class="ph" src="${foto(l.foto)}" style="object-position:${esc(l.pos || "50% 30%")}${l.zoom ? `;transform:scale(${Number(l.zoom)});transform-origin:${esc(l.pos || "50% 30%")}` : ""}"></div>
         ${l.credito ? `<div class="cred">${rich(l.credito)}</div>` : ""}${pg ? pg.replace('class="pg"', 'class="pg" style="color:#fff;top:40px"') : ""}

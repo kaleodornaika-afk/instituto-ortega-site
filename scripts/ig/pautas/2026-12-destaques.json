@@ -1,0 +1,81 @@
+{
+  "semana": "Stories para os destaques (Sobre, Cursos, Contratação, Pré-inscrição). O 1º story de cada grupo é a capa do destaque.",
+  "posts": [
+    {
+      "data": "2026-12-21",
+      "tema": "Destaque Sobre",
+      "stories": [
+        {
+          "tipo": "icone",
+          "icone": "no"
+        },
+        {
+          "tipo": "capa",
+          "lab": "Sobre",
+          "titulo": "Instituto Ortega.",
+          "sub": "Capacitação presencial para quem faz a gestão municipal funcionar.",
+          "cta": "Turmas no Rio de Janeiro, abertas a municípios de todo o Brasil."
+        },
+        {
+          "tipo": "citacao",
+          "lab": "Por que Ortega",
+          "texto": "Eu sou eu e a minha circunstância.",
+          "autor": "José Ortega y Gasset, Meditações do Quixote, 1914",
+          "apoio": "O servidor decide dentro de uma circunstância: lei, orçamento, controle e cidade. É dela que tratamos."
+        }
+      ]
+    },
+    {
+      "data": "2026-12-22",
+      "tema": "Destaque Cursos",
+      "stories": [
+        {
+          "tipo": "icone",
+          "icone": "calendario",
+          "tamanho": 360
+        },
+        {
+          "tipo": "capa",
+          "lab": "Cursos 2027",
+          "titulo": "Sete cursos para quem decide no município.",
+          "sub": "Três dias, presenciais, no Rio de Janeiro.",
+          "cta": "Ementas e pré-inscrição: link na bio"
+        }
+      ]
+    },
+    {
+      "data": "2026-12-23",
+      "tema": "Destaques Contratação e Pré-inscrição",
+      "stories": [
+        {
+          "tipo": "icone",
+          "icone": "documento",
+          "tamanho": 360
+        },
+        {
+          "tipo": "texto",
+          "lab": "Contratação",
+          "titulo": "Como a prefeitura contrata o curso.",
+          "itens": [
+            "**Dispensa por valor:** Lei 14.133, art. 75, II.",
+            "**Inexigibilidade:** Lei 14.133, art. 74, III, f.",
+            "A escolha do fundamento cabe ao órgão."
+          ],
+          "cta": "Detalhes no site: link na bio"
+        },
+        {
+          "tipo": "icone",
+          "icone": "inscricao",
+          "tamanho": 360
+        },
+        {
+          "tipo": "capa",
+          "lab": "Pré-inscrição",
+          "titulo": "Sem compromisso, em dois minutos.",
+          "sub": "Escolha a turma e deixe seu contato. Nós retornamos com o necessário para o processo.",
+          "cta": "institutoortega.com · link na bio"
+        }
+      ]
+    }
+  ]
+}
