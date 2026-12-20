@@ -26,8 +26,8 @@
       ]
     },
     {
-      "data": "2026-12-22",
-      "tema": "Destaque Cursos",
+      "data": "2026-12-20-stories",
+      "tema": "Destaques Cursos, Contratação e Inscrição (publicados juntos a pedido do Kaleo)",
       "stories": [
         {
           "tipo": "icone",
@@ -40,13 +40,7 @@
           "titulo": "Sete cursos para quem decide no setor público.",
           "sub": "Três dias, presenciais, no Rio de Janeiro.",
           "cta": "Ementas e pré-inscrição: link na bio"
-        }
-      ]
-    },
-    {
-      "data": "2026-12-23",
-      "tema": "Destaques Contratação e Pré-inscrição",
-      "stories": [
+        },
         {
           "tipo": "icone",
           "icone": "documento",
