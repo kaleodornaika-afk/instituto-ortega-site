@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Instituto Ortega</title>
-<meta name="claude:search" content="Site institucional minimalista de um instituto de capacitação de servidores municipais, sobre fundo branco. Um grande nó carmim de quatro laços, em traço de pincel, ocupa a tela inicial e recua para o canto nas páginas Missão, Valores, Cursos, Pré-inscrição, Contratação e Contato. Cartão de visitas digital; a página do curso traz datas, programa e formulário de pré-inscrição.">
-<meta name="description" content="Instituto Ortega. Capacitação de servidores municipais em contratações públicas, controle interno e indicadores de gestão.">
+<meta name="claude:search" content="Site institucional minimalista de um instituto de capacitação de servidores públicos, sobre fundo branco. Um grande nó carmim de quatro laços, em traço de pincel, ocupa a tela inicial e recua para o canto nas páginas Missão, Valores, Cursos, Pré-inscrição, Contratação e Contato. Cartão de visitas digital; a página do curso traz datas, programa e formulário de pré-inscrição.">
+<meta name="description" content="Instituto Ortega. Capacitação de servidores públicos de municípios, estados e União em contratações, controle interno, gestão fiscal e governança.">
 <meta name="theme-color" content="#B5122B">
 <link rel="icon" href="favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -146,23 +146,23 @@ body>footer a{color:inherit;text-decoration:underline;text-underline-offset:3px}
 <main>
   <article id="inicio" class="on">
     <div>
-      <p class="kicker">Formação de servidores municipais</p>
+      <p class="kicker">Formação de servidores públicos</p>
       <p class="lead">Contratações públicas, controle interno e indicadores de gestão.</p>
     </div>
     <dl class="card">
       <div><dt>Contato</dt><dd><a href="mailto:contato@institutoortega.com">contato@institutoortega.com</a></dd></div>
       <div><dt>Telefone</dt><dd><a href="https://wa.me/5516997814110">(16) 99781-4110</a></dd></div>
-      <div><dt>Próxima turma</dt><dd><a href="#cursos">16 a 18 de março de 2027</a><br>Rio de Janeiro, RJ · aberta a municípios de todo o Brasil</dd></div>
+      <div><dt>Próxima turma</dt><dd><a href="#cursos">16 a 18 de março de 2027</a><br>Rio de Janeiro, RJ · aberta a órgãos municipais, estaduais e federais</dd></div>
     </dl>
   </article>
 
   <article id="missao"><div class="page">
     <h2>Missão</h2>
-    <p class="big">Qualificar servidores municipais para planejar, contratar e controlar com segurança jurídica, de modo que a gestão entregue resultados que possam ser medidos e prestados em contas.</p>
+    <p class="big">Qualificar servidores públicos, com atenção especial aos municípios, para planejar, contratar e controlar com segurança jurídica, de modo que a gestão entregue resultados que possam ser medidos e prestados em contas.</p>
     <blockquote><p>“Eu sou eu e a minha circunstância.”</p><footer>José Ortega y Gasset, Meditações do Quixote, 1914</footer></blockquote>
     <div class="txt">
       <p>O nome é uma homenagem ao filósofo espanhol José Ortega y Gasset. Para ele, ninguém age no vazio: cada pessoa decide dentro de uma circunstância que precisa compreender para poder transformá-la.</p>
-      <p>O servidor municipal vive isso todos os dias. A lei, o orçamento, o Tribunal de Contas e a realidade do município formam a sua circunstância. O nosso trabalho é ajudá-lo a dominá-la. O nó da marca, uma única linha que se entrelaça sem se romper, representa essa relação.</p>
+      <p>O servidor público vive isso todos os dias. A lei, o orçamento, o Tribunal de Contas e a realidade do seu órgão formam a sua circunstância. O nosso trabalho é ajudá-lo a dominá-la. O nó da marca, uma única linha que se entrelaça sem se romper, representa essa relação.</p>
     </div>
   </div></article>
 
@@ -183,9 +183,18 @@ body>footer a{color:inherit;text-decoration:underline;text-underline-offset:3px}
     <form class="form" method="post" action="/api/pre-inscricao" novalidate>
       <label>Nome completo<input name="nome" autocomplete="name" required></label>
       <label>Cargo<input name="cargo" autocomplete="organization-title" required></label>
-      <label>Órgão<input name="orgao" placeholder="Prefeitura, câmara ou consórcio" required></label>
+      <label>Esfera
+        <select name="esfera" required>
+          <option value="">Escolha</option>
+          <option>Municipal</option>
+          <option>Estadual</option>
+          <option>Federal</option>
+          <option>Outra (consórcio, autarquia, empresa pública…)</option>
+        </select>
+      </label>
+      <label>Órgão<input name="orgao" placeholder="Prefeitura, câmara, secretaria de estado, órgão federal…" required></label>
       <div class="row">
-        <label>Município<input name="municipio" required></label>
+        <label>Cidade<input name="municipio" required></label>
         <label class="uf">UF<input name="uf" maxlength="2" autocapitalize="characters" required></label>
       </div>
       <label>E-mail<input name="email" type="email" autocomplete="email" required></label>
@@ -216,8 +225,8 @@ body>footer a{color:inherit;text-decoration:underline;text-underline-offset:3px}
 
   <article id="cursos"><div class="page">
     <h2>Cursos 2027</h2>
-    <p class="big">Sete cursos presenciais de três dias, de terça a quinta, em turmas abertas no Rio de Janeiro para servidores de municípios de todo o Brasil.</p>
-    <p class="txt">Cada curso termina com uma oficina da qual o participante sai com um produto aplicável ao seu órgão. O “recomendado para” indica o público principal, sem exclusividade. Corpo docente com mestrado ou doutorado e experiência prática na administração pública, com nomes divulgados por turma. Preço único por inscrição, igual para todos os órgãos.</p>
+    <p class="big">Sete cursos presenciais de três dias, de terça a quinta, em turmas abertas no Rio de Janeiro para servidores de municípios, estados e União.</p>
+    <p class="txt">Cada curso termina com uma oficina da qual o participante sai com um produto aplicável ao seu órgão. O “recomendado para” indica o público principal, sem exclusividade: a maior parte dos cursos parte da realidade municipal, e todas as turmas são abertas a órgãos estaduais e federais. Corpo docente com mestrado ou doutorado e experiência prática na administração pública, com nomes divulgados por turma. Preço único por inscrição, igual para todos os órgãos.</p>
     <ul class="courses">
       <li>
         <img class="cimg" src="img/cursos/controle-fazenda.jpg" alt="Calculadora e planilhas" width="960" height="540" loading="lazy">
@@ -350,7 +359,7 @@ body>footer a{color:inherit;text-decoration:underline;text-underline-offset:3px}
 
   <article id="contratacao"><div class="page">
     <h2>Contratação</h2>
-    <p class="big">A inscrição de servidores em curso aberto pode ser contratada diretamente, sem licitação, por uma de duas vias previstas na Lei 14.133/2021.</p>
+    <p class="big">A inscrição de servidores em curso aberto pode ser contratada diretamente, sem licitação, por uma de duas vias previstas na Lei 14.133/2021, que vale para órgãos municipais, estaduais e federais.</p>
     <ul class="list">
       <li><span class="n">Dispensa em razão do valor</span><h3>Art. 75, II</h3><p>Quando o total das inscrições fica abaixo do limite legal para serviços, atualizado todos os anos por decreto.</p></li>
       <li><span class="n">Inexigibilidade</span><h3>Art. 74, III, “f”</h3><p>Treinamento e aperfeiçoamento de pessoal por profissional ou empresa de notória especialização, em curso aberto com preço público igual para todos.</p></li>
@@ -376,7 +385,7 @@ body>footer a{color:inherit;text-decoration:underline;text-underline-offset:3px}
     </dl>
   </div></article>
 </main>
-<footer>Instituto Ortega · Formação de servidores municipais · <a href="mailto:contato@institutoortega.com">contato@institutoortega.com</a> · (16) 99781-4110</footer>
+<footer>Instituto Ortega · Formação de servidores públicos · <a href="mailto:contato@institutoortega.com">contato@institutoortega.com</a> · (16) 99781-4110</footer>
 
 <script>
 {

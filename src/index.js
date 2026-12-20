@@ -9,8 +9,9 @@ const DESTINO = "kaleodornaika@gmail.com"; // precisa ser endereço verificado n
 const CAMPOS = [
   ["nome", "Nome", true],
   ["cargo", "Cargo", true],
+  ["esfera", "Esfera", true],
   ["orgao", "Órgão", true],
-  ["municipio", "Município", true],
+  ["municipio", "Cidade", true],
   ["uf", "UF", true],
   ["email", "E-mail", true],
   ["telefone", "Telefone/WhatsApp", true],
@@ -60,7 +61,7 @@ async function preInscricao(request, env) {
     "Nova pré-inscrição pelo site institutoortega.com\n\n" +
     CAMPOS.map(([k, rotulo]) => `${rotulo}: ${limpo[k] || "-"}`).join("\n") +
     `\n\nRecebida em ${quando} (horário de Brasília).\nResponda a este e-mail para falar direto com o interessado.\n`;
-  const assunto = `Pré-inscrição: ${limpo.municipio}/${limpo.uf}, ${limpo.nome}`;
+  const assunto = `Pré-inscrição: ${limpo.orgao} (${limpo.municipio}/${limpo.uf}), ${limpo.nome}`;
 
   const mime = [
     `From: "Site Instituto Ortega" <${REMETENTE}>`,
