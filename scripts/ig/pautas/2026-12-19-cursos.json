@@ -44,12 +44,12 @@
             "**Riscos:** matriz de riscos desde o planejamento.",
             "**Teste:** prova de conceito antes da compra em escala.",
             "**Dados:** de quem são, onde ficam e se treinam o modelo.",
-            "**Saída:** como o município sai do fornecedor sem perder nada."
+            "**Saída:** como o órgão sai do fornecedor sem perder nada."
           ],
           "fonte": "Lei 14.133/2021, arts. 18 e 22; LGPD (Lei 13.709/2018)."
         }
       ],
-      "legenda": "Vai contratar inteligência artificial? Comece pelo ETP.\n\nMatriz de riscos, prova de conceito, regras claras sobre os dados e um plano de saída do fornecedor. Sem isso, o município compra dependência.\n\nFonte: Lei 14.133/2021, arts. 18 e 22; LGPD.\n\n#inteligenciaartificial #lei14133 #contratacoespublicas #LGPD"
+      "legenda": "Vai contratar inteligência artificial? Comece pelo ETP.\n\nMatriz de riscos, prova de conceito, regras claras sobre os dados e um plano de saída do fornecedor. Sem isso, o órgão compra dependência.\n\nFonte: Lei 14.133/2021, arts. 18 e 22; LGPD.\n\n#inteligenciaartificial #lei14133 #contratacoespublicas #LGPD"
     },
     {
       "data": "2026-12-22",
@@ -58,7 +58,7 @@
         {
           "tipo": "capa",
           "lab": "Cursos 2027",
-          "titulo": "Sete cursos para quem decide no município.",
+          "titulo": "Sete cursos para quem decide no setor público.",
           "sub": "Três dias, presenciais, no Rio de Janeiro."
         },
         {
@@ -77,7 +77,7 @@
           "fonte": "Primeiras turmas: controle interno e gestão fiscal, 16 a 18/03 e 27 a 29/04. Pré-inscrição em institutoortega.com"
         }
       ],
-      "legenda": "Os 7 cursos do Instituto Ortega em 2027.\n\nControle interno e gestão fiscal, transferências e emendas, pareceres jurídicos, PPPs e concessões, inteligência artificial, liderança de secretaria e integridade. Três dias, presenciais, no Rio de Janeiro, abertos a municípios de todo o Brasil.\n\nAs primeiras turmas (controle interno e gestão fiscal) são em março e abril. Pré-inscrição em institutoortega.com\n\n#capacitacao #gestaopublica #servidorpublico #prefeituras"
+      "legenda": "Os 7 cursos do Instituto Ortega em 2027.\n\nControle interno e gestão fiscal, transferências e emendas, pareceres jurídicos, PPPs e concessões, inteligência artificial, liderança de secretaria e integridade. Três dias, presenciais, no Rio de Janeiro, abertos a órgãos municipais, estaduais e federais.\n\nAs primeiras turmas (controle interno e gestão fiscal) são em março e abril. Pré-inscrição em institutoortega.com\n\n#capacitacao #gestaopublica #servidorpublico #servicopublico"
     },
     {
       "data": "2026-12-23",
@@ -111,7 +111,7 @@
           "fonte": "Para TI, controle interno, jurídico, encarregado de dados e contratações. Pré-inscrição em institutoortega.com"
         }
       ],
-      "legenda": "Novo curso: IA no município. Usar, contratar e controlar com segurança.\n\nTrês dias para a equipe que decide sobre inteligência artificial na prefeitura: TI, controle interno, jurídico, encarregado de dados e contratações. Cada município sai com uma minuta de decreto de uso de IA e um plano de 90 dias.\n\nPré-inscrição em institutoortega.com\n\n#inteligenciaartificial #IA #gestaopublica #capacitacao"
+      "legenda": "Novo curso: IA no município. Usar, contratar e controlar com segurança.\n\nTrês dias para a equipe que decide sobre inteligência artificial no órgão: TI, controle interno, jurídico, encarregado de dados e contratações. Cada órgão sai com uma minuta de decreto de uso de IA e um plano de 90 dias.\n\nPré-inscrição em institutoortega.com\n\n#inteligenciaartificial #IA #gestaopublica #capacitacao"
     }
   ]
 }
