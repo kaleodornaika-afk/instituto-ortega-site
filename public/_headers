@@ -1,2 +1,5 @@
 /linkedin/*
   Access-Control-Allow-Origin: *
+
+/ig/*
+  Access-Control-Allow-Origin: *
