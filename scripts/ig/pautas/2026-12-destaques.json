@@ -37,7 +37,7 @@
         {
           "tipo": "capa",
           "lab": "Cursos 2027",
-          "titulo": "Sete cursos para quem decide no município.",
+          "titulo": "Sete cursos para quem decide no setor público.",
           "sub": "Três dias, presenciais, no Rio de Janeiro.",
           "cta": "Ementas e pré-inscrição: link na bio"
         }
@@ -55,7 +55,7 @@
         {
           "tipo": "texto",
           "lab": "Contratação",
-          "titulo": "Como a prefeitura contrata o curso.",
+          "titulo": "Como o órgão contrata o curso.",
           "itens": [
             "**Dispensa por valor:** Lei 14.133, art. 75, II.",
             "**Inexigibilidade:** Lei 14.133, art. 74, III, f.",
