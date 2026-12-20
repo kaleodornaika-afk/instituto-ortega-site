@@ -12,3 +12,9 @@ Fluxo de um post:
 5. Registrar em `fila.json` (tirar da fila, pôr em agendados).
 
 Depois do CNPJ: pedir a Community Management API e publicar pelo GitHub Actions, como no Instagram.
+
+## Armadilhas da Página (20/12/2026)
+- "Visão geral" em Editar página > Detalhes grava na descrição em inglês. A descrição padrão (português)
+  se edita em Editar página > Mais > Idiomas (lápis da linha "Português (padrão)").
+- Ao editar um post, o 1º clique em "Salvar" pode ser engolido pela sugestão de hashtag: clicar de novo.
+- Convites para seguir: 50 créditos por mês (recarga dia 1). Só conexões do setor público.

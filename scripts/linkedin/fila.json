@@ -1,12 +1,42 @@
 {
   "pagina": "https://www.linkedin.com/company/145616674/admin/ (linkedin.com/company/institutoortega)",
   "horario": "dias úteis, 08:00 (Brasília), agendador nativo da Página",
-  "pular": ["2026-12-24", "2026-12-25", "2026-12-31", "2027-01-01", "2027-02-15", "2027-02-16", "2027-04-02", "2027-04-21"],
-  "regra": "Para cada dia útil da semana seguinte: 1) post datado do Instagram de curso/lançamento (scripts/ig/pautas/2027-portfolio.json com lâminas) no mesmo dia; 2) senão, o próximo da fila; 3) fila vazia: espelha o post do Instagram do dia (public/ig/AAAA-MM-DD). Texto adaptado: público de municípios, estados e União; até 3 hashtags.",
-  "fila": ["2026-12-19-2", "2026-12-19-3", "2026-12-19-6", "2026-12-19-7", "2026-12-19-4", "2026-12-19-8", "2026-12-19-9", "2026-12-19-10", "2026-12-19-11", "2026-12-19-13", "2026-12-19-14", "2026-12-19-15", "2026-12-19-16", "2026-12-21", "2026-12-22", "2026-12-23"],
-  "agendados": [
-    {"data": "2026-12-21", "pasta": "2026-12-19-5", "titulo": "Começamos"},
-    {"data": "2026-12-22", "pasta": "2026-12-19-12", "titulo": "Por que Ortega?"},
-    {"data": "2026-12-23", "pasta": "2026-12-19-1", "titulo": "As três linhas de defesa das contratações"}
-  ]
+  "pular": [
+    "2026-12-24",
+    "2026-12-25",
+    "2026-12-31",
+    "2027-01-01",
+    "2027-02-15",
+    "2027-02-16",
+    "2027-04-02",
+    "2027-04-21"
+  ],
+  "regra": "Para cada dia útil da semana seguinte: 1) post datado do Instagram de curso/lançamento (scripts/ig/pautas/2027-portfolio.json com lâminas) no mesmo dia; 2) senão, o próximo da fila; 3) fila vazia: espelha o post do Instagram do dia (public/ig/AAAA-MM-DD). Texto adaptado: público de municípios, estados e União; até 3 hashtags. Como o Instagram já publicou todo o acervo de 19/12, a partir de 2027 vale a regra 1 e, nos demais dias úteis, a regra 3.",
+  "fila": [],
+  "agendados": [],
+  "publicados": {
+    "data": "2026-12-20",
+    "nota": "Todos os 19 carrosséis do acervo publicados de uma vez a pedido do Kaleo (sem seguidores ainda).",
+    "pastas": [
+      "2026-12-19-5",
+      "2026-12-19-12",
+      "2026-12-19-1",
+      "2026-12-19-2",
+      "2026-12-19-3",
+      "2026-12-19-6",
+      "2026-12-19-7",
+      "2026-12-19-4",
+      "2026-12-19-8",
+      "2026-12-19-9",
+      "2026-12-19-10",
+      "2026-12-19-11",
+      "2026-12-19-13",
+      "2026-12-19-14",
+      "2026-12-19-15",
+      "2026-12-19-16",
+      "2026-12-21",
+      "2026-12-22",
+      "2026-12-23"
+    ]
+  }
 }
