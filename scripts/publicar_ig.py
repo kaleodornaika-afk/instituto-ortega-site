@@ -3,6 +3,8 @@
 
 A pasta do dia tem 01.jpg, 02.jpg... (JPEG, até 10) e legenda.txt.
 Uma imagem vira post simples; duas ou mais viram carrossel.
+Se houver reel.mp4 no lugar das imagens, publica um Reel (também no feed), com
+capa.jpg (opcional, JPEG) como capa e legenda.txt.
 Se houver stories/01.jpg, 02.jpg... (1080x1920), cada imagem vira um story,
 publicado depois do post. O dia pode ter só stories.
 As imagens precisam estar no ar em SITE_URL/ig/AAAA-MM-DD/ (o Cloudflare
@@ -58,14 +60,14 @@ def graph(metodo, caminho, params=None):
         falha(f"Graph API {metodo} {caminho}: HTTP {e.code}: {corpo}")
 
 
-def conferir_url(url):
+def conferir_url(url, formato="jpeg"):
     bloqueios = 0
     for tentativa in range(10):
         try:
             req = urllib.request.Request(url, method="HEAD", headers={"User-Agent": AGENTE})
             with urllib.request.urlopen(req, timeout=30) as r:
                 tipo = r.headers.get("Content-Type", "")
-                if r.status == 200 and "jpeg" in tipo:
+                if r.status == 200 and formato in tipo:
                     return True
                 print(f"  {url}: status {r.status}, tipo {tipo!r}")
         except urllib.error.HTTPError as e:
@@ -80,11 +82,11 @@ def conferir_url(url):
         except urllib.error.URLError as e:
             print(f"  {url}: {e}")
         time.sleep(30)
-    falha(f"imagem não está no ar como JPEG: {url}")
+    falha(f"arquivo não está no ar como {formato.upper()}: {url}")
 
 
 def aguardar_container(cid):
-    for _ in range(30):
+    for _ in range(60):  # até 10 min: vídeo demora mais que imagem
         st = graph("GET", cid, {"fields": "status_code,status"})
         codigo = st.get("status_code")
         if codigo == "FINISHED":
@@ -127,24 +129,24 @@ def main():
 
     imagens = sorted(pasta.glob("[0-9][0-9].jpg"))
     stories = sorted((pasta / "stories").glob("[0-9][0-9].jpg"))
-    if not imagens and not stories:
-        falha(f"{pasta} não tem 01.jpg nem stories/01.jpg")
+    reel = pasta / "reel.mp4"
+    if not imagens and not stories and not reel.is_file():
+        falha(f"{pasta} não tem 01.jpg, reel.mp4 nem stories/01.jpg")
+    if imagens and reel.is_file():
+        falha(f"{pasta} tem reel.mp4 e imagens: use só um dos dois por dia")
     for img in stories:
         if img.read_bytes()[:3] != b"\xff\xd8\xff":
             falha(f"stories/{img.name} não é JPEG")
     ig_user = os.environ.get("IG_USER_ID") or config["ig_user_id"]
     if imagens:
         publicar_post(pasta, nome, data, site, simular, ig_user, imagens)
+    elif reel.is_file():
+        publicar_reel(pasta, nome, data, site, simular, ig_user, reel)
     if stories:
         publicar_stories(nome, data, site, simular, ig_user, stories)
 
 
-def publicar_post(pasta, nome, data, site, simular, ig_user, imagens):
-    if len(imagens) > 10:
-        falha("carrossel aceita no máximo 10 imagens")
-    for img in imagens:
-        if img.read_bytes()[:3] != b"\xff\xd8\xff":
-            falha(f"{img.name} não é JPEG")
+def ler_legenda(pasta):
     legenda_arq = pasta / "legenda.txt"
     if not legenda_arq.is_file():
         falha(f"{pasta} não tem legenda.txt")
@@ -153,6 +155,49 @@ def publicar_post(pasta, nome, data, site, simular, ig_user, imagens):
         falha(f"legenda com {len(legenda)} caracteres (máximo 2.200)")
     if legenda.count("#") > 30:
         falha("legenda com mais de 30 hashtags")
+    return legenda
+
+
+def publicar_reel(pasta, nome, data, site, simular, ig_user, reel):
+    if reel.read_bytes()[4:8] != b"ftyp":
+        falha("reel.mp4 não é MP4")
+    legenda = ler_legenda(pasta)
+    params = {
+        "media_type": "REELS",
+        "video_url": f"{site}/ig/{nome}/{reel.name}",
+        "caption": legenda,
+        "share_to_feed": "true",
+    }
+    capa = pasta / "capa.jpg"
+    if capa.is_file():
+        if capa.read_bytes()[:3] != b"\xff\xd8\xff":
+            falha("capa.jpg não é JPEG")
+        params["cover_url"] = f"{site}/ig/{nome}/{capa.name}"
+    print(f"Reel {nome}: legenda com {len(legenda)} caracteres.")
+    for chave, formato in (("video_url", "mp4"), ("cover_url", "jpeg")):
+        if chave in params and conferir_url(params[chave], formato):
+            print(f"  ok {params[chave]}")
+    if simular:
+        print("Simulação: arquivos e URLs conferidos, nada publicado.")
+        return
+    anterior = ja_publicado(ig_user, data, legenda, checar_dia=not os.environ.get("PASTA"))
+    if anterior:
+        print(f"Reel {nome} já publicado ou já há post hoje (mídia {anterior}). Não publico de novo.")
+        return
+    cid = graph("POST", f"{ig_user}/media", params)["id"]
+    aguardar_container(cid)
+    pub = graph("POST", f"{ig_user}/media_publish", {"creation_id": cid})
+    info = graph("GET", pub["id"], {"fields": "permalink"})
+    print(f"Reel publicado: {info.get('permalink', pub['id'])}")
+
+
+def publicar_post(pasta, nome, data, site, simular, ig_user, imagens):
+    if len(imagens) > 10:
+        falha("carrossel aceita no máximo 10 imagens")
+    for img in imagens:
+        if img.read_bytes()[:3] != b"\xff\xd8\xff":
+            falha(f"{img.name} não é JPEG")
+    legenda = ler_legenda(pasta)
 
     urls = [f"{site}/ig/{nome}/{img.name}" for img in imagens]
     print(f"Post {nome}: {len(urls)} imagem(ns), legenda com {len(legenda)} caracteres.")

@@ -32,6 +32,7 @@ Este repositório é separado do site do escritório de advocacia e não deve co
 
 Stories: imagens 1080x1920 em `public/ig/AAAA-MM-DD/stories/01.jpg...` são publicadas como stories no mesmo dia, depois do post (o dia pode ter só stories). No gerador, use `"stories": [lâminas]` no post da pauta. A Meta bloqueia contas novas que publicam muito no mesmo dia: no máximo 1 post e poucos stories por dia.
 - Cada post fica em `public/ig/AAAA-MM-DD/`: `01.jpg`, `02.jpg`... (só JPEG, até 10; 1080×1350) e `legenda.txt`. Uma imagem vira post simples; duas ou mais, carrossel.
+- Reel: no lugar das imagens, a pasta do dia tem `reel.mp4` (H.264/AAC, 1080×1920, até 25 MB por limite do Cloudflare), `capa.jpg` (opcional) e `legenda.txt`. Só um por dia: imagens ou Reel.
 - As imagens vão ao ar com o site, em `https://institutoortega.com/ig/AAAA-MM-DD/`, e a API da Meta as busca por essa URL. Por isso o post precisa estar no `main` antes do dia.
 - `.github/workflows/instagram.yml` roda de segunda a sexta às 8h (Brasília) e chama `scripts/publicar_ig.py`. Sem pasta para o dia, não faz nada. Se já houver publicação no dia, não publica de novo.
 - Configuração no GitHub (Settings → Secrets and variables → Actions): segredo `IG_TOKEN` (token do usuário do sistema da Meta, com `instagram_basic` e `instagram_content_publish`). O id da conta (@ortegainstituto) e a chave que liga a publicação agendada (`"ativo": true`) ficam em `scripts/ig/config.json`.
