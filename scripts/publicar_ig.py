@@ -113,6 +113,21 @@ def ja_publicado(ig_user, data, legenda, checar_dia):
     return None
 
 
+def publicar_container(ig_user, cid, legenda):
+    """media_publish; se a Meta responder com erro mas o post sair mesmo assim
+    (aconteceu com o bloqueio 2207051), confere o feed e segue como sucesso."""
+    try:
+        return graph("POST", f"{ig_user}/media_publish", {"creation_id": cid})
+    except SystemExit:
+        time.sleep(30)
+        primeira = legenda.splitlines()[0].strip()
+        for m in recentes(ig_user):
+            if (m.get("caption") or "").splitlines()[:1] == [primeira]:
+                print(f"Aviso: a Meta respondeu com erro, mas o post está no ar (mídia {m['id']}).")
+                return {"id": m["id"]}
+        raise
+
+
 def main():
     config = json.loads((RAIZ / "scripts" / "ig" / "config.json").read_text(encoding="utf-8"))
     if os.environ.get("AGENDADO") == "sim" and not config.get("ativo"):
@@ -186,7 +201,7 @@ def publicar_reel(pasta, nome, data, site, simular, ig_user, reel):
         return
     cid = graph("POST", f"{ig_user}/media", params)["id"]
     aguardar_container(cid)
-    pub = graph("POST", f"{ig_user}/media_publish", {"creation_id": cid})
+    pub = publicar_container(ig_user, cid, legenda)
     info = graph("GET", pub["id"], {"fields": "permalink"})
     print(f"Reel publicado: {info.get('permalink', pub['id'])}")
 
@@ -225,7 +240,7 @@ def publicar_post(pasta, nome, data, site, simular, ig_user, imagens):
             "media_type": "CAROUSEL", "children": ",".join(filhos), "caption": legenda,
         })["id"]
     aguardar_container(cid)
-    pub = graph("POST", f"{ig_user}/media_publish", {"creation_id": cid})
+    pub = publicar_container(ig_user, cid, legenda)
     info = graph("GET", pub["id"], {"fields": "permalink"})
     print(f"Publicado: {info.get('permalink', pub['id'])}")
 
