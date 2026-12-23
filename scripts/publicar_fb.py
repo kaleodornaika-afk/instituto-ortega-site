@@ -3,7 +3,7 @@
 
 Ordem de escolha do dia:
   1. public/fb/AAAA-MM-DD/ (post próprio da Página);
-  2. Reel do Instagram no dia (public/ig/AAAA-MM-DD/reel.mp4);
+  2. o post do Instagram do mesmo dia (Reel ou imagens de public/ig/AAAA-MM-DD/);
   3. o próximo post da fila (scripts/fb/fila.json), com as mesmas imagens do
      Instagram; a fila pula o que já saiu na Página e os dias de "sem_post".
 Stories não vão para o Facebook. "link na bio" vira o endereço do site.
@@ -51,8 +51,9 @@ def main():
 
     pasta = RAIZ / "public" / "fb" / nome
     base = "fb"
-    if not pasta.is_dir() and (RAIZ / "public" / "ig" / nome / "reel.mp4").is_file():
-        pasta, base = RAIZ / "public" / "ig" / nome, "ig"
+    ig_dia = RAIZ / "public" / "ig" / nome
+    if not pasta.is_dir() and ((ig_dia / "reel.mp4").is_file() or (ig_dia / "01.jpg").is_file()):
+        pasta, base = ig_dia, "ig"
     if not pasta.is_dir() and not os.environ.get("PASTA"):
         fila = json.loads((RAIZ / "scripts" / "fb" / "fila.json").read_text(encoding="utf-8"))
         if data in fila.get("sem_post", []):
