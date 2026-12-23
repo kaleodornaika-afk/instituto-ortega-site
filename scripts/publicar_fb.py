@@ -26,7 +26,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from publicar_ig import BRASILIA, RAIZ, conferir_url, falha, graph, ler_legenda  # noqa: E402
+from publicar_ig import BRASILIA, RAIZ, conferir_url, falha, graph, ler_legenda, video_do_reel  # noqa: E402
 
 
 def main():
@@ -52,7 +52,7 @@ def main():
     pasta = RAIZ / "public" / "fb" / nome
     base = "fb"
     ig_dia = RAIZ / "public" / "ig" / nome
-    if not pasta.is_dir() and ((ig_dia / "reel.mp4").is_file() or (ig_dia / "01.jpg").is_file()):
+    if not pasta.is_dir() and (video_do_reel(ig_dia) or (ig_dia / "01.jpg").is_file()):
         pasta, base = ig_dia, "ig"
     if not pasta.is_dir() and not os.environ.get("PASTA"):
         fila = json.loads((RAIZ / "scripts" / "fb" / "fila.json").read_text(encoding="utf-8"))
@@ -74,12 +74,12 @@ def main():
     if base == "ig":
         legenda = legenda.replace("no link da bio", "em https://institutoortega.com")
         legenda = legenda.replace("link na bio", "https://institutoortega.com")
-    video = pasta / ("reel.mp4" if base == "ig" else "video.mp4")
+    video = video_do_reel(pasta) if base == "ig" else pasta / "video.mp4"
     fotos = sorted(pasta.glob("[0-9][0-9].jpg"))
-    if video.is_file():
+    if video and video.is_file():
         if video.read_bytes()[4:8] != b"ftyp":
             falha(f"{video.name} não é MP4")
-        urls, formato = [f"{site}/{base}/{nome}/{video.name}"], "mp4"
+        urls, formato = [f"{site}/{base}/{video.parent.name}/{video.name}"], "mp4"
     elif fotos:
         for f in fotos:
             if f.read_bytes()[:3] != b"\xff\xd8\xff":
