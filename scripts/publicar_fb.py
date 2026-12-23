@@ -1,9 +1,12 @@
 #!/usr/bin/env python3
 """Publica na Página do Facebook o post do dia, a partir de public/fb/AAAA-MM-DD/.
 
-Se não houver public/fb/AAAA-MM-DD/, mas o Instagram tiver um Reel no dia
-(public/ig/AAAA-MM-DD/reel.mp4), o mesmo vídeo vai para a Página. Posts de
-imagem e stories do Instagram não vão para o Facebook.
+Ordem de escolha do dia:
+  1. public/fb/AAAA-MM-DD/ (post próprio da Página);
+  2. Reel do Instagram no dia (public/ig/AAAA-MM-DD/reel.mp4);
+  3. o próximo post da fila (scripts/fb/fila.json), com as mesmas imagens do
+     Instagram; a fila pula o que já saiu na Página e os dias de "sem_post".
+Stories não vão para o Facebook. "link na bio" vira o endereço do site.
 
 A pasta do dia tem legenda.txt e:
   video.mp4  vídeo (vertical ou horizontal), publicado como vídeo da Página; ou
@@ -35,50 +38,81 @@ def main():
     simular = os.environ.get("SIMULAR", "").lower() == "sim"
     site = os.environ.get("SITE_URL", "https://institutoortega.com").rstrip("/")
     nome = os.environ.get("PASTA") or data
+    page_id = config["page_id"]
+    sessao = {}
+
+    def pagina():
+        if not sessao:
+            sessao["token"] = graph("GET", page_id, {"fields": "access_token"})["access_token"]
+            posts = graph("GET", f"{page_id}/posts", {"fields": "message,created_time", "limit": "100",
+                                                      "access_token": sessao["token"]}).get("data", [])
+            sessao["primeiras"] = {((p.get("message") or "").splitlines() or [""])[0].strip() for p in posts}
+        return sessao
+
     pasta = RAIZ / "public" / "fb" / nome
     base = "fb"
     if not pasta.is_dir() and (RAIZ / "public" / "ig" / nome / "reel.mp4").is_file():
         pasta, base = RAIZ / "public" / "ig" / nome, "ig"
+    if not pasta.is_dir() and not os.environ.get("PASTA"):
+        fila = json.loads((RAIZ / "scripts" / "fb" / "fila.json").read_text(encoding="utf-8"))
+        if data in fila.get("sem_post", []):
+            print(f"{data} está em sem_post. Nada a publicar.")
+            return
+        for item in fila["pastas"]:
+            cand = RAIZ / "public" / "ig" / item
+            primeira = ler_legenda(cand).splitlines()[0].strip()
+            if simular or primeira not in pagina()["primeiras"]:
+                pasta, base, nome = cand, "ig", item
+                print(f"Da fila: {item}")
+                break
     if not pasta.is_dir():
         print(f"Sem post do Facebook para {data}. Nada a publicar.")
         return
 
     legenda = ler_legenda(pasta)
+    if base == "ig":
+        legenda = legenda.replace("no link da bio", "em https://institutoortega.com")
+        legenda = legenda.replace("link na bio", "https://institutoortega.com")
     video = pasta / ("reel.mp4" if base == "ig" else "video.mp4")
-    foto = pasta / "01.jpg"
+    fotos = sorted(pasta.glob("[0-9][0-9].jpg"))
     if video.is_file():
         if video.read_bytes()[4:8] != b"ftyp":
             falha(f"{video.name} não é MP4")
-        url, formato = f"{site}/{base}/{nome}/{video.name}", "mp4"
-    elif foto.is_file():
-        if foto.read_bytes()[:3] != b"\xff\xd8\xff":
-            falha("01.jpg não é JPEG")
-        url, formato = f"{site}/fb/{nome}/01.jpg", "jpeg"
+        urls, formato = [f"{site}/{base}/{nome}/{video.name}"], "mp4"
+    elif fotos:
+        for f in fotos:
+            if f.read_bytes()[:3] != b"\xff\xd8\xff":
+                falha(f"{f.name} não é JPEG")
+        urls, formato = [f"{site}/{base}/{nome}/{f.name}" for f in fotos], "jpeg"
     else:
-        falha(f"{pasta} não tem video.mp4 nem 01.jpg")
-    print(f"Facebook {nome}: {formato}, legenda com {len(legenda)} caracteres.")
-    if conferir_url(url, formato):
-        print(f"  ok {url}")
+        falha(f"{pasta} não tem vídeo nem imagens")
+    print(f"Facebook {nome}: {len(urls)} {formato}, legenda com {len(legenda)} caracteres.")
+    for u in urls:
+        if conferir_url(u, formato):
+            print(f"  ok {u}")
     if simular:
         print("Simulação: arquivos e URLs conferidos, nada publicado.")
         return
 
-    page_id = config["page_id"]
-    token = graph("GET", page_id, {"fields": "access_token"})["access_token"]
-    primeira = legenda.splitlines()[0].strip()
-    recentes = graph("GET", f"{page_id}/posts", {"fields": "message,created_time", "limit": "10",
-                                                  "access_token": token}).get("data", [])
-    for p in recentes:
-        if (p.get("message") or "").splitlines()[:1] == [primeira]:
-            print(f"Já publicado na Página (post {p['id']}). Não publico de novo.")
-            return
+    sess = pagina()
+    token = sess["token"]
+    if legenda.splitlines()[0].strip() in sess["primeiras"]:
+        print("Já publicado na Página. Não publico de novo.")
+        return
 
     if formato == "mp4":
-        r = graph("POST", f"{page_id}/videos", {"file_url": url, "description": legenda,
+        r = graph("POST", f"{page_id}/videos", {"file_url": urls[0], "description": legenda,
+                                                "access_token": token})
+    elif len(urls) == 1:
+        r = graph("POST", f"{page_id}/photos", {"url": urls[0], "message": legenda,
                                                 "access_token": token})
     else:
-        r = graph("POST", f"{page_id}/photos", {"url": url, "message": legenda,
-                                                "access_token": token})
+        ids = [graph("POST", f"{page_id}/photos", {"url": u, "published": "false",
+                                                   "access_token": token})["id"] for u in urls]
+        params = {"message": legenda, "access_token": token}
+        for i, fid in enumerate(ids):
+            params[f"attached_media[{i}]"] = json.dumps({"media_fbid": fid})
+        r = graph("POST", f"{page_id}/feed", params)
     print(f"Publicado na Página: {r.get('post_id') or r.get('id')}")
 
 
