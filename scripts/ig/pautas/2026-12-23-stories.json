@@ -1,0 +1,13 @@
+{
+  "semana": "2026-12-23 (início dos 5 stories diários, a pedido do Kaleo)",
+  "posts": [
+    {"data": "2026-12-23", "tema": "Stories do dia (IA no município e Turma 1 no Rio)",
+     "stories": [
+      {"tipo": "capa", "lab": "Hoje no feed", "titulo": "IA no município: novo curso em 2027.", "cta": "Veja no perfil"},
+      {"tipo": "capa", "lab": "Você sabia?", "titulo": "A primeira escola de administração pública da América Latina fica no Rio.", "sub": "FGV EBAPE, de 1952."},
+      {"tipo": "capa", "foto": "rio-baia.jpg", "lab": "Ortega y Gasset", "titulo": "“A plenitude da vida não está na satisfação, no êxito, na chegada.”", "sub": "A rebelião das massas (1930)"},
+      {"tipo": "capa", "lab": "Dica rápida", "titulo": "Decisão boa é decisão registrada."},
+      {"tipo": "capa", "lab": "Até amanhã", "titulo": "Amanhã tem Reel novo no perfil."}
+     ]}
+  ]
+}

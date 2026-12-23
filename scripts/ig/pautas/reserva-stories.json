@@ -1,0 +1,18 @@
+{
+  "semana": "RESERVA de stories atemporais (rodízio pela data quando o horário não tem story)",
+  "posts": [
+    {"data": "reserva", "tema": "Stories de reserva",
+     "stories": [
+      {"tipo": "capa", "lab": "Você sabia?", "titulo": "Pedido pela LAI: resposta em até 20 dias.", "sub": "Prorrogáveis por mais 10."},
+      {"tipo": "capa", "foto": "rio-baia.jpg", "lab": "Ortega y Gasset", "titulo": "“Eu sou eu e a minha circunstância.”", "sub": "Meditações do Quixote (1914)"},
+      {"tipo": "capa", "lab": "Dica rápida", "titulo": "Quem faz não confere.", "sub": "Segregação de funções."},
+      {"tipo": "capa", "lab": "Você sabia?", "titulo": "O gestor só responde pessoalmente por dolo ou erro grosseiro.", "sub": "LINDB, art. 28."},
+      {"tipo": "capa", "lab": "Instituto Ortega", "titulo": "Cursos presenciais no Rio para servidores públicos.", "cta": "Calendário 2027: link na bio"},
+      {"tipo": "capa", "foto": "rio-entardecer.jpg", "lab": "Ortega y Gasset", "titulo": "“Nossa vida é, a todo instante, consciência do que nos é possível.”", "sub": "A rebelião das massas (1930)"},
+      {"tipo": "capa", "lab": "Dica rápida", "titulo": "Antes de assinar: onde está o registro disso?"},
+      {"tipo": "capa", "lab": "Você sabia?", "titulo": "A Câmara julga as contas do prefeito.", "sub": "O tribunal de contas dá o parecer prévio."},
+      {"tipo": "capa", "foto": "rio-bruma.jpg", "lab": "Ortega y Gasset", "titulo": "“Ninguém pode viver a minha vida por mim.”", "sub": "Em torno a Galileu (1933)"},
+      {"tipo": "capa", "lab": "Até amanhã", "titulo": "Gestão pública, todos os dias."}
+     ]}
+  ]
+}
