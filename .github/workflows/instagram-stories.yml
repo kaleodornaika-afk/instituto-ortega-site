@@ -10,6 +10,9 @@ on:
     - cron: "7 17 * * *"   # 14h BRT, story 03
     - cron: "7 20 * * *"   # 17h BRT, story 04
     - cron: "7 23 * * *"   # 20h BRT, story 05
+  push:
+    branches: [main]
+    paths: ["scripts/ig/story-agora.txt"]
   workflow_dispatch:
     inputs:
       story:
@@ -40,7 +43,7 @@ jobs:
       - name: Publicar story
         env:
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
-          AGENDADO: ${{ github.event_name == 'schedule' && 'sim' || '' }}
+          AGENDADO: ${{ github.event_name != 'workflow_dispatch' && 'sim' || '' }}
           DATA: ${{ inputs.data }}
           SIMULAR: ${{ github.event_name == 'workflow_dispatch' && inputs.simular && 'sim' || '' }}
           CRON: ${{ github.event.schedule }}
@@ -52,6 +55,6 @@ jobs:
             "7 17 * * *") export STORY=3 ;;
             "7 20 * * *") export STORY=4 ;;
             "7 23 * * *") export STORY=5 ;;
-            *) export STORY="$STORY_MANUAL" ;;
+            *) export STORY="${STORY_MANUAL:-$(cat scripts/ig/story-agora.txt)}" ;;
           esac
           python scripts/publicar_ig.py
