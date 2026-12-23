@@ -5,6 +5,9 @@ A pasta do dia tem 01.jpg, 02.jpg... (JPEG, até 10) e legenda.txt.
 Uma imagem vira post simples; duas ou mais viram carrossel.
 Se houver reel.mp4 no lugar das imagens, publica um Reel (também no feed), com
 capa.jpg (opcional, JPEG) como capa e legenda.txt.
+Para repetir um Reel sem copiar o vídeo, a pasta do dia tem reel.txt com o nome
+da pasta original (ex.: 2027-01-02) e uma legenda.txt própria; a primeira linha
+da legenda precisa ser diferente das outras, pois é ela que evita repetir post.
 Se houver stories/01.jpg, 02.jpg... (1080x1920), cada imagem vira um story,
 publicado depois do post. O dia pode ter só stories.
 As imagens precisam estar no ar em SITE_URL/ig/AAAA-MM-DD/ (o Cloudflare
@@ -147,7 +150,7 @@ def main():
         publicar_story_reserva(data, site, simular, ig_user, int(slot))
         return
     if not slot and not os.environ.get("PASTA") and not (
-            (pasta / "01.jpg").is_file() or (pasta / "reel.mp4").is_file()):
+            (pasta / "01.jpg").is_file() or video_do_reel(pasta)):
         reserva = post_da_reserva(ig_user, simular)
         if reserva:
             nome = "reserva/posts/" + reserva.name
@@ -162,13 +165,13 @@ def main():
 
     imagens = sorted(pasta.glob("[0-9][0-9].jpg"))
     stories = sorted((pasta / "stories").glob("[0-9][0-9].jpg"))
-    reel = pasta / "reel.mp4"
+    reel = video_do_reel(pasta)
     if os.environ.get("STORY"):
-        imagens, reel = [], pasta / "_sem_reel_"
-    if not imagens and not stories and not reel.is_file():
+        imagens, reel = [], None
+    if not imagens and not stories and not reel:
         falha(f"{pasta} não tem 01.jpg, reel.mp4 nem stories/01.jpg")
-    if imagens and reel.is_file():
-        falha(f"{pasta} tem reel.mp4 e imagens: use só um dos dois por dia")
+    if imagens and reel:
+        falha(f"{pasta} tem Reel e imagens: use só um dos dois por dia")
     for img in stories:
         if img.read_bytes()[:3] != b"\xff\xd8\xff":
             falha(f"stories/{img.name} não é JPEG")
@@ -177,7 +180,7 @@ def main():
         return
     if imagens:
         publicar_post(pasta, nome, data, site, simular, ig_user, imagens)
-    elif reel.is_file():
+    elif reel:
         publicar_reel(pasta, nome, data, site, simular, ig_user, reel)
     if stories and os.environ.get("PASTA"):
         publicar_stories(nome, data, site, simular, ig_user, stories)
@@ -197,21 +200,34 @@ def ler_legenda(pasta):
     return legenda
 
 
+def video_do_reel(pasta):
+    """Vídeo do dia: reel.mp4 da pasta ou, numa repetição, o da pasta citada em reel.txt."""
+    if (pasta / "reel.mp4").is_file():
+        return pasta / "reel.mp4"
+    repete = pasta / "reel.txt"
+    if not repete.is_file():
+        return None
+    video = RAIZ / "public" / "ig" / repete.read_text(encoding="utf-8").strip() / "reel.mp4"
+    if not video.is_file():
+        falha(f"{repete} aponta para um vídeo que não existe: {video}")
+    return video
+
+
 def publicar_reel(pasta, nome, data, site, simular, ig_user, reel):
     if reel.read_bytes()[4:8] != b"ftyp":
         falha("reel.mp4 não é MP4")
     legenda = ler_legenda(pasta)
     params = {
         "media_type": "REELS",
-        "video_url": f"{site}/ig/{nome}/{reel.name}",
+        "video_url": f"{site}/ig/{reel.parent.name}/{reel.name}",
         "caption": legenda,
         "share_to_feed": "true",
     }
-    capa = pasta / "capa.jpg"
+    capa = reel.parent / "capa.jpg"
     if capa.is_file():
         if capa.read_bytes()[:3] != b"\xff\xd8\xff":
             falha("capa.jpg não é JPEG")
-        params["cover_url"] = f"{site}/ig/{nome}/{capa.name}"
+        params["cover_url"] = f"{site}/ig/{reel.parent.name}/{capa.name}"
     print(f"Reel {nome}: legenda com {len(legenda)} caracteres.")
     for chave, formato in (("video_url", "mp4"), ("cover_url", "jpeg")):
         if chave in params and conferir_url(params[chave], formato):
