@@ -1,0 +1,38 @@
+# Publica na Página do Facebook o post do dia (public/fb/AAAA-MM-DD/).
+# A execução agendada só publica quando scripts/fb/config.json tem "ativo": true.
+name: Facebook
+
+on:
+  schedule:
+    - cron: "0 15 * * 1-5"   # 12h em Brasília (UTC-3), dias úteis
+  workflow_dispatch:
+    inputs:
+      data:
+        description: "Data do post (AAAA-MM-DD); vazio = hoje"
+        required: false
+      simular:
+        description: "Só conferir, sem publicar"
+        type: boolean
+        default: true
+
+concurrency:
+  group: facebook
+  cancel-in-progress: false
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Publicar
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          AGENDADO: ${{ github.event_name == 'schedule' && 'sim' || '' }}
+          DATA: ${{ inputs.data }}
+          SIMULAR: ${{ github.event_name == 'workflow_dispatch' && inputs.simular && 'sim' || '' }}
+        run: python scripts/publicar_fb.py
