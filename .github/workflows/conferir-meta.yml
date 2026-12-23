@@ -1,0 +1,21 @@
+# Confere o acesso do IG_TOKEN ao Instagram e à Página, sem publicar.
+name: Conferir acesso Meta
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [scripts/conferir_meta.py, .github/workflows/conferir-meta.yml]
+
+jobs:
+  conferir:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Conferir
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+        run: python scripts/conferir_meta.py
