@@ -1,0 +1,57 @@
+# Publica um story por horário (5 por dia) de public/ig/AAAA-MM-DD/stories/0N.jpg,
+# no Instagram e na Página do Facebook. Horários espalhados para não acionar o
+# bloqueio da Meta por excesso de publicações.
+name: Stories
+
+on:
+  schedule:
+    - cron: "7 12 * * *"   # 9h BRT, story 01
+    - cron: "7 14 * * *"   # 11h BRT, story 02
+    - cron: "7 17 * * *"   # 14h BRT, story 03
+    - cron: "7 20 * * *"   # 17h BRT, story 04
+    - cron: "7 23 * * *"   # 20h BRT, story 05
+  workflow_dispatch:
+    inputs:
+      story:
+        description: "Número do story (1 a 5)"
+        required: true
+      data:
+        description: "Data (AAAA-MM-DD); vazio = hoje"
+        required: false
+      simular:
+        description: "Só conferir, sem publicar"
+        type: boolean
+        default: true
+
+concurrency:
+  group: instagram
+  cancel-in-progress: false
+
+jobs:
+  story:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Publicar story
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          AGENDADO: ${{ github.event_name == 'schedule' && 'sim' || '' }}
+          DATA: ${{ inputs.data }}
+          SIMULAR: ${{ github.event_name == 'workflow_dispatch' && inputs.simular && 'sim' || '' }}
+          CRON: ${{ github.event.schedule }}
+          STORY_MANUAL: ${{ inputs.story }}
+        run: |
+          case "$CRON" in
+            "7 12 * * *") export STORY=1 ;;
+            "7 14 * * *") export STORY=2 ;;
+            "7 17 * * *") export STORY=3 ;;
+            "7 20 * * *") export STORY=4 ;;
+            "7 23 * * *") export STORY=5 ;;
+            *) export STORY="$STORY_MANUAL" ;;
+          esac
+          python scripts/publicar_ig.py

@@ -20,6 +20,9 @@ Variáveis de ambiente:
   PASTA         nome de outra pasta em public/ig/ (publicação avulsa ou em lote);
                 dispensa a regra de um post por dia
   SIMULAR       "sim" para só conferir arquivos e URLs, sem publicar
+  STORY         número do horário de story (1 a 5): publica só stories/0N.jpg do dia,
+                no Instagram e, se possível, na Página do Facebook. Sem STORY e sem
+                PASTA, a execução diária publica só o post (os stories têm horário).
 """
 import datetime as dt
 import json
@@ -145,6 +148,8 @@ def main():
     imagens = sorted(pasta.glob("[0-9][0-9].jpg"))
     stories = sorted((pasta / "stories").glob("[0-9][0-9].jpg"))
     reel = pasta / "reel.mp4"
+    if os.environ.get("STORY"):
+        imagens, reel = [], pasta / "_sem_reel_"
     if not imagens and not stories and not reel.is_file():
         falha(f"{pasta} não tem 01.jpg, reel.mp4 nem stories/01.jpg")
     if imagens and reel.is_file():
@@ -153,12 +158,18 @@ def main():
         if img.read_bytes()[:3] != b"\xff\xd8\xff":
             falha(f"stories/{img.name} não é JPEG")
     ig_user = os.environ.get("IG_USER_ID") or config["ig_user_id"]
+    slot = os.environ.get("STORY")
+    if slot:
+        publicar_story_do_horario(nome, data, site, simular, ig_user, pasta, int(slot))
+        return
     if imagens:
         publicar_post(pasta, nome, data, site, simular, ig_user, imagens)
     elif reel.is_file():
         publicar_reel(pasta, nome, data, site, simular, ig_user, reel)
-    if stories:
+    if stories and os.environ.get("PASTA"):
         publicar_stories(nome, data, site, simular, ig_user, stories)
+    elif stories:
+        print(f"{len(stories)} story(s) do dia saem nos horários do workflow de stories.")
 
 
 def ler_legenda(pasta):
@@ -267,6 +278,50 @@ def publicar_stories(nome, data, site, simular, ig_user, stories):
         pub = graph("POST", f"{ig_user}/media_publish", {"creation_id": cid})
         print(f"Story publicado: {pub['id']}")
         time.sleep(20)
+
+
+def publicar_story_do_horario(nome, data, site, simular, ig_user, pasta, n):
+    img = pasta / "stories" / f"{n:02d}.jpg"
+    if not img.is_file():
+        print(f"Sem story {n:02d} para {data}. Nada a publicar.")
+        return
+    if img.read_bytes()[:3] != b"\xff\xd8\xff":
+        falha(f"stories/{img.name} não é JPEG")
+    url = f"{site}/ig/{nome}/stories/{img.name}"
+    if conferir_url(url):
+        print(f"  ok {url}")
+    if simular:
+        print("Simulação: story conferido, nada publicado.")
+        return
+    ativos = graph("GET", f"{ig_user}/stories", {"fields": "id,timestamp"}).get("data", [])
+    hoje = [m for m in ativos if dt.datetime.strptime(m["timestamp"], "%Y-%m-%dT%H:%M:%S%z")
+            .astimezone(BRASILIA).date().isoformat() == data]
+    if len(hoje) >= n:
+        print(f"Já há {len(hoje)} story(s) hoje; o {n:02d} já saiu. Não publico de novo.")
+        return
+    cid = graph("POST", f"{ig_user}/media", {"image_url": url, "media_type": "STORIES"})["id"]
+    aguardar_container(cid)
+    pub = graph("POST", f"{ig_user}/media_publish", {"creation_id": cid})
+    print(f"Story {n:02d} publicado no Instagram: {pub['id']}")
+    story_na_pagina(url)
+
+
+def story_na_pagina(url):
+    """Mesmo story na Página do Facebook. Falha aqui não derruba o Instagram."""
+    arq = RAIZ / "scripts" / "fb" / "config.json"
+    if not arq.is_file():
+        return
+    fb = json.loads(arq.read_text(encoding="utf-8"))
+    if not fb.get("ativo") or not fb.get("stories", True):
+        return
+    try:
+        page = fb["page_id"]
+        token = graph("GET", page, {"fields": "access_token"})["access_token"]
+        foto = graph("POST", f"{page}/photos", {"url": url, "published": "false", "access_token": token})["id"]
+        r = graph("POST", f"{page}/photo_stories", {"photo_id": foto, "access_token": token})
+        print(f"Story publicado na Página: {r.get('post_id') or r.get('id') or r}")
+    except SystemExit:
+        print("Aviso: o story não saiu na Página do Facebook (o do Instagram saiu).")
 
 
 if __name__ == "__main__":
