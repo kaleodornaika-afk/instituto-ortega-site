@@ -46,7 +46,7 @@ def graph(metodo, caminho, params=None):
     versao = os.environ.get("GRAPH_VERSION", "v24.0")
     url = f"https://graph.facebook.com/{versao}/{caminho}"
     params = dict(params or {})
-    params["access_token"] = os.environ["IG_TOKEN"]
+    params.setdefault("access_token", os.environ["IG_TOKEN"])
     dados = urllib.parse.urlencode(params).encode()
     if metodo == "GET":
         req = urllib.request.Request(f"{url}?{dados.decode()}")
