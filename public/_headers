@@ -3,3 +3,6 @@
 
 /ig/*
   Access-Control-Allow-Origin: *
+
+/fb/*
+  Access-Control-Allow-Origin: *
