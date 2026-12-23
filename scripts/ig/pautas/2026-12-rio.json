@@ -1,0 +1,60 @@
+{
+  "semana": "2026-12-23 (cursos no Rio de Janeiro; fotos sóbrias da cidade, sem praia nem turismo)",
+  "posts": [
+    {
+      "data": "2026-12-23-rio",
+      "tema": "Turma 1 no Rio",
+      "laminas": [
+        {"tipo": "capa", "foto": "rio-bruma.jpg", "lab": "Curso 1 · Turma 1", "titulo": "16 a 18 de março, no Rio de Janeiro.", "sub": "Controle e fazenda: fechar o mandato com as contas em ordem."},
+        {"tipo": "lista", "lab": "Como é o curso", "titulo": "Três dias para a dupla controle e fazenda.", "itens": [
+          "**Presencial**, de terça a quinta, 24 horas.",
+          "**Aberto** a servidores municipais, estaduais e federais.",
+          "**Oficina final:** plano de 90 dias para o órgão.",
+          "**Pré-inscrição:** link na bio."
+        ]}
+      ],
+      "legenda": "Turma 1: 16 a 18 de março de 2027, no Rio de Janeiro.\n\nControle e fazenda: fechar o mandato com as contas em ordem. Três dias presenciais, 24 horas, para controladores internos, secretários de fazenda e de planejamento e suas assessorias. O curso termina com uma oficina em que cada órgão sai com o seu plano de 90 dias.\n\nAberto a servidores municipais, estaduais e federais. Pré-inscrição no link da bio.\n\n#controleinterno #gestaofiscal #LRF #gestaopublica #capacitacao"
+    },
+    {
+      "data": "2026-12-30",
+      "tema": "Por que o Rio",
+      "laminas": [
+        {"tipo": "capa", "foto": "rio-entardecer.jpg", "lab": "Onde acontecem os cursos", "titulo": "Por que no Rio de Janeiro?", "sub": "Fácil de chegar, de qualquer parte do país."},
+        {"tipo": "lista", "lab": "Escolha prática", "titulo": "O lugar serve ao curso.", "itens": [
+          "**Acesso:** dois aeroportos, com voos diretos para a maior parte das capitais.",
+          "**Estrutura:** ampla oferta de salas de evento e hotéis.",
+          "**Foco:** três dias inteiros fora da rotina do órgão, só para o conteúdo."
+        ]}
+      ],
+      "legenda": "Por que os cursos do Instituto Ortega são no Rio de Janeiro?\n\nPor uma razão prática: é fácil chegar de qualquer parte do país, com dois aeroportos e voos diretos para a maior parte das capitais, e há estrutura de eventos para turmas de todo o Brasil. São três dias inteiros de aula, longe da rotina do órgão.\n\nCalendário de 2027 no link da bio.\n\n#gestaopublica #capacitacao #servidorpublico"
+    },
+    {
+      "data": "2027-01-06",
+      "tema": "Turma 2 em abril",
+      "laminas": [
+        {"tipo": "capa", "foto": "rio-silhueta.jpg", "lab": "Curso 1 · Turma 2", "titulo": "Não dá em março? Tem turma em abril.", "sub": "27 a 29 de abril de 2027, no Rio de Janeiro."},
+        {"tipo": "lista", "lab": "Mesmo curso, duas datas", "titulo": "Escolha a que cabe na agenda do órgão.", "itens": [
+          "**Turma 1:** 16 a 18 de março.",
+          "**Turma 2:** 27 a 29 de abril.",
+          "**Mesmo programa:** LRF e fim de mandato, Lei 14.133, IEGM e Siconfi.",
+          "**Pré-inscrição:** link na bio."
+        ]}
+      ],
+      "legenda": "O curso Controle e fazenda tem duas turmas em 2027, no Rio de Janeiro: 16 a 18 de março e 27 a 29 de abril.\n\nO programa é o mesmo nas duas: planejamento, LRF e regras de fim de mandato; contratações pela Lei 14.133 vistas pelo controle e pela fazenda; IEGM, Siconfi e pareceres prévios. Escolha a data que cabe na agenda do órgão.\n\nPré-inscrição no link da bio.\n\n#controleinterno #gestaofiscal #lei14133 #capacitacao"
+    },
+    {
+      "data": "2027-01-08",
+      "tema": "Calendário 2027 no Rio",
+      "laminas": [
+        {"tipo": "capa", "foto": "rio-baia.jpg", "lab": "Calendário 2027", "titulo": "Sete cursos, uma cidade.", "sub": "De março a novembro, no Rio de Janeiro."},
+        {"tipo": "lista", "lab": "Datas de 2027", "titulo": "Sempre de terça a quinta.", "itens": [
+          "**Mar e abr:** controle e fazenda.",
+          "**Mai:** transferências e emendas. **Jun:** assessoria jurídica.",
+          "**Ago:** PPPs e concessões. **Set:** IA no município.",
+          "**Out:** liderar a secretaria. **Nov:** integridade."
+        ]}
+      ],
+      "legenda": "Sete cursos em 2027, de março a novembro, todos no Rio de Janeiro e sempre de terça a quinta.\n\nMarço e abril: controle e fazenda. Maio: transferências e emendas. Junho: assessoria jurídica e procuradoria. Agosto: PPPs e concessões. Setembro: IA no município. Outubro: liderar a secretaria. Novembro: integridade e combate à corrupção.\n\nEmentas e pré-inscrição no link da bio.\n\n#gestaopublica #capacitacao #servidorpublico"
+    }
+  ]
+}
