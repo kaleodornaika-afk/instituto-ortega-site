@@ -5,6 +5,9 @@ name: Conferir o dia
 on:
   schedule:
     - cron: "17 1 * * *"   # 22h17 BRT
+  push:
+    branches: [main]
+    paths: ["scripts/conferir-agora.txt"]
   workflow_dispatch:
     inputs:
       data:
