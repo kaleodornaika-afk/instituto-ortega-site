@@ -4,7 +4,7 @@ name: Instagram
 
 on:
   schedule:
-    - cron: "0 11 * * 1-5"   # 8h em Brasília (UTC-3), dias úteis
+    - cron: "0 11 * * *"   # 8h em Brasília (UTC-3), todos os dias
   workflow_dispatch:
     inputs:
       data:

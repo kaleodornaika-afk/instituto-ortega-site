@@ -4,7 +4,7 @@ name: Facebook
 
 on:
   schedule:
-    - cron: "0 15 * * 1-5"   # 12h em Brasília (UTC-3), dias úteis
+    - cron: "0 15 * * *"   # 12h em Brasília (UTC-3), todos os dias
   workflow_dispatch:
     inputs:
       data:
