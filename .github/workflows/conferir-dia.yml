@@ -1,0 +1,32 @@
+# Confere às 22h (BRT) se o dia teve post no Instagram, post na Página e 5 stories.
+# Tenta repor o que faltar; se ainda faltar, a execução falha e o GitHub avisa por e-mail.
+name: Conferir o dia
+
+on:
+  schedule:
+    - cron: "17 1 * * *"   # 22h17 BRT
+  workflow_dispatch:
+    inputs:
+      data:
+        description: "Data (AAAA-MM-DD); vazio = hoje"
+        required: false
+
+concurrency:
+  group: instagram
+  cancel-in-progress: false
+
+jobs:
+  conferir:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Conferir
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          DATA: ${{ inputs.data }}
+        run: python scripts/conferir_dia.py

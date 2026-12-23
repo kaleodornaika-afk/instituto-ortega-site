@@ -141,6 +141,21 @@ def main():
     site = os.environ.get("SITE_URL", "https://institutoortega.com").rstrip("/")
     nome = os.environ.get("PASTA") or data
     pasta = RAIZ / "public" / "ig" / nome
+    ig_user = os.environ.get("IG_USER_ID") or config["ig_user_id"]
+    slot = os.environ.get("STORY")
+    if slot and not (pasta / "stories" / f"{int(slot):02d}.jpg").is_file() and not os.environ.get("PASTA"):
+        publicar_story_reserva(data, site, simular, ig_user, int(slot))
+        return
+    if not slot and not os.environ.get("PASTA") and not (
+            (pasta / "01.jpg").is_file() or (pasta / "reel.mp4").is_file()):
+        reserva = post_da_reserva(ig_user, simular)
+        if reserva:
+            nome = "reserva/posts/" + reserva.name
+            print(f"Sem post programado para {data}: uso o post de reserva {reserva.name}.")
+            publicar_post(reserva, nome, data, site, simular, ig_user, sorted(reserva.glob("[0-9][0-9].jpg")))
+        else:
+            falha(f"Sem post para {data} e a reserva acabou (public/ig/reserva/posts).")
+        return
     if not pasta.is_dir():
         print(f"Sem post para {data} ({pasta}). Nada a publicar.")
         return
@@ -157,8 +172,6 @@ def main():
     for img in stories:
         if img.read_bytes()[:3] != b"\xff\xd8\xff":
             falha(f"stories/{img.name} não é JPEG")
-    ig_user = os.environ.get("IG_USER_ID") or config["ig_user_id"]
-    slot = os.environ.get("STORY")
     if slot:
         publicar_story_do_horario(nome, data, site, simular, ig_user, pasta, int(slot))
         return
@@ -280,8 +293,34 @@ def publicar_stories(nome, data, site, simular, ig_user, stories):
         time.sleep(20)
 
 
-def publicar_story_do_horario(nome, data, site, simular, ig_user, pasta, n):
-    img = pasta / "stories" / f"{n:02d}.jpg"
+RESERVA = RAIZ / "public" / "ig" / "reserva"
+
+
+def post_da_reserva(ig_user, simular):
+    """Primeiro post atemporal da reserva que ainda não saiu no feed."""
+    pastas = sorted(p for p in (RESERVA / "posts").glob("*") if (p / "01.jpg").is_file())
+    if simular or not pastas:
+        return pastas[0] if pastas else None
+    r = graph("GET", f"{ig_user}/media", {"fields": "caption", "limit": "100"}).get("data", [])
+    feitas = {(m.get("caption") or "").splitlines()[0].strip() for m in r if m.get("caption")}
+    for p in pastas:
+        if ler_legenda(p).splitlines()[0].strip() not in feitas:
+            return p
+    return None
+
+
+def publicar_story_reserva(data, site, simular, ig_user, n):
+    """Story atemporal quando o dia não tem o story do horário (rodízio pela data)."""
+    lista = sorted((RESERVA / "stories").glob("[0-9][0-9].jpg"))
+    if not lista:
+        falha(f"Sem story {n:02d} para {data} e sem reserva em public/ig/reserva/stories.")
+    i = (dt.date.fromisoformat(data).toordinal() * 5 + n - 1) % len(lista)
+    print(f"Sem story {n:02d} programado para {data}: uso a reserva {lista[i].name}.")
+    publicar_story_do_horario("reserva", data, site, simular, ig_user, RESERVA, n, lista[i])
+
+
+def publicar_story_do_horario(nome, data, site, simular, ig_user, pasta, n, img=None):
+    img = img or pasta / "stories" / f"{n:02d}.jpg"
     if not img.is_file():
         print(f"Sem story {n:02d} para {data}. Nada a publicar.")
         return

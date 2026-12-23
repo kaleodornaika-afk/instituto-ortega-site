@@ -1,0 +1,29 @@
+{
+  "semana": "RESERVA: posts e stories atemporais, usados só quando um dia fica sem conteúdo programado",
+  "posts": [
+    {"data": "reserva/posts/01-erro-grosseiro", "tema": "LINDB art. 28",
+     "laminas": [
+      {"tipo": "capa", "lab": "Responsabilidade do gestor", "titulo": "Quando o gestor responde pessoalmente?", "sub": "A LINDB dá a resposta."},
+      {"tipo": "lista", "lab": "LINDB, art. 28", "titulo": "Dolo ou erro grosseiro.", "itens": ["**A regra:** o agente público responde pessoalmente por decisões ou opiniões técnicas em caso de **dolo ou erro grosseiro**.", "**Na prática:** decisão motivada, com registro do que se sabia na hora, protege quem decide.", "**Junto com o art. 22:** as dificuldades reais do gestor entram na análise."], "fonte": "Decreto-Lei 4.657/1942 (LINDB), arts. 22 e 28, incluídos pela Lei 13.655/2018."}
+     ],
+     "legenda": "Quando o gestor público responde pessoalmente por uma decisão?\n\nA LINDB responde no art. 28: o agente público responde pessoalmente por suas decisões ou opiniões técnicas em caso de dolo ou erro grosseiro. Por isso a motivação importa: registrar o que se sabia no momento da decisão, as alternativas e as dificuldades reais (art. 22) é a melhor proteção de quem decide.\n\nFonte: Decreto-Lei 4.657/1942 (LINDB), arts. 22 e 28, com a redação da Lei 13.655/2018.\n\n#gestaopublica #servidorpublico #lindb #controleinterno"},
+    {"data": "reserva/posts/02-segregacao", "tema": "Segregação de funções",
+     "laminas": [
+      {"tipo": "capa", "foto": "assinatura.jpg", "lab": "Contratações", "titulo": "Quem faz não confere.", "sub": "O princípio da segregação de funções."},
+      {"tipo": "lista", "lab": "Lei 14.133/2021, art. 7º, § 1º", "titulo": "Funções separadas, risco menor.", "itens": ["**A regra:** é vedado designar o mesmo agente para funções mais suscetíveis a riscos.", "**Objetivo:** reduzir a chance de erro e de fraude, sem esconder ocorrências.", "**Exemplo:** quem pede a compra não deve ser quem fiscaliza a entrega."], "fonte": "Lei 14.133/2021, arts. 5º e 7º, § 1º."}
+     ],
+     "legenda": "Quem faz não confere.\n\nA Lei 14.133/2021 consagra a segregação de funções: é vedado designar o mesmo agente público para atuar em funções mais suscetíveis a riscos, de modo a reduzir a possibilidade de ocultação de erros e de ocorrência de fraudes (art. 7º, § 1º). Separar quem pede, quem contrata e quem fiscaliza é uma das linhas de defesa mais simples da administração.\n\nFonte: Lei 14.133/2021, arts. 5º e 7º, § 1º.\n\n#gestaopublica #licitacoes #lei14133 #servidorpublico"},
+    {"data": "reserva/posts/03-lai-prazo", "tema": "LAI prazo",
+     "laminas": [
+      {"tipo": "capa", "lab": "Transparência", "titulo": "Pedido de informação: qual o prazo?", "sub": "Lei de Acesso à Informação."},
+      {"tipo": "lista", "lab": "Lei 12.527/2011, art. 11", "titulo": "Até 20 dias, mais 10.", "itens": ["**Se der:** a informação disponível é entregue de imediato.", "**Se não der:** prazo de até **20 dias**.", "**Prorrogação:** mais **10 dias**, com justificativa expressa ao requerente."], "fonte": "Lei 12.527/2011, art. 11, caput e §§ 1º e 2º."}
+     ],
+     "legenda": "Qual é o prazo para responder um pedido de informação?\n\nPela Lei de Acesso à Informação, a informação disponível deve ser entregue de imediato. Se não for possível, o órgão tem até 20 dias, prorrogáveis por mais 10, desde que a prorrogação seja justificada ao requerente.\n\nFonte: Lei 12.527/2011, art. 11.\n\n#gestaopublica #transparencia #LAI #servidorpublico"},
+    {"data": "reserva/posts/04-contas-municipio", "tema": "CF art. 31",
+     "laminas": [
+      {"tipo": "capa", "foto": "predio.jpg", "lab": "Controle externo", "titulo": "Quem julga as contas do prefeito?", "sub": "A Câmara, com parecer do tribunal de contas."},
+      {"tipo": "lista", "lab": "Constituição, art. 31", "titulo": "Parecer técnico, julgamento político.", "itens": ["**Tribunal de contas:** emite parecer prévio sobre as contas anuais.", "**Câmara Municipal:** julga as contas.", "**Quórum:** o parecer só deixa de prevalecer por decisão de dois terços dos vereadores."], "fonte": "Constituição Federal, art. 31, §§ 1º e 2º."}
+     ],
+     "legenda": "Quem julga as contas anuais do prefeito?\n\nA Câmara Municipal, com o auxílio do tribunal de contas. O tribunal emite parecer prévio técnico e a Câmara julga. O parecer só deixa de prevalecer por decisão de dois terços dos membros da Câmara.\n\nFonte: Constituição Federal, art. 31, §§ 1º e 2º.\n\n#gestaopublica #tribunaldecontas #controleexterno #municipios"}
+  ]
+}
