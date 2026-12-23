@@ -18,6 +18,10 @@ livros-direito.jpg  https://images.unsplash.com/photo-1765969934461-2f945e5aacb8
 cidade-noite.jpg  https://images.unsplash.com/photo-1606152536277-5aa1fd33e150
 reuniao-equipe.jpg  https://images.unsplash.com/photo-1573164574572-cb89e39749b4
 lupa.jpg  https://images.unsplash.com/photo-1609877991470-875e44c7d71d
+rio-bruma.jpg  https://images.unsplash.com/photo-1591468069148-5cc79ed1caaa (Leonardo Marinho)
+rio-silhueta.jpg  https://images.unsplash.com/photo-1589137846286-b70355bb0d07 (Leonardo Marinho)
+rio-entardecer.jpg  https://images.unsplash.com/photo-1781041004314-240b0ef719f3 (Rafael Peier)
+rio-baia.jpg  https://images.unsplash.com/photo-1544989164-22f292ae11b7 (Davi Costa)
 
 Wikimedia Commons (domínio público):
 ortega-y-gasset.jpg  José Ortega y Gasset, anos 1950, foto de SAS Scandinavian Airlines
