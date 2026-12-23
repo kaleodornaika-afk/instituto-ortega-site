@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Publica na Página do Facebook o post do dia, a partir de public/fb/AAAA-MM-DD/.
 
-A Página é a casa dos vídeos com a personagem (tom mais leve); o Instagram
-fica com o conteúdo técnico. Por isso a pasta é separada de public/ig/.
+Se não houver public/fb/AAAA-MM-DD/, mas o Instagram tiver um Reel no dia
+(public/ig/AAAA-MM-DD/reel.mp4), o mesmo vídeo vai para a Página. Posts de
+imagem e stories do Instagram não vão para o Facebook.
 
 A pasta do dia tem legenda.txt e:
   video.mp4  vídeo (vertical ou horizontal), publicado como vídeo da Página; ou
@@ -35,16 +36,20 @@ def main():
     site = os.environ.get("SITE_URL", "https://institutoortega.com").rstrip("/")
     nome = os.environ.get("PASTA") or data
     pasta = RAIZ / "public" / "fb" / nome
+    base = "fb"
+    if not pasta.is_dir() and (RAIZ / "public" / "ig" / nome / "reel.mp4").is_file():
+        pasta, base = RAIZ / "public" / "ig" / nome, "ig"
     if not pasta.is_dir():
         print(f"Sem post do Facebook para {data}. Nada a publicar.")
         return
 
     legenda = ler_legenda(pasta)
-    video, foto = pasta / "video.mp4", pasta / "01.jpg"
+    video = pasta / ("reel.mp4" if base == "ig" else "video.mp4")
+    foto = pasta / "01.jpg"
     if video.is_file():
         if video.read_bytes()[4:8] != b"ftyp":
-            falha("video.mp4 não é MP4")
-        url, formato = f"{site}/fb/{nome}/video.mp4", "mp4"
+            falha(f"{video.name} não é MP4")
+        url, formato = f"{site}/{base}/{nome}/{video.name}", "mp4"
     elif foto.is_file():
         if foto.read_bytes()[:3] != b"\xff\xd8\xff":
             falha("01.jpg não é JPEG")
