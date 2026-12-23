@@ -144,7 +144,7 @@ function lamina(l, i, n) {
         <div class="tx"><div class="lab">${rich(l.lab)}</div><h2>${rich(l.titulo)}</h2>${corpo}${fonte}</div></div>`;
     case "fim":
       return `<div class="s fim"><img src="${svg("vertical-positivo.svg")}">
-        <p>${rich(l.texto || "Gestão pública municipal, de segunda a sexta, às 8h.")}</p>
+        <p>${rich(l.texto || "Gestão pública, todos os dias, às 8h.")}</p>
         <div class="url">${rich(l.url || "institutoortega.com")}</div></div>`;
     case "lista":
       return `<div class="s texto"><img class="knot" src="${svg("simbolo-carmim.svg")}">${pg}

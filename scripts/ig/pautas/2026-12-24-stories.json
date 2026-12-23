@@ -1,0 +1,16 @@
+{
+  "semana": "2026-12-24 (primeiro dia de 5 stories: leitura rápida, pouco teor técnico; 1 divulgação)",
+  "posts": [
+    {
+      "data": "2026-12-24",
+      "tema": "Stories do dia do Reel de apresentação",
+      "stories": [
+        {"tipo": "capa", "lab": "Hoje no feed", "titulo": "Você assina. O tribunal confere.", "sub": "Novo Reel no perfil.", "cta": "Assista no perfil"},
+        {"tipo": "capa", "lab": "Você sabia?", "titulo": "Só Rio e São Paulo têm tribunal de contas do próprio município."},
+        {"tipo": "capa", "foto": "rio-silhueta.jpg", "lab": "Bom para pensar", "titulo": "Decidir bem também se aprende."},
+        {"tipo": "capa", "foto": "rio-bruma.jpg", "lab": "Turma 1", "titulo": "16 a 18 de março, no Rio.", "sub": "Controle e fazenda.", "cta": "Pré-inscrição: link na bio"},
+        {"tipo": "capa", "lab": "Boas festas", "titulo": "Feliz Natal.", "sub": "Que 2027 seja de boas decisões."}
+      ]
+    }
+  ]
+}
