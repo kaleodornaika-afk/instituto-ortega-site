@@ -1,0 +1,365 @@
+{
+  "semana": "2026-12-25 a 2026-12-31 (posts diários + 5 stories por dia)",
+  "posts": [
+    {
+      "data": "2026-12-25",
+      "tema": "Princípios do art. 37",
+      "laminas": [
+        {
+          "tipo": "capa",
+          "foto": "sala-reuniao.jpg",
+          "lab": "Constituição",
+          "titulo": "Cinco princípios, uma pergunta.",
+          "sub": "O que o art. 37 pede de cada decisão."
+        },
+        {
+          "tipo": "lista",
+          "lab": "Constituição, art. 37",
+          "titulo": "Legal, impessoal, moral, público e eficiente.",
+          "itens": [
+            "**Legalidade:** o gestor faz o que a lei permite.",
+            "**Impessoalidade:** sem favorecer nem perseguir ninguém.",
+            "**Moralidade:** não basta ser legal, precisa ser honesto.",
+            "**Publicidade:** a transparência é a regra.",
+            "**Eficiência:** o melhor resultado com o recurso disponível."
+          ],
+          "fonte": "Constituição Federal, art. 37, caput; eficiência incluída pela EC 19/1998."
+        }
+      ],
+      "legenda": "Cinco princípios, uma pergunta: esta decisão resiste a todos eles?\n\nO art. 37 da Constituição manda a administração pública obedecer à legalidade, à impessoalidade, à moralidade, à publicidade e à eficiência. A eficiência entrou no texto em 1998, pela Emenda Constitucional 19. Juntos, os cinco funcionam como um teste rápido antes de assinar.\n\nFonte: Constituição Federal, art. 37, caput.\n\n#gestaopublica #servidorpublico #capacitacao #constituicao",
+      "stories": [
+        {
+          "tipo": "capa",
+          "lab": "Hoje no feed",
+          "titulo": "Cinco princípios em uma pergunta.",
+          "cta": "Veja no perfil"
+        },
+        {
+          "tipo": "capa",
+          "lab": "Você sabia?",
+          "titulo": "A eficiência só entrou no art. 37 em 1998.",
+          "sub": "Emenda Constitucional 19."
+        },
+        {
+          "tipo": "capa",
+          "lab": "Ortega y Gasset",
+          "titulo": "“Ninguém pode viver a minha vida por mim.”",
+          "sub": "Em torno a Galileu (1933)",
+          "foto": "rio-baia.jpg"
+        },
+        {
+          "tipo": "capa",
+          "lab": "Dica rápida",
+          "titulo": "Na dúvida: essa decisão resistiria a sair no jornal?"
+        },
+        {
+          "tipo": "capa",
+          "lab": "Boas festas",
+          "titulo": "Feliz Natal.",
+          "sub": "Hoje é dia de descanso. Amanhã a gente volta."
+        }
+      ]
+    },
+    {
+      "data": "2026-12-26",
+      "tema": "Restos a pagar",
+      "laminas": [
+        {
+          "tipo": "capa",
+          "lab": "Fim do exercício",
+          "titulo": "Restos a pagar: o que são?",
+          "sub": "A despesa que atravessa o ano."
+        },
+        {
+          "tipo": "lista",
+          "lab": "Lei 4.320/1964, art. 36",
+          "titulo": "Empenhado e não pago até 31/12.",
+          "itens": [
+            "**Definição:** despesas empenhadas e não pagas até 31 de dezembro.",
+            "**Processados:** a despesa já foi liquidada.",
+            "**Não processados:** empenhada, mas ainda não liquidada.",
+            "**Atenção:** o que fica inscrito pesa no caixa do ano seguinte."
+          ],
+          "fonte": "Lei 4.320/1964, art. 36."
+        }
+      ],
+      "legenda": "Restos a pagar: o que são?\n\nPela Lei 4.320/1964, são as despesas empenhadas e não pagas até 31 de dezembro. Dividem-se em processadas, quando a despesa já foi liquidada, e não processadas, quando ainda falta a liquidação. Tudo o que fica inscrito precisa de caixa no ano seguinte, por isso o fechamento do exercício começa antes de dezembro acabar.\n\nFonte: Lei 4.320/1964, art. 36.\n\n#gestaopublica #servidorpublico #capacitacao #orcamentopublico",
+      "stories": [
+        {
+          "tipo": "capa",
+          "lab": "Hoje no feed",
+          "titulo": "Restos a pagar: o que fica para o ano seguinte.",
+          "cta": "Veja no perfil"
+        },
+        {
+          "tipo": "capa",
+          "lab": "Você sabia?",
+          "titulo": "O exercício financeiro coincide com o ano civil.",
+          "sub": "Lei 4.320/1964, art. 34."
+        },
+        {
+          "tipo": "capa",
+          "lab": "Ortega y Gasset",
+          "titulo": "“Nossa vida é, a todo instante, consciência do que nos é possível.”",
+          "sub": "A rebelião das massas (1930)",
+          "foto": "rio-entardecer.jpg"
+        },
+        {
+          "tipo": "capa",
+          "lab": "Dica rápida",
+          "titulo": "Empenhou e não liquidou? É resto a pagar não processado."
+        },
+        {
+          "tipo": "capa",
+          "lab": "Turma 1",
+          "titulo": "16 a 18 de março, no Rio.",
+          "sub": "Controle e fazenda.",
+          "cta": "Pré-inscrição: link na bio"
+        }
+      ]
+    },
+    {
+      "data": "2026-12-27",
+      "tema": "Empenho, liquidação, pagamento",
+      "laminas": [
+        {
+          "tipo": "capa",
+          "foto": "documentos.jpg",
+          "lab": "Execução da despesa",
+          "titulo": "Sem empenho, sem despesa.",
+          "sub": "A ordem que a Lei 4.320 impõe."
+        },
+        {
+          "tipo": "lista",
+          "lab": "Lei 4.320/1964, arts. 60 a 64",
+          "titulo": "Empenho, liquidação, pagamento.",
+          "itens": [
+            "**Empenho:** é vedada a despesa sem prévio empenho (art. 60).",
+            "**Liquidação:** verifica o direito do credor, com base nos documentos (art. 63).",
+            "**Pagamento:** só depois da regular liquidação (art. 62)."
+          ],
+          "fonte": "Lei 4.320/1964, arts. 58 a 64."
+        }
+      ],
+      "legenda": "Sem empenho, sem despesa.\n\nA Lei 4.320/1964 fixa a ordem da execução da despesa pública. Primeiro o empenho: é vedada a realização de despesa sem prévio empenho. Depois a liquidação, que verifica o direito do credor a partir dos documentos. Só então o pagamento, que só pode ser ordenado após a regular liquidação.\n\nFonte: Lei 4.320/1964, arts. 58 a 64.\n\n#gestaopublica #servidorpublico #capacitacao #orcamentopublico",
+      "stories": [
+        {
+          "tipo": "capa",
+          "lab": "Hoje no feed",
+          "titulo": "Sem empenho, sem despesa.",
+          "cta": "Veja no perfil"
+        },
+        {
+          "tipo": "capa",
+          "lab": "Você sabia?",
+          "titulo": "A Lei 4.320 tem mais de 60 anos e segue em vigor.",
+          "sub": "Lei 4.320, de 17 de março de 1964."
+        },
+        {
+          "tipo": "capa",
+          "lab": "Ortega cita Cervantes",
+          "titulo": "“O caminho é sempre melhor que a pousada.”",
+          "sub": "Cervantes, citado por Ortega em A rebelião das massas",
+          "foto": "rio-silhueta.jpg"
+        },
+        {
+          "tipo": "capa",
+          "lab": "Dica rápida",
+          "titulo": "Antes de contratar, confira a dotação."
+        },
+        {
+          "tipo": "capa",
+          "lab": "Bom domingo",
+          "titulo": "Até amanhã.",
+          "sub": "Gestão pública, todos os dias."
+        }
+      ]
+    },
+    {
+      "data": "2026-12-28",
+      "tema": "RREO e RGF até 30/01",
+      "laminas": [
+        {
+          "tipo": "capa",
+          "lab": "Prazos de janeiro",
+          "titulo": "RREO e RGF até 30 de janeiro.",
+          "sub": "O fechamento de 2026 na LRF."
+        },
+        {
+          "tipo": "lista",
+          "lab": "LRF, arts. 52 a 55 e 63",
+          "titulo": "Dois relatórios, um prazo.",
+          "itens": [
+            "**RREO:** do 6º bimestre, até 30 dias após o fim do bimestre (art. 52).",
+            "**RGF:** do 3º quadrimestre, até 30 dias após o fim do quadrimestre (art. 55, § 2º).",
+            "**Atraso:** impede transferências voluntárias e operações de crédito (arts. 52, § 2º, e 55, § 3º).",
+            "**Municípios com menos de 50 mil habitantes:** podem optar pelo RGF semestral (art. 63)."
+          ],
+          "fonte": "LC 101/2000 (LRF), arts. 51 a 55 e 63."
+        }
+      ],
+      "legenda": "Janeiro tem prazo: RREO e RGF até 30 de janeiro.\n\nPela LRF, o Relatório Resumido da Execução Orçamentária do 6º bimestre e o Relatório de Gestão Fiscal do 3º quadrimestre devem ser publicados até 30 dias após o encerramento do período. O atraso impede o recebimento de transferências voluntárias e a contratação de operações de crédito. Municípios com menos de 50 mil habitantes podem optar pela divulgação semestral do RGF.\n\nFonte: LC 101/2000 (LRF), arts. 51 a 55 e 63.\n\n#gestaopublica #servidorpublico #capacitacao #lrf",
+      "stories": [
+        {
+          "tipo": "capa",
+          "lab": "Hoje no feed",
+          "titulo": "RREO e RGF até 30 de janeiro.",
+          "cta": "Veja no perfil"
+        },
+        {
+          "tipo": "capa",
+          "lab": "Você sabia?",
+          "titulo": "O RREO é bimestral; o RGF, quadrimestral.",
+          "sub": "LRF, arts. 52 e 54."
+        },
+        {
+          "tipo": "capa",
+          "lab": "Ortega y Gasset",
+          "titulo": "“Eu sou eu e a minha circunstância.”",
+          "sub": "Meditações do Quixote (1914)",
+          "foto": "rio-bruma.jpg"
+        },
+        {
+          "tipo": "capa",
+          "lab": "Dica rápida",
+          "titulo": "Comece o fechamento agora, não em 29 de janeiro."
+        },
+        {
+          "tipo": "capa",
+          "lab": "Instituto Ortega",
+          "titulo": "Cursos presenciais no Rio para servidores públicos.",
+          "cta": "Calendário 2027: link na bio"
+        }
+      ]
+    },
+    {
+      "data": "2026-12-29",
+      "tema": "Stories do Reel (LINDB, art. 22)",
+      "stories": [
+        {
+          "tipo": "capa",
+          "lab": "Hoje no feed",
+          "titulo": "Quem vai julgar sua decisão não está na sala.",
+          "sub": "Novo Reel no perfil.",
+          "cta": "Assista no perfil"
+        },
+        {
+          "tipo": "capa",
+          "lab": "Você sabia?",
+          "titulo": "A LINDB manda considerar os obstáculos reais do gestor.",
+          "sub": "LINDB, art. 22."
+        },
+        {
+          "tipo": "capa",
+          "lab": "Ortega y Gasset",
+          "titulo": "“Surpreender-se, estranhar, é começar a entender.”",
+          "sub": "A rebelião das massas (1930)",
+          "foto": "rio-silhueta.jpg"
+        },
+        {
+          "tipo": "capa",
+          "lab": "Dica rápida",
+          "titulo": "Registre as dificuldades no próprio processo."
+        },
+        {
+          "tipo": "capa",
+          "lab": "Até amanhã",
+          "titulo": "Amanhã: por que os cursos são no Rio."
+        }
+      ]
+    },
+    {
+      "data": "2026-12-30",
+      "tema": "Stories do post do Rio",
+      "stories": [
+        {
+          "tipo": "capa",
+          "lab": "Hoje no feed",
+          "titulo": "Por que no Rio de Janeiro?",
+          "cta": "Veja no perfil"
+        },
+        {
+          "tipo": "capa",
+          "lab": "Você sabia?",
+          "titulo": "O Rio é a segunda cidade mais populosa do país.",
+          "sub": "IBGE, Censo 2022: 6,2 milhões de habitantes."
+        },
+        {
+          "tipo": "capa",
+          "lab": "Ortega y Gasset",
+          "titulo": "“A plenitude da vida não está na satisfação, no êxito, na chegada.”",
+          "sub": "A rebelião das massas (1930)",
+          "foto": "rio-entardecer.jpg"
+        },
+        {
+          "tipo": "capa",
+          "lab": "Dica rápida",
+          "titulo": "Trocar experiência com outros órgãos encurta caminho."
+        },
+        {
+          "tipo": "capa",
+          "lab": "Turma 1",
+          "titulo": "16 a 18 de março.",
+          "sub": "Controle e fazenda, no Rio.",
+          "cta": "Pré-inscrição: link na bio"
+        }
+      ]
+    },
+    {
+      "data": "2026-12-31",
+      "tema": "PPA, LDO e LOA",
+      "laminas": [
+        {
+          "tipo": "capa",
+          "lab": "Planejamento",
+          "titulo": "PPA, LDO e LOA: quem faz o quê.",
+          "sub": "Amanhã começa um novo exercício."
+        },
+        {
+          "tipo": "lista",
+          "lab": "Constituição, arts. 165 e 167",
+          "titulo": "Três leis, um ciclo.",
+          "itens": [
+            "**PPA:** diretrizes, objetivos e metas para quatro anos.",
+            "**LDO:** metas e prioridades do ano; orienta a LOA.",
+            "**LOA:** a receita e a despesa do exercício.",
+            "**Regra:** nenhum programa ou projeto começa fora da LOA (art. 167, I)."
+          ],
+          "fonte": "Constituição Federal, arts. 165 e 167, I."
+        }
+      ],
+      "legenda": "PPA, LDO e LOA: quem faz o quê.\n\nO plano plurianual traz diretrizes, objetivos e metas para quatro anos. A lei de diretrizes orçamentárias define as metas e prioridades do ano e orienta a elaboração do orçamento. A lei orçamentária anual estima a receita e fixa a despesa do exercício. E a Constituição veda o início de programas ou projetos não incluídos na LOA.\n\nFonte: Constituição Federal, arts. 165 e 167, I.\n\n#gestaopublica #servidorpublico #capacitacao #orcamentopublico",
+      "stories": [
+        {
+          "tipo": "capa",
+          "lab": "Hoje no feed",
+          "titulo": "PPA, LDO e LOA: quem faz o quê.",
+          "cta": "Veja no perfil"
+        },
+        {
+          "tipo": "capa",
+          "lab": "Você sabia?",
+          "titulo": "A partir de amanhã vale a LOA de 2027.",
+          "sub": "Constituição, art. 165, § 5º."
+        },
+        {
+          "tipo": "capa",
+          "lab": "Bom para pensar",
+          "titulo": "O que você quer decidir melhor em 2027?",
+          "foto": "rio-baia.jpg"
+        },
+        {
+          "tipo": "capa",
+          "lab": "Dica rápida",
+          "titulo": "Conheça a LOA antes de empenhar."
+        },
+        {
+          "tipo": "capa",
+          "lab": "Feliz Ano Novo",
+          "titulo": "Até 2027.",
+          "sub": "Gestão pública, todos os dias."
+        }
+      ]
+    }
+  ]
+}
