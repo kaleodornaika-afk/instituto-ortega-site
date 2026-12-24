@@ -5,14 +5,17 @@
       "pt": "Eu sou eu e a minha circunstância, e se não a salvo, não salvo a mim.",
       "es": "Yo soy yo y mi circunstancia, y si no la salvo a ella no me salvo yo.",
       "obra": "Meditações do Quixote (1914)",
-      "usada": []
+      "usada": [
+        "2026-12-28"
+      ]
     },
     {
       "pt": "Surpreender-se, estranhar, é começar a entender.",
       "es": "Sorprenderse, extrañarse, es comenzar a entender.",
       "obra": "A rebelião das massas (1930), cap. I",
       "usada": [
-        "2026-12-24"
+        "2026-12-24",
+        "2026-12-29"
       ]
     },
     {
@@ -20,20 +23,33 @@
       "es": "La auténtica plenitud vital no consiste en la satisfacción, en el logro, en la arribada.",
       "obra": "A rebelião das massas (1930), cap. III",
       "usada": [
-        "2026-12-23"
+        "2026-12-23",
+        "2026-12-30"
       ]
     },
     {
       "pt": "Nossa vida é, a todo instante, consciência do que nos é possível.",
       "es": "Nuestra vida es, en todo instante y antes que nada, conciencia de lo que nos es posible.",
       "obra": "A rebelião das massas (1930), cap. IV",
-      "usada": []
+      "usada": [
+        "2026-12-26"
+      ]
     },
     {
       "pt": "Ninguém pode viver a minha vida por mim.",
       "es": "Nadie puede vivirme mi vida; tengo yo por mi propia y exclusiva cuenta que írmela viviendo.",
       "obra": "Em torno a Galileu (1933), lição I",
-      "usada": []
+      "usada": [
+        "2026-12-25"
+      ]
+    },
+    {
+      "pt": "O caminho é sempre melhor que a pousada.",
+      "es": "el camino es siempre mejor que la posada",
+      "obra": "Cervantes, citado por Ortega em A rebelião das massas (1930), cap. III",
+      "usada": [
+        "2026-12-27"
+      ]
     }
   ],
   "fontes": [
