@@ -5,6 +5,9 @@ name: Instagram
 on:
   schedule:
     - cron: "0 11 * * *"   # 8h em Brasília (UTC-3), todos os dias
+  push:
+    branches: [main]
+    paths: ["scripts/ig/post-agora.txt"]
   workflow_dispatch:
     inputs:
       data:
@@ -32,7 +35,7 @@ jobs:
       - name: Publicar
         env:
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
-          AGENDADO: ${{ github.event_name == 'schedule' && 'sim' || '' }}
+          AGENDADO: ${{ github.event_name != 'workflow_dispatch' && 'sim' || '' }}
           DATA: ${{ inputs.data }}
           SIMULAR: ${{ github.event_name == 'workflow_dispatch' && inputs.simular && 'sim' || '' }}
         run: python scripts/publicar_ig.py

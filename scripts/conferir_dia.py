@@ -30,7 +30,10 @@ def contar(ig_user, page, data):
 
 
 def main():
-    data = os.environ.get("DATA") or dt.datetime.now(BRASILIA).date().isoformat()
+    agora = dt.datetime.now(BRASILIA)
+    # O agendamento do GitHub atrasa horas: antes das 21h, confere o dia anterior.
+    padrao = agora.date() if agora.hour >= 21 else agora.date() - dt.timedelta(days=1)
+    data = os.environ.get("DATA") or padrao.isoformat()
     os.environ["DATA"] = data
     ig_user = os.environ.get("IG_USER_ID") or json.loads((RAIZ / "scripts/ig/config.json").read_text())["ig_user_id"]
     fbc = json.loads((RAIZ / "scripts/fb/config.json").read_text())
