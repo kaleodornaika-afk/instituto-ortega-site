@@ -146,6 +146,10 @@ def main():
     pasta = RAIZ / "public" / "ig" / nome
     ig_user = os.environ.get("IG_USER_ID") or config["ig_user_id"]
     slot = os.environ.get("STORY")
+    if slot and os.environ.get("CRON") and not os.environ.get("PASTA"):
+        slot = story_devido(ig_user, data)
+        if not slot:
+            return
     if slot and not (pasta / "stories" / f"{int(slot):02d}.jpg").is_file() and not os.environ.get("PASTA"):
         publicar_story_reserva(data, site, simular, ig_user, int(slot))
         return
@@ -335,6 +339,29 @@ def publicar_story_reserva(data, site, simular, ig_user, n):
     publicar_story_do_horario("reserva", data, site, simular, ig_user, RESERVA, n, lista[i])
 
 
+HORA_STORY = {1: 9, 2: 11, 3: 14, 4: 17, 5: 20}
+
+
+def stories_de_hoje(ig_user, data):
+    ativos = graph("GET", f"{ig_user}/stories", {"fields": "id,timestamp"}).get("data", [])
+    return [m for m in ativos if dt.datetime.strptime(m["timestamp"], "%Y-%m-%dT%H:%M:%S%z")
+            .astimezone(BRASILIA).date().isoformat() == data]
+
+
+def story_devido(ig_user, data):
+    """Execução agendada: o GitHub atrasa horas, então publica o próximo story que já
+    venceu (pela hora de Brasília), e nunca um story de horário que ainda não chegou."""
+    n = len(stories_de_hoje(ig_user, data)) + 1
+    agora = dt.datetime.now(BRASILIA)
+    if n > 5:
+        print("Os 5 stories de hoje já saíram.")
+        return None
+    if agora.date().isoformat() != data or agora.hour < HORA_STORY[n]:
+        print(f"O story {n:02d} só sai a partir das {HORA_STORY[n]}h. Nada a publicar agora.")
+        return None
+    return str(n)
+
+
 def publicar_story_do_horario(nome, data, site, simular, ig_user, pasta, n, img=None):
     img = img or pasta / "stories" / f"{n:02d}.jpg"
     if not img.is_file():
@@ -348,15 +375,20 @@ def publicar_story_do_horario(nome, data, site, simular, ig_user, pasta, n, img=
     if simular:
         print("Simulação: story conferido, nada publicado.")
         return
-    ativos = graph("GET", f"{ig_user}/stories", {"fields": "id,timestamp"}).get("data", [])
-    hoje = [m for m in ativos if dt.datetime.strptime(m["timestamp"], "%Y-%m-%dT%H:%M:%S%z")
-            .astimezone(BRASILIA).date().isoformat() == data]
+    hoje = stories_de_hoje(ig_user, data)
     if len(hoje) >= n:
         print(f"Já há {len(hoje)} story(s) hoje; o {n:02d} já saiu. Não publico de novo.")
         return
     cid = graph("POST", f"{ig_user}/media", {"image_url": url, "media_type": "STORIES"})["id"]
     aguardar_container(cid)
-    pub = graph("POST", f"{ig_user}/media_publish", {"creation_id": cid})
+    for tentativa in range(4):
+        try:
+            pub = graph("POST", f"{ig_user}/media_publish", {"creation_id": cid})
+            break
+        except SystemExit:
+            if tentativa == 3:
+                raise
+            time.sleep(20)
     print(f"Story {n:02d} publicado no Instagram: {pub['id']}")
     story_na_pagina(url)
 
