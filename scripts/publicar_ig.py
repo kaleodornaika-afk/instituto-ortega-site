@@ -23,6 +23,10 @@ Variáveis de ambiente:
   PASTA         nome de outra pasta em public/ig/ (publicação avulsa ou em lote);
                 dispensa a regra de um post por dia
   SIMULAR       "sim" para só conferir arquivos e URLs, sem publicar
+  INTERVALO_MIN minutos mínimos entre dois posts de feed (padrão 60); se o último
+                saiu há menos tempo, a execução espera antes de publicar
+  MAX_POSTS_DIA máximo de posts de feed (posts e Reels) por dia em Brasília
+                (padrão 3); acima disso a execução para sem publicar
   STORY         número do horário de story (1 a 5): publica só stories/0N.jpg do dia,
                 no Instagram e, se possível, na Página do Facebook. Sem STORY e sem
                 PASTA, a execução diária publica só o post (os stories têm horário).
@@ -40,6 +44,9 @@ from pathlib import Path
 RAIZ = Path(__file__).resolve().parent.parent
 BRASILIA = dt.timezone(dt.timedelta(hours=-3))
 # O Cloudflare recusa (403) o agente padrão do Python; usamos um nome próprio.
+# Subcódigos que a Meta usa quando trava a conta por excesso de publicações
+# (vistos em 19, 21 e 22/12/2026).
+BLOQUEIOS = ("2207051", "5258005")
 AGENTE = "Mozilla/5.0 (compatible; InstitutoOrtegaPublicador/1.0; +https://institutoortega.com)"
 
 
@@ -63,6 +70,10 @@ def graph(metodo, caminho, params=None):
             return json.load(r)
     except urllib.error.HTTPError as e:
         corpo = e.read().decode(errors="replace")
+        if any(c in corpo for c in BLOQUEIOS):
+            print("AVISO: o Instagram bloqueou temporariamente a conta por excesso de "
+                  "atividade. Não adianta tentar de novo agora; espere algumas horas "
+                  "(às vezes um dia) e publique um post de cada vez.", file=sys.stderr)
         falha(f"Graph API {metodo} {caminho}: HTTP {e.code}: {corpo}")
 
 
@@ -117,6 +128,26 @@ def ja_publicado(ig_user, data, legenda, checar_dia):
         if checar_dia and ts.astimezone(BRASILIA).date().isoformat() == data:
             return m["id"]
     return None
+
+
+def respeitar_ritmo(ig_user):
+    """Evita rajadas de posts, que levaram o Instagram a bloquear a conta.
+    Para se o dia já tem MAX_POSTS_DIA posts de feed; espera se o último saiu
+    há menos de INTERVALO_MIN minutos."""
+    intervalo = dt.timedelta(minutes=int(os.environ.get("INTERVALO_MIN", "60")))
+    maximo = int(os.environ.get("MAX_POSTS_DIA", "3"))
+    agora = dt.datetime.now(dt.timezone.utc)
+    hoje = agora.astimezone(BRASILIA).date()
+    horarios = [dt.datetime.strptime(m["timestamp"], "%Y-%m-%dT%H:%M:%S%z") for m in recentes(ig_user)]
+    do_dia = [t for t in horarios if t.astimezone(BRASILIA).date() == hoje]
+    if len(do_dia) >= maximo:
+        falha(f"já saíram {len(do_dia)} posts hoje (limite {maximo}); este fica para outro dia, "
+              "para não arriscar novo bloqueio do Instagram")
+    if horarios:
+        espera = max(horarios) + intervalo - agora
+        if espera.total_seconds() > 0:
+            print(f"Último post saiu há menos de {intervalo}; esperando {int(espera.total_seconds() // 60) + 1} min.")
+            time.sleep(espera.total_seconds())
 
 
 def publicar_container(ig_user, cid, legenda):
@@ -243,6 +274,7 @@ def publicar_reel(pasta, nome, data, site, simular, ig_user, reel):
     if anterior:
         print(f"Reel {nome} já publicado ou já há post hoje (mídia {anterior}). Não publico de novo.")
         return
+    respeitar_ritmo(ig_user)
     cid = graph("POST", f"{ig_user}/media", params)["id"]
     aguardar_container(cid)
     pub = publicar_container(ig_user, cid, legenda)
@@ -272,6 +304,7 @@ def publicar_post(pasta, nome, data, site, simular, ig_user, imagens):
         print(f"Post {nome} já publicado ou já há post hoje (mídia {anterior}). Não publico de novo.")
         return
 
+    respeitar_ritmo(ig_user)
     if len(urls) == 1:
         cid = graph("POST", f"{ig_user}/media", {"image_url": urls[0], "caption": legenda})["id"]
     else:
