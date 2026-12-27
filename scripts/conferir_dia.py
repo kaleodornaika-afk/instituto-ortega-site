@@ -56,7 +56,8 @@ def main():
     faltas = []
     if not feed:
         faltas.append("post do Instagram")
-    if stories < 5:
+    stories_ativos = json.loads((RAIZ / "scripts/ig/config.json").read_text()).get("stories_ativos", True)
+    if stories_ativos and stories < 5:
         faltas.append(f"stories ({stories} de 5)")
     if page and not fb:
         faltas.append("post da Página")

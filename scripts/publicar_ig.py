@@ -146,6 +146,9 @@ def main():
     pasta = RAIZ / "public" / "ig" / nome
     ig_user = os.environ.get("IG_USER_ID") or config["ig_user_id"]
     slot = os.environ.get("STORY")
+    if slot and os.environ.get("AGENDADO") == "sim" and config.get("stories_ativos") is False:
+        print("Stories pausados (scripts/ig/config.json: stories_ativos = false). Para religar, ponha true.")
+        return
     if slot and os.environ.get("CRON") and not os.environ.get("PASTA"):
         slot = story_devido(ig_user, data)
         if not slot:
