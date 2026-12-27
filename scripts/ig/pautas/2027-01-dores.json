@@ -1,0 +1,59 @@
+{
+  "semana": "Série \"Os medos do servidor\" (pedido do Kaleo em 27/12/2026): 6 posts nas datas livres depois de 31/12. Capa com o medo em letra enorme, para ser lido na grade. Dados 1 a 4: pesquisa Vozes (MGI, 49.774 servidores federais, nov/2024 a jan/2025), conferidos no relatório. Dores 5 e 6 sem dado.",
+  "posts": [
+    {
+      "data": "2027-01-01",
+      "tema": "Medo de assinar",
+      "laminas": [
+        {"tipo": "medo", "lab": "Os medos do servidor · 1", "titulo": "Medo\nde\nassinar.", "sub": "Decidir e responder com o próprio nome."},
+        {"tipo": "texto", "lab": "LINDB, art. 28", "titulo": "Só 31% acham totalmente seguro assumir riscos.", "corpo": ["Numa pesquisa com quase 50 mil servidores federais, menos de um terço sente que pode arriscar sem medo na própria equipe.", "A lei ajuda: o agente responde pessoalmente por decisões e opiniões técnicas **só em caso de dolo ou erro grosseiro**. Decisão bem motivada, com o processo em ordem, é a melhor proteção."], "fonte": "Pesquisa Vozes (MGI), 49.774 servidores federais, nov/2024 a jan/2025. Decreto-Lei 4.657/1942 (LINDB), art. 28."}
+      ],
+      "legenda": "Medo de assinar. Talvez o medo mais comum de quem decide no setor público.\n\nNa pesquisa Vozes, do Ministério da Gestão, só 31% dos quase 50 mil servidores federais ouvidos disseram que assumir riscos na equipe é totalmente seguro.\n\nA LINDB, no art. 28, limita a responsabilidade pessoal do agente aos casos de dolo ou erro grosseiro. Isso não dispensa cuidado: dispensa o medo de errar de boa-fé. Motivar bem a decisão e deixar o processo em ordem é o que protege quem assina.\n\nEste é o primeiro post da série Os medos do servidor.\n\nFontes: Pesquisa Vozes (MGI, nov/2024 a jan/2025, servidores federais); Decreto-Lei 4.657/1942, art. 28.\n\n#servidorpublico #gestaopublica #LINDB #capacitacao"
+    },
+    {
+      "data": "2027-01-04",
+      "tema": "Medo de não estar preparado",
+      "laminas": [
+        {"tipo": "medo", "fundo": "claro", "lab": "Os medos do servidor · 2", "titulo": "Medo de\nnão saber.", "sub": "Assumir a função sem ter sido preparado para ela."},
+        {"tipo": "texto", "lab": "Lei 14.133/2021, art. 7º", "titulo": "Só 42% dizem receber treinamento suficiente.", "corpo": ["Menos da metade dos servidores federais diz ter o treinamento de que precisa para trabalhar com qualidade.", "Nas contratações, a lei pede **gestão por competências**: quem atua nas funções essenciais deve ter atribuições na área, formação compatível ou qualificação certificada por escola de governo."], "fonte": "Pesquisa Vozes (MGI), servidores federais, nov/2024 a jan/2025. Lei 14.133/2021, art. 7º, caput e inciso II."}
+      ],
+      "legenda": "Medo de não saber. Muita gente assume uma função nova no setor público e aprende fazendo, sem preparo antes.\n\nNa pesquisa Vozes, do Ministério da Gestão, só 42% dos servidores federais disseram receber treinamento suficiente para trabalhar com qualidade.\n\nA Lei 14.133/2021 trata disso no art. 7º: a autoridade deve promover gestão por competências e designar, para as funções essenciais das contratações, agentes com atribuições na área, formação compatível ou qualificação atestada por escola de governo. Capacitar deixou de ser um extra.\n\nSérie Os medos do servidor, 2 de 6.\n\nFontes: Pesquisa Vozes (MGI, nov/2024 a jan/2025, servidores federais); Lei 14.133/2021, art. 7º.\n\n#servidorpublico #gestaopublica #licitacoes #capacitacao"
+    },
+    {
+      "data": "2027-01-15",
+      "tema": "Medo de estar errando sem saber",
+      "laminas": [
+        {"tipo": "medo", "lab": "Os medos do servidor · 3", "titulo": "Medo de\nestar\nerrando.", "sub": "Trabalhar anos sem ouvir se está no caminho certo."},
+        {"tipo": "texto", "lab": "Constituição, art. 41", "titulo": "Só 41% recebem feedback da chefia.", "corpo": ["A maioria dos servidores federais trabalha sem retorno regular de quem coordena o trabalho.", "A Constituição já prevê avaliação: a **avaliação especial de desempenho** é condição para a estabilidade, e a **avaliação periódica** faz parte da carreira. Bem usada, ela é conversa, não só nota."], "fonte": "Pesquisa Vozes (MGI), servidores federais, nov/2024 a jan/2025. Constituição Federal, art. 41, § 1º, III, e § 4º."}
+      ],
+      "legenda": "Medo de estar errando. Quando ninguém diz se o trabalho está bom, a dúvida vira rotina.\n\nNa pesquisa Vozes, do Ministério da Gestão, só 41% dos servidores federais disseram receber feedback da chefia.\n\nA Constituição prevê dois momentos de avaliação: a avaliação especial de desempenho, condição para a estabilidade (art. 41, § 4º), e a avaliação periódica (art. 41, § 1º, III). Feita com critério e conversa, ela orienta. Feita só para cumprir tabela, não ajuda ninguém.\n\nSérie Os medos do servidor, 3 de 6.\n\nFontes: Pesquisa Vozes (MGI, nov/2024 a jan/2025, servidores federais); Constituição Federal, art. 41.\n\n#servidorpublico #gestaopublica #lideranca #capacitacao"
+    },
+    {
+      "data": "2027-01-16",
+      "tema": "Medo de ser bom demais",
+      "laminas": [
+        {"tipo": "medo", "fundo": "claro", "lab": "Os medos do servidor · 4", "titulo": "Medo de\nser bom\ndemais.", "sub": "Quem entrega bem acaba recebendo tudo."},
+        {"tipo": "texto", "lab": "Lei 14.133/2021, art. 7º, § 1º", "titulo": "46% dizem que os melhores ficam mais sobrecarregados.", "corpo": ["E 36% dos servidores federais dizem que a sobrecarga leva colegas ao esgotamento físico e mental.", "Concentrar tudo em quem resolve também é risco de controle: a lei manda observar a **segregação de funções** e veda dar ao mesmo agente, ao mesmo tempo, as funções mais sujeitas a erro e fraude."], "fonte": "Pesquisa Vozes (MGI), servidores federais, nov/2024 a jan/2025. Lei 14.133/2021, art. 7º, § 1º."}
+      ],
+      "legenda": "Medo de ser bom demais. Em muita equipe, quem entrega bem é premiado com mais trabalho.\n\nNa pesquisa Vozes, do Ministério da Gestão, 46% dos servidores federais disseram que os colegas de melhor desempenho são os mais sobrecarregados, e 36% disseram que a sobrecarga leva ao esgotamento físico e mental.\n\nAlém do custo humano, há um risco de controle. A Lei 14.133/2021, no art. 7º, § 1º, manda observar a segregação de funções e veda designar o mesmo agente, ao mesmo tempo, para as funções mais suscetíveis a riscos. Distribuir o trabalho também é proteger o processo.\n\nSérie Os medos do servidor, 4 de 6.\n\nFontes: Pesquisa Vozes (MGI, nov/2024 a jan/2025, servidores federais); Lei 14.133/2021, art. 7º, § 1º.\n\n#servidorpublico #gestaopublica #controleinterno #lideranca"
+    },
+    {
+      "data": "2027-01-17",
+      "tema": "Medo da regra nova",
+      "laminas": [
+        {"tipo": "medo", "lab": "Os medos do servidor · 5", "titulo": "Medo da\nregra nova.", "sub": "A lei muda mais rápido que a rotina."},
+        {"tipo": "linha", "lab": "Reforma tributária", "titulo": "ISS e ICMS dão lugar ao IBS.", "linhas": [["2023", "**EC 132** aprova a reforma do consumo."], ["2025", "**LC 214** regulamenta IBS, CBS e Imposto Seletivo."], ["2026", "Ano de teste, com alíquotas simbólicas."], ["2029–2032", "Transição: ISS e ICMS caem, o IBS sobe."], ["2033", "ISS e ICMS extintos."]], "fonte": "Emenda Constitucional 132/2023; Lei Complementar 214/2025."}
+      ],
+      "legenda": "Medo da regra nova. Nova lei de licitações, reforma tributária, novos sistemas de prestação de contas: a norma muda mais rápido que a rotina das equipes.\n\nUm exemplo que atinge todo município: a reforma tributária do consumo (EC 132/2023, regulamentada pela LC 214/2025) troca o ISS e o ICMS pelo IBS. A transição vai de 2029 a 2032, e os dois impostos deixam de existir em 2033. Quem cuida da receita municipal precisa planejar essa travessia desde já.\n\nO jeito de perder o medo da regra nova é estudar antes de ela chegar à mesa.\n\nSérie Os medos do servidor, 5 de 6.\n\nFontes: Emenda Constitucional 132/2023; Lei Complementar 214/2025.\n\n#servidorpublico #gestaopublica #reformatributaria #ISS"
+    },
+    {
+      "data": "2027-01-18",
+      "tema": "Medo de decidir sozinho",
+      "laminas": [
+        {"tipo": "medo", "fundo": "claro", "lab": "Os medos do servidor · 6", "titulo": "Medo de\nficar\nsozinho.", "sub": "Na dúvida técnica, não ter a quem perguntar."},
+        {"tipo": "texto", "lab": "Lei 14.133/2021, art. 8º, § 3º", "titulo": "Ninguém deveria decidir sozinho.", "corpo": ["Em muitas prefeituras pequenas, uma só pessoa cuida de licitação, contrato e prestação de contas.", "A lei prevê que agentes de contratação, fiscais e gestores de contratos possam contar com o **apoio da assessoria jurídica e do controle interno**. O regulamento local deve dizer como pedir esse apoio."], "fonte": "Lei 14.133/2021, art. 8º, § 3º."}
+      ],
+      "legenda": "Medo de ficar sozinho. Em muitas prefeituras pequenas, a mesma pessoa cuida da licitação, do contrato e da prestação de contas, e não tem colega da área para consultar.\n\nA Lei 14.133/2021, no art. 8º, § 3º, manda o regulamento prever que agentes de contratação, equipes de apoio, fiscais e gestores de contratos possam contar com o apoio da assessoria jurídica e do controle interno. Vale conferir se o regulamento do seu órgão diz como pedir esse apoio.\n\nE fora do órgão, trocar experiência com quem vive o mesmo problema em outros municípios é parte do preparo.\n\nÚltimo post da série Os medos do servidor.\n\nFonte: Lei 14.133/2021, art. 8º, § 3º.\n\n#servidorpublico #gestaopublica #licitacoes #capacitacao"
+    }
+  ]
+}

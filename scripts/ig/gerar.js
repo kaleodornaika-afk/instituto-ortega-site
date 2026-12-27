@@ -41,6 +41,17 @@ b{font-weight:700}
 .pg{position:absolute;top:100px;right:92px;font-size:24px;font-weight:600;letter-spacing:.08em;color:#8A827B}
 .fonte{margin-top:auto;padding-top:26px;border-top:3px solid #B5122B;font-size:26px;line-height:1.4;color:#6E6862}
 .knot{position:absolute;pointer-events:none}
+/* medo: frase curta em letra enorme, legível na miniatura da grade (série "dores do servidor") */
+.medo{background:#B5122B;color:#fff;padding:96px 104px 88px}
+.medo.claro{background:#fff;color:#B5122B}
+.medo .lab{color:inherit;opacity:.9}
+.medo .knot{width:900px;right:-300px;top:-210px;opacity:.14}
+.medo.claro .knot{opacity:.07}
+.medo .big{margin:auto 0;font-weight:800;font-stretch:100%;letter-spacing:-.03em;line-height:.92;font-size:210px;white-space:nowrap}
+.medo .rod{display:flex;justify-content:space-between;align-items:flex-end;gap:40px}
+.medo .rod p{font-size:34px;line-height:1.3;max-width:640px}
+.medo.claro .rod p{color:#231F1C}
+.medo .logo{width:250px;flex:none}
 /* capa */
 .capa{background:#B5122B;color:#fff}
 .capa .lab{color:#fff;margin-bottom:30px}
@@ -124,6 +135,12 @@ function lamina(l, i, n) {
         <img class="logo" src="${svg("horizontal-branco.svg")}">
         <div class="base"><div class="lab">${rich(l.lab)}</div><h1>${rich(l.titulo)}</h1>${l.sub ? `<p>${rich(l.sub)}</p>` : ""}</div>
         <div class="seta">Arraste →</div></div>`;
+    case "medo": {
+      const claro = l.fundo === "claro";
+      return `<div class="s medo${claro ? " claro" : ""}"><img class="knot" src="${svg(claro ? "simbolo-carmim.svg" : "simbolo-branco.svg")}">
+        <div class="lab">${rich(l.lab)}</div><div class="big fit">${rich(l.titulo).replace(/\n/g, "<br>")}</div>
+        <div class="rod">${l.sub ? `<p>${rich(l.sub)}</p>` : "<span></span>"}<img class="logo" src="${svg(claro ? "horizontal-positivo.svg" : "horizontal-branco.svg")}"></div></div>`;
+    }
     case "citacao":
       return `<div class="s citacao"><img class="knot" src="${svg("simbolo-carmim.svg")}">${pg}
         <div class="lab">${rich(l.lab)}</div><q>${rich(l.texto)}</q><div class="aut">${rich(l.autor)}</div>
@@ -176,6 +193,15 @@ async function main() {
     for (let i = 0; i < n; i++) {
       await page.setContent(`<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><style>${CSS}</style></head><body>${lamina(laminas[i], i, n)}</body></html>`);
       await page.evaluate(() => document.fonts.ready);
+      // ".fit": reduz a fonte até o texto caber na largura e na altura disponíveis
+      await page.evaluate(() => {
+        for (const e of document.querySelectorAll(".fit")) {
+          let t = parseFloat(getComputedStyle(e).fontSize);
+          const s = e.closest(".s");
+          const cabe = () => e.scrollWidth <= e.clientWidth + 1 && s.scrollHeight <= s.clientHeight + 1;
+          while (!cabe() && t > 60) { t -= 4; e.style.fontSize = t + "px"; }
+        }
+      });
       const estouro = await page.evaluate(() => {
         const s = document.querySelector(".s");
         const limite = s.clientHeight - parseFloat(getComputedStyle(s).paddingBottom);
