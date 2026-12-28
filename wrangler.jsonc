@@ -1,7 +1,7 @@
 {
   // Site do Instituto Ortega publicado pelo Cloudflare Workers.
   // public/ é servido como arquivos estáticos; src/index.js recebe a pré-inscrição
-  // (POST /api/pre-inscricao) e a envia por e-mail via Email Routing.
+  // (POST /api/pre-inscricao) e a envia por e-mail via Email Sending (site.institutoortega.com).
   "name": "instituto-ortega",
   "main": "src/index.js",
   "compatibility_date": "2026-12-01",
@@ -16,5 +16,14 @@
       "destination_address": "kaleodornaika@gmail.com"
     }
   ],
+  // Prévias dos pull requests: o formulário também envia só para o mesmo destino.
+  "previews": {
+    "send_email": [
+      {
+        "name": "PREINSCRICAO",
+        "destination_address": "kaleodornaika@gmail.com"
+      }
+    ]
+  },
   "observability": { "enabled": true }
 }
