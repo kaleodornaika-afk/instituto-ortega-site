@@ -1,7 +1,7 @@
 {
   // Site do Instituto Ortega publicado pelo Cloudflare Workers.
   // public/ é servido como arquivos estáticos; src/index.js recebe a pré-inscrição
-  // (POST /api/pre-inscricao) e a envia por e-mail via Email Routing.
+  // (POST /api/pre-inscricao) e a envia por e-mail via Email Sending (site.institutoortega.com).
   "name": "instituto-ortega",
   "main": "src/index.js",
   "compatibility_date": "2026-12-01",

@@ -1,10 +1,10 @@
 // Worker do site do Instituto Ortega.
 // Serve os arquivos de public/ e recebe a pré-inscrição do curso (POST /api/pre-inscricao),
-// enviando os dados por e-mail pelo Email Routing do Cloudflare (binding PREINSCRICAO).
+// enviando os dados por e-mail pelo Email Sending do Cloudflare (binding PREINSCRICAO).
 import { EmailMessage } from "cloudflare:email";
 
-const REMETENTE = "inscricoes@institutoortega.com";
-const DESTINO = "kaleodornaika@gmail.com"; // precisa ser endereço verificado no Email Routing
+const REMETENTE = "inscricoes@site.institutoortega.com"; // subdomínio do Email Sending; a raiz usa o Google Workspace
+const DESTINO = "kaleodornaika@gmail.com"; // precisa ser endereço verificado na conta Cloudflare
 
 const CAMPOS = [
   ["nome", "Nome", true],
@@ -69,7 +69,7 @@ async function preInscricao(request, env) {
     `Reply-To: <${limpo.email}>`,
     `Subject: =?UTF-8?B?${b64(assunto)}?=`,
     `Date: ${new Date().toUTCString().replace("GMT", "+0000")}`,
-    `Message-ID: <${crypto.randomUUID()}@institutoortega.com>`,
+    `Message-ID: <${crypto.randomUUID()}@site.institutoortega.com>`,
     "MIME-Version: 1.0",
     "Content-Type: text/plain; charset=UTF-8",
     "Content-Transfer-Encoding: base64",

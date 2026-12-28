@@ -8,8 +8,8 @@ Site institucional do Instituto Ortega (capacitação de servidores municipais).
 
 ## Pré-inscrição
 - O formulário da página Pré-inscrição envia para `/api/pre-inscricao`, tratado por `src/index.js`.
-- Cada pré-inscrição chega por e-mail ao Gmail do Kaleo, enviada de `inscricoes@institutoortega.com` pelo Email Routing do Cloudflare (binding `send_email` em `wrangler.jsonc`). Responder ao e-mail responde ao interessado (Reply-To).
-- O destino precisa ser um endereço verificado no Email Routing. Para mudar, altere `DESTINO` em `src/index.js` e `destination_address` em `wrangler.jsonc`.
+- Cada pré-inscrição chega por e-mail ao Gmail do Kaleo, enviada de `inscricoes@site.institutoortega.com` pelo Email Sending do Cloudflare (subdomínio `site`, separado do e-mail da raiz) (binding `send_email` em `wrangler.jsonc`). Responder ao e-mail responde ao interessado (Reply-To).
+- O destino precisa ser um endereço verificado na conta Cloudflare. Para mudar, altere `DESTINO` em `src/index.js` e `destination_address` em `wrangler.jsonc`.
 
 ## Identidade visual
 - Carmim `#B5122B` sobre fundo branco; texto em tinta `#231F1C` (não usar preto puro com vermelho).
