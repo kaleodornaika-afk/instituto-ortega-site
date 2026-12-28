@@ -6,3 +6,4 @@ ppps.jpg              https://images.unsplash.com/photo-1541888946425-d81bb19240
 ia.jpg                https://images.unsplash.com/photo-1697577418970-95d99b5a55cf
 lideranca.jpg         https://images.unsplash.com/photo-1573164574572-cb89e39749b4
 integridade.jpg       https://images.unsplash.com/photo-1609877991470-875e44c7d71d
+cassacao.jpg          https://images.unsplash.com/photo-1540575467063-178a50c2df87 (direto do Unsplash, sem cópia em scripts/ig/fotos)
