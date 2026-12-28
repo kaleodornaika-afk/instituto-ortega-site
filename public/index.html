@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Instituto Ortega</title>
 <meta name="claude:search" content="Site institucional minimalista de um instituto de capacitação de servidores públicos, sobre fundo branco. Um grande nó carmim de quatro laços, em traço de pincel, ocupa a tela inicial e recua para o canto nas páginas Missão, Valores, Cursos, Pré-inscrição, Contratação e Contato. Cartão de visitas digital; a página do curso traz datas, programa e formulário de pré-inscrição.">
-<meta name="description" content="Instituto Ortega. Capacitação de servidores públicos de municípios, estados e União em contratações, controle interno, gestão fiscal e governança.">
+<meta name="description" content="Instituto Ortega. Capacitação de servidores públicos de municípios, estados e União em contratações, controle interno, gestão fiscal, governança e processo de cassação de mandato.">
 <meta name="theme-color" content="#B5122B">
 <link rel="icon" href="favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -117,6 +117,27 @@ body>footer a{color:inherit;text-decoration:underline;text-underline-offset:3px}
 .courses .rec p{color:var(--ink);font-size:16px;font-weight:500}
 #cursos .page{max-width:1160px}
 #cursos .page>.big,#cursos .page>.txt{max-width:720px}
+/* página de curso (programa por etapa, dois lados) */
+.back{font-weight:600;font-size:15px;color:var(--car);text-underline-offset:4px}
+.curso .page{max-width:920px}
+.curso .page>.big,.curso .page>.txt,.curso .page>section>.txt{max-width:720px}
+.curso h2{font-size:clamp(32px,4.2vw,50px);line-height:1.08;text-wrap:balance}
+.curso .title{margin:0 0 14px}
+.curso .facts{grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr))}
+.etapas{list-style:none;margin:22px 0 0;padding:0;border-top:1px solid var(--line)}
+.etapas>li{display:grid;grid-template-columns:76px 1fr 1fr;gap:10px 28px;padding:22px 0;border-bottom:1px solid var(--line)}
+.etapas time{font-weight:700;color:var(--car);font-variant-numeric:tabular-nums;line-height:1.3;padding-top:2px}
+.etapas h4{margin:0;grid-column:2/-1;font-weight:700;font-size:19px;line-height:1.3}
+.etapas .lado{grid-column:2}
+.etapas .lado+.lado{grid-column:3}
+.etapas .solo{grid-column:2/-1}
+.etapas p{color:#4A4541;font-size:16px;line-height:1.55}
+.pontos{margin:0;padding-left:1.1em;color:#4A4541;display:grid;gap:8px}
+.pontos li::marker{color:var(--car)}
+@media(max-width:720px){
+ .etapas>li{grid-template-columns:1fr;gap:10px}
+ .etapas h4,.etapas .lado,.etapas .lado+.lado,.etapas .solo{grid-column:1}
+}
 @media(min-width:900px){.courses{grid-template-columns:1fr 1fr;align-items:start;gap:28px}}
 .social{list-style:none;margin:4px 0 0;padding:0;display:flex;gap:10px}
 .social a{display:flex;align-items:center;justify-content:center;width:40px;height:40px;border:1px solid #CFC7C0;border-radius:50%;color:var(--ink);text-decoration:none}
@@ -199,20 +220,21 @@ dd .social a{border-bottom:1px solid #CFC7C0}
 
   <article id="inscricao"><div class="page">
     <h2>Pré-inscrição</h2>
-    <p class="txt">A pré-inscrição não gera cobrança nem compromisso. Com ela, enviamos ao órgão a proposta e os documentos para a contratação.</p>
+    <p class="txt">A pré-inscrição não gera cobrança nem compromisso. Com ela, enviamos ao órgão ou ao interessado a proposta e os documentos para a contratação.</p>
     <form class="form" method="post" action="/api/pre-inscricao" novalidate>
       <label>Nome completo<input name="nome" autocomplete="name" required></label>
-      <label>Cargo<input name="cargo" autocomplete="organization-title" required></label>
+      <label>Cargo ou profissão<input name="cargo" autocomplete="organization-title" required></label>
       <label>Esfera
         <select name="esfera" required>
           <option value="">Escolha</option>
           <option>Municipal</option>
           <option>Estadual</option>
           <option>Federal</option>
+          <option>Não se aplica (advocacia privada)</option>
           <option>Outra (consórcio, autarquia, empresa pública…)</option>
         </select>
       </label>
-      <label>Órgão<input name="orgao" placeholder="Prefeitura, câmara, secretaria de estado, órgão federal…" required></label>
+      <label>Órgão ou escritório<input name="orgao" placeholder="Prefeitura, câmara, secretaria de estado, órgão federal…" required></label>
       <div class="row">
         <label>Cidade<input name="municipio" required></label>
         <label class="uf">UF<input name="uf" maxlength="2" autocapitalize="characters" required></label>
@@ -223,6 +245,7 @@ dd .social a{border-bottom:1px solid #CFC7C0}
         <select name="turma" required>
           <option value="">Escolha</option>
           <option value="Controle e fazenda · 16 a 18/03/2027">Controle e fazenda · 16 a 18/03/2027</option>
+          <option value="Cassação e defesa de mandato · 19/03/2027">Cassação e defesa de mandato · 19/03/2027</option>
           <option value="Controle e fazenda · 27 a 29/04/2027">Controle e fazenda · 27 a 29/04/2027</option>
           <option value="Transferências e emendas · 11 a 13/05/2027">Transferências e emendas · 11 a 13/05/2027</option>
           <option value="Assessoria jurídica e procuradoria · 15 a 17/06/2027">Assessoria jurídica e procuradoria · 15 a 17/06/2027</option>
@@ -245,8 +268,8 @@ dd .social a{border-bottom:1px solid #CFC7C0}
 
   <article id="cursos"><div class="page">
     <h2>Cursos 2027</h2>
-    <p class="big">Sete cursos presenciais de três dias, de terça a quinta, em turmas abertas no Rio de Janeiro para servidores de municípios, estados e União.</p>
-    <p class="txt">Cada curso termina com uma oficina da qual o participante sai com um produto aplicável ao seu órgão. O “recomendado para” indica o público principal, sem exclusividade: a maior parte dos cursos parte da realidade municipal, e todas as turmas são abertas a órgãos estaduais e federais. Corpo docente com mestrado ou doutorado e experiência prática na administração pública, com nomes divulgados por turma. Preço único por inscrição, igual para todos os órgãos.</p>
+    <p class="big">Sete cursos presenciais de três dias, de terça a quinta, e um curso de um dia sobre cassação e defesa de mandato, em turmas abertas no Rio de Janeiro para servidores de municípios, estados e União.</p>
+    <p class="txt">Cada curso de três dias termina com uma oficina da qual o participante sai com um produto aplicável ao seu órgão. O “recomendado para” indica o público principal, sem exclusividade: a maior parte dos cursos parte da realidade municipal, e todas as turmas são abertas a órgãos estaduais e federais. Corpo docente com mestrado ou doutorado e experiência prática na administração pública, com nomes divulgados por turma. Preço único por inscrição, igual para todos os inscritos.</p>
     <ul class="courses">
       <li>
         <img class="cimg" src="img/cursos/controle-fazenda.jpg" alt="Calculadora e planilhas" width="960" height="540" loading="lazy">
@@ -264,6 +287,16 @@ dd .social a{border-bottom:1px solid #CFC7C0}
           </div>
         </details>
         <p class="go"><a href="#inscricao" data-turma="Controle e fazenda · 16 a 18/03/2027">Fazer pré-inscrição</a></p>
+        </div>
+      </li>
+      <li>
+        <img class="cimg" src="img/cursos/cassacao.jpg" alt="Público em auditório" width="1920" height="1080" loading="lazy">
+        <div class="cbody">
+        <span class="tag">Pré-inscrição aberta</span>
+        <h3><a href="#cassacao">Cassação e defesa de mandato: os dois lados do Decreto-Lei 201/67</a></h3>
+        <p class="meta"><strong>19 de março de 2027</strong> · Barra da Tijuca, Rio de Janeiro · 8 horas</p>
+        <div class="rec"><span class="rec-l">Para quem é recomendado</span><p>Procuradores e assessores jurídicos de câmaras e prefeituras, vereadores, servidores do Legislativo e advogados.</p></div>
+        <p class="go"><a href="#cassacao">Ver o curso completo</a><a href="#inscricao" data-turma="Cassação e defesa de mandato · 19/03/2027">Fazer pré-inscrição</a></p>
         </div>
       </li>
       <li>
@@ -375,6 +408,84 @@ dd .social a{border-bottom:1px solid #CFC7C0}
         </div>
       </li>
     </ul>
+  </div></article>
+
+  <article id="cassacao" class="curso" data-nav="cursos"><div class="page">
+    <p><a class="back" href="#cursos">← Cursos 2027</a></p>
+    <h2>Cassação e defesa de mandato: os dois lados do Decreto-Lei 201/67</h2>
+    <p class="big">Um dia de curso em que cada etapa do processo é ensinada duas vezes: como a Câmara conduz sem gerar nulidade e como a defesa atua.</p>
+    <img class="cimg" src="img/cursos/cassacao.jpg" alt="Público em auditório" width="1920" height="1080">
+    <dl class="facts">
+      <div><dt>Data</dt><dd>Sexta-feira, 19 de março de 2027</dd></div>
+      <div><dt>Horário</dt><dd>8h30 às 17h30, com almoço e dois intervalos</dd></div>
+      <div><dt>Local</dt><dd>Barra da Tijuca, Rio de Janeiro. O endereço será informado aos inscritos.</dd></div>
+      <div><dt>Formato</dt><dd>Presencial, 8 horas, com certificado</dd></div>
+    </dl>
+    <p><a class="btn" href="#inscricao" data-turma="Cassação e defesa de mandato · 19/03/2027">Fazer pré-inscrição</a></p>
+    <section><h3 class="title">Para quem é recomendado</h3>
+      <ul class="pontos">
+        <li>Procuradores e assessores jurídicos de câmaras e prefeituras</li>
+        <li>Vereadores</li>
+        <li>Servidores do Legislativo, em especial os que secretariam comissões</li>
+        <li>Advogados</li>
+      </ul>
+    </section>
+    <section><h3 class="title">Objetivo e método</h3>
+      <div class="txt">
+        <p>Dominar o rito de cassação de prefeitos e vereadores, da denúncia ao Judiciário, pelos dois lados. Câmara e defesa recebem o mesmo tempo de aula.</p>
+        <p>As aulas combinam exposição e decisões comentadas, sempre de processos já encerrados.</p>
+      </div>
+    </section>
+    <section><h3 class="title">Programa</h3>
+      <p class="txt">Os seis blocos seguem a ordem do processo.</p>
+      <ol class="etapas">
+        <li><time>8h30</time><h4>Denúncia e infrações (arts. 4º e 7º)</h4>
+          <div class="lado"><span class="n">Câmara</span><p>Conferir legitimidade, fatos e provas; separar infração político-administrativa de crime e de improbidade.</p></div>
+          <div class="lado"><span class="n">Defesa</span><p>Atacar denúncia genérica, falta de justa causa e fato estranho ao mandato.</p></div></li>
+        <li><time>9h30</time><h4>Recebimento e comissão</h4>
+          <div class="lado"><span class="n">Câmara</span><p>Leitura na primeira sessão, maioria dos presentes, sorteio de três vereadores desimpedidos e convocação de suplente.</p></div>
+          <div class="lado"><span class="n">Defesa</span><p>Impedimento do denunciante, suspeição, vícios do sorteio e da votação.</p></div></li>
+        <li><time>10h45</time><h4>Defesa prévia e instrução</h4>
+          <div class="lado"><span class="n">Câmara</span><p>Notificar com cópia integral, intimar com 24 horas de antecedência e decidir sobre provas com motivação.</p></div>
+          <div class="lado"><span class="n">Defesa</span><p>Defesa em 10 dias, até 10 testemunhas, perguntas, perícia e registro de cada protesto.</p></div></li>
+        <li><time>13h30</time><h4>Razões, parecer e julgamento</h4>
+          <div class="lado"><span class="n">Câmara</span><p>Parecer final, sessão, votação nominal por infração, dois terços dos membros e decreto legislativo.</p></div>
+          <div class="lado"><span class="n">Defesa</span><p>Razões em 5 dias, escolha das peças a ler e até 2 horas de defesa oral.</p></div></li>
+        <li><time>14h45</time><h4>Prazo de 90 dias e nulidades</h4>
+          <div class="lado"><span class="n">Câmara</span><p>Cronograma reverso a partir da notificação; o que fazer diante de liminar ou recesso.</p></div>
+          <div class="lado"><span class="n">Defesa</span><p>Controle do prazo, prejuízo e momento certo de alegar cada nulidade.</p></div></li>
+        <li><time>16h</time><h4>Judiciário e efeitos</h4>
+          <div class="lado"><span class="n">Câmara</span><p>Informações em mandado de segurança, reclamação ao STF e comunicação à Justiça Eleitoral.</p></div>
+          <div class="lado"><span class="n">Defesa</span><p>Mandado de segurança, tutela de urgência, risco da renúncia e inelegibilidade.</p></div></li>
+        <li><time>17h</time><h4>Perguntas</h4><p class="solo">Meia hora para dúvidas sobre o conteúdo, sem consulta sobre caso concreto.</p></li>
+      </ol>
+    </section>
+    <section><h3 class="title">O que você leva</h3>
+      <ul class="pontos">
+        <li>Linha do tempo dos 90 dias do processo</li>
+        <li>Checklist da Câmara</li>
+        <li>Checklist da defesa</li>
+        <li>Modelos de peças dos dois lados</li>
+      </ul>
+    </section>
+    <section><h3 class="title">Base legal</h3>
+      <ul class="pontos">
+        <li><a href="https://www.planalto.gov.br/ccivil_03/decreto-lei/del0201.htm" target="_blank" rel="noopener">Decreto-Lei 201/1967</a>: infrações do prefeito (art. 4º), rito do processo (art. 5º) e cassação de vereador (art. 7º)</li>
+        <li>Súmula Vinculante 46 do STF: competência da União para definir os crimes de responsabilidade e as normas de processo e julgamento</li>
+        <li>Lei Complementar 64/1990, com as alterações da Lei Complementar 219/2025: inelegibilidade</li>
+      </ul>
+    </section>
+    <section><h3 class="title">Corpo docente</h3>
+      <p class="txt">Dois instrutores dividem a sala o dia todo: um com experiência na assessoria a câmaras, outro na defesa de mandatos. Os nomes serão divulgados nesta página.</p>
+    </section>
+    <section><h3 class="title">Inscrição e contratação</h3>
+      <div class="txt">
+        <p>Curso aberto a agentes públicos e a advogados de todo o Brasil. A pré-inscrição não gera cobrança nem compromisso. O preço é único, igual para todos os inscritos, e segue na proposta.</p>
+        <p>Órgãos públicos podem contratar diretamente pela Lei 14.133/2021. Enviamos proposta, programa e certidões; veja a página <a href="#contratacao">Contratação</a>.</p>
+      </div>
+    </section>
+    <p><a class="btn" href="#inscricao" data-turma="Cassação e defesa de mandato · 19/03/2027">Fazer pré-inscrição</a></p>
+    <p class="small">Dúvidas: <a href="mailto:contato@institutoortega.com">contato@institutoortega.com</a> · <a href="https://wa.me/5516997814110">(16) 99781-4110</a></p>
   </div></article>
 
   <article id="contratacao"><div class="page">
