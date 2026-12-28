@@ -1,0 +1,146 @@
+{
+  "semana": "Série \"Os desejos do servidor\" (pedido do Kaleo em 28/12/2026), resposta à série dos medos: 6 posts, de 19 a 24/01/2027, no mesmo formato (lâmina \"medo\"). Dados conferidos na fonte: pesquisa Vozes (MGI, servidores federais; 2ª edição nos posts 1, 2, 4 e 6; 1ª edição no post 5) e estudo da RSP/Enap (post 3).",
+  "posts": [
+    {
+      "data": "2027-01-19",
+      "tema": "Salário justo",
+      "laminas": [
+        {
+          "tipo": "medo",
+          "lab": "Os desejos do servidor · 1",
+          "titulo": "Quero\nsalário\njusto.",
+          "sub": "Receber de acordo com o que o cargo exige."
+        },
+        {
+          "tipo": "texto",
+          "lab": "Constituição, art. 39, § 1º",
+          "titulo": "Metade não acha justo o que recebe.",
+          "corpo": [
+            "Entre os servidores federais ouvidos, 50% discordam de que ganham de forma justa em comparação com quem tem atribuições semelhantes.",
+            "A Constituição dá o critério: o vencimento deve considerar **a natureza, a responsabilidade e a complexidade do cargo**. Plano de carreira bem feito começa por aí."
+          ],
+          "fonte": "Pesquisa Vozes (MGI), 2ª edição, 53.112 servidores federais, dez/2025 a mar/2026. Constituição Federal, art. 39, § 1º."
+        }
+      ],
+      "legenda": "Quero salário justo. É um desejo que quase todo servidor já disse em voz alta.\n\nNa pesquisa Vozes, do Ministério da Gestão, 50% dos servidores federais ouvidos discordam de que recebem remuneração justa em comparação com colegas de atribuições semelhantes.\n\nA Constituição, no art. 39, § 1º, manda fixar os vencimentos conforme a natureza, o grau de responsabilidade e a complexidade dos cargos, os requisitos para a investidura e as peculiaridades de cada um. E o art. 37, X, exige lei específica para fixar ou alterar a remuneração. Por isso, a conversa sobre salário justo passa por um plano de carreira bem desenhado e por um orçamento que o sustente.\n\nDepois dos medos, começa hoje a série Os desejos do servidor.\n\nFontes: Pesquisa Vozes (MGI, 2ª edição, dez/2025 a mar/2026, servidores federais); Constituição Federal, arts. 37, X, e 39, § 1º.\n\n#servidorpublico #gestaopublica #planodecarreira #capacitacao"
+    },
+    {
+      "data": "2027-01-20",
+      "tema": "Reconhecimento",
+      "laminas": [
+        {
+          "tipo": "medo",
+          "fundo": "claro",
+          "lab": "Os desejos do servidor · 2",
+          "titulo": "Quero\nouvir\nobrigado.",
+          "sub": "Saber que o trabalho bem feito foi notado."
+        },
+        {
+          "tipo": "texto",
+          "lab": "Constituição, art. 39, § 7º",
+          "titulo": "Só 35% veem reconhecimento frequente.",
+          "corpo": [
+            "Pouco mais de um terço dos servidores federais ouvidos percebe reconhecimento frequente pelo trabalho bem feito.",
+            "Agradecer não custa nada. E a Constituição permite ir além: cada ente pode, **por lei**, usar parte do que economiza em despesas correntes em treinamento, modernização e até **prêmio de produtividade**."
+          ],
+          "fonte": "Pesquisa Vozes (MGI), 2ª edição, 53.112 servidores federais, dez/2025 a mar/2026. Constituição Federal, art. 39, § 7º."
+        }
+      ],
+      "legenda": "Quero ouvir obrigado. Reconhecimento é um desejo simples, e ainda raro.\n\nNa pesquisa Vozes, do Ministério da Gestão, só 35% dos servidores federais ouvidos percebem manifestações frequentes de reconhecimento pelo trabalho bem executado.\n\nO primeiro passo depende só da chefia: dizer o que foi bem feito, e por quê. O segundo depende de lei. O art. 39, § 7º, da Constituição prevê que União, estados, Distrito Federal e municípios disciplinem o uso de recursos economizados com despesas correntes em programas de qualidade, treinamento e modernização, inclusive na forma de adicional ou prêmio de produtividade.\n\nMarque um colega que merece ouvir obrigado hoje.\n\nSérie Os desejos do servidor, 2 de 6.\n\nFontes: Pesquisa Vozes (MGI, 2ª edição, dez/2025 a mar/2026, servidores federais); Constituição Federal, art. 39, § 7º.\n\n#servidorpublico #gestaopublica #lideranca #reconhecimento"
+    },
+    {
+      "data": "2027-01-21",
+      "tema": "Aprender",
+      "laminas": [
+        {
+          "tipo": "medo",
+          "lab": "Os desejos do servidor · 3",
+          "titulo": "Quero\naprender\nmais.",
+          "sub": "Estudar para trabalhar com segurança."
+        },
+        {
+          "tipo": "texto",
+          "lab": "O que muda com o estudo",
+          "titulo": "95% ganharam confiança para debater gestão.",
+          "corpo": [
+            "É o que disseram 1.352 egressos de uma especialização em gestão pública municipal. Cerca de **78%** também se sentem mais ouvidos e respeitados por colegas e chefes.",
+            "Estudar não garante promoção. O ganho que quase todos relatam é outro: **segurança para falar e decidir**."
+          ],
+          "fonte": "Barros, Revista do Serviço Público (Enap), v. 70, 2019. Egressos do curso formados até dez/2015; mais da metade era servidor municipal."
+        }
+      ],
+      "legenda": "Quero aprender mais. Quem estuda chega à reunião de outro jeito.\n\nUm estudo publicado na Revista do Serviço Público, da Enap, ouviu 1.352 egressos de uma especialização em gestão pública municipal. Cerca de 95% disseram se sentir mais confiantes para debater gestão pública com colegas e superiores. Cerca de 78% percebem que são mais ouvidos e respeitados.\n\nO mesmo estudo traz um dado que merece franqueza: só 26% progrediram na carreira por causa do curso. Isso depende das regras de cada órgão. A segurança para argumentar e decidir, essa fica com a pessoa.\n\nO que você gostaria de estudar em 2027? Conte nos comentários.\n\nSérie Os desejos do servidor, 3 de 6.\n\nFonte: Simone Barros, Pós-graduação de servidores públicos: percepções de egressos sobre os efeitos de uma especialização, Revista do Serviço Público, v. 70, 2019.\n\n#servidorpublico #gestaopublica #escoladegoverno #capacitacao"
+    },
+    {
+      "data": "2027-01-22",
+      "tema": "Crescer por mérito",
+      "laminas": [
+        {
+          "tipo": "medo",
+          "fundo": "claro",
+          "lab": "Os desejos do servidor · 4",
+          "titulo": "Quero\ncrescer por\nmérito.",
+          "sub": "Subir pelo que faz, não por quem conhece."
+        },
+        {
+          "tipo": "texto",
+          "lab": "Constituição, art. 39, § 2º",
+          "titulo": "54% dizem que a rede de contatos também pesa.",
+          "corpo": [
+            "Para 92% dos servidores federais ouvidos, o desempenho conta na promoção. Mas mais da metade também cita as redes de relacionamento.",
+            "O remédio é regra clara. Nas carreiras da União, dos estados e do DF, a Constituição põe os **cursos de aperfeiçoamento** entre os requisitos para promoção. O município pode prever o mesmo em lei própria."
+          ],
+          "fonte": "Pesquisa Vozes (MGI), 2ª edição, 53.112 servidores federais, dez/2025 a mar/2026. Constituição Federal, art. 39, § 2º."
+        }
+      ],
+      "legenda": "Quero crescer por mérito. Poucas coisas desanimam mais do que não saber o que é preciso fazer para subir.\n\nNa pesquisa Vozes, do Ministério da Gestão, 92% dos servidores federais ouvidos veem o desempenho profissional como critério de promoção. Só que 54% também citam as redes de relacionamento.\n\nCritério escrito diminui essa dúvida. O art. 39, § 2º, da Constituição manda União, estados e Distrito Federal manterem escolas de governo e faz da participação nos cursos um dos requisitos para a promoção na carreira. O dispositivo não cita os municípios, mas nada impede que a lei municipal de carreira siga o mesmo caminho.\n\nNo seu órgão, as regras de promoção estão escritas?\n\nSérie Os desejos do servidor, 4 de 6.\n\nFontes: Pesquisa Vozes (MGI, 2ª edição, dez/2025 a mar/2026, servidores federais); Constituição Federal, art. 39, § 2º.\n\n#servidorpublico #gestaopublica #planodecarreira #capacitacao"
+    },
+    {
+      "data": "2027-01-23",
+      "tema": "Fazer diferença",
+      "laminas": [
+        {
+          "tipo": "medo",
+          "lab": "Os desejos do servidor · 5",
+          "titulo": "Quero\nfazer\ndiferença.",
+          "sub": "Ver o trabalho mudar a vida de alguém."
+        },
+        {
+          "tipo": "texto",
+          "lab": "Lei 13.460/2017, art. 23",
+          "titulo": "Para 92%, é importante servir ao público.",
+          "corpo": [
+            "Quase todos os servidores federais ouvidos dizem que é importante que o seu trabalho contribua para o interesse público.",
+            "Para ver a diferença, é preciso medir. A lei manda União, estados e municípios avaliarem os serviços, com **pesquisa de satisfação ao menos uma vez por ano**. Mostre o resultado a quem fez o trabalho."
+          ],
+          "fonte": "Pesquisa Vozes (MGI), 1ª edição, 49.774 servidores federais, nov/2024 a jan/2025. Lei 13.460/2017, art. 23."
+        }
+      ],
+      "legenda": "Quero fazer diferença. É por isso que muita gente entra no serviço público.\n\nNa primeira edição da pesquisa Vozes, do Ministério da Gestão, cerca de 92% dos servidores federais ouvidos disseram que é importante para eles que o trabalho contribua para o interesse público.\n\nMas quem trabalha longe do balcão nem sempre vê o efeito do que faz. A Lei 13.460/2017, no art. 23, ajuda: os órgãos devem avaliar a satisfação do usuário, a qualidade do atendimento e o cumprimento de prazos, com pesquisa ao menos anual ou outro meio com significância estatística. Vale para a União, os estados e os municípios. Levar esse resultado à equipe é uma forma de mostrar que o trabalho chegou a alguém.\n\nQual trabalho seu fez diferença para alguém? Conte nos comentários.\n\nSérie Os desejos do servidor, 5 de 6.\n\nFontes: Pesquisa Vozes (MGI, 1ª edição, nov/2024 a jan/2025, servidores federais); Lei 13.460/2017, arts. 1º e 23.\n\n#servidorpublico #gestaopublica #servicopublico #cidadania"
+    },
+    {
+      "data": "2027-01-24",
+      "tema": "Tempo para a família",
+      "laminas": [
+        {
+          "tipo": "medo",
+          "fundo": "claro",
+          "lab": "Os desejos do servidor · 6",
+          "titulo": "Quero\njantar\nem casa.",
+          "sub": "Trabalhar bem e ainda ter vida fora do trabalho."
+        },
+        {
+          "tipo": "texto",
+          "lab": "Constituição, art. 39, § 3º",
+          "titulo": "44% ajustam a família ao trabalho com frequência.",
+          "corpo": [
+            "Quase metade dos servidores federais ouvidos precisa mudar com frequência a rotina de casa por causa do trabalho.",
+            "**Limite de jornada, descanso semanal e férias** são direitos do servidor na Constituição. Boa parte do aperto se resolve antes: com planejamento, prazos conhecidos e tarefas bem divididas."
+          ],
+          "fonte": "Pesquisa Vozes (MGI), 2ª edição, 53.112 servidores federais, dez/2025 a mar/2026. Constituição Federal, art. 39, § 3º, c/c art. 7º, XIII, XV e XVII."
+        }
+      ],
+      "legenda": "Quero jantar em casa. Gostar do trabalho não é o mesmo que viver para ele.\n\nNa pesquisa Vozes, do Ministério da Gestão, 44% dos servidores federais ouvidos relatam a necessidade frequente de ajustar atividades familiares em função do trabalho.\n\nO art. 39, § 3º, da Constituição estende aos servidores direitos do art. 7º, entre eles o limite de jornada, o repouso semanal remunerado e as férias. E há o que a gestão pode fazer todos os dias: calendário de prazos conhecido por todos, tarefas bem distribuídas e menos urgência que poderia ter sido planejada.\n\nBom domingo, com a família por perto.\n\nÚltimo post da série Os desejos do servidor.\n\nFontes: Pesquisa Vozes (MGI, 2ª edição, dez/2025 a mar/2026, servidores federais); Constituição Federal, arts. 7º, XIII, XV e XVII, e 39, § 3º.\n\n#servidorpublico #gestaopublica #qualidadedevida #lideranca"
+    }
+  ]
+}
