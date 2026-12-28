@@ -16,5 +16,14 @@
       "destination_address": "kaleodornaika@gmail.com"
     }
   ],
+  // Prévias dos pull requests: o formulário também envia só para o mesmo destino.
+  "previews": {
+    "send_email": [
+      {
+        "name": "PREINSCRICAO",
+        "destination_address": "kaleodornaika@gmail.com"
+      }
+    ]
+  },
   "observability": { "enabled": true }
 }
