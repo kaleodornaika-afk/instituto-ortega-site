@@ -7,3 +7,4 @@ ia.jpg                https://images.unsplash.com/photo-1697577418970-95d99b5a55
 lideranca.jpg         https://images.unsplash.com/photo-1573164574572-cb89e39749b4
 integridade.jpg       https://images.unsplash.com/photo-1609877991470-875e44c7d71d
 cassacao.jpg          https://images.unsplash.com/photo-1540575467063-178a50c2df87 (direto do Unsplash, sem cópia em scripts/ig/fotos)
+turma-marco.jpg       mesma foto de controle-fazenda.jpg, em tamanho maior
